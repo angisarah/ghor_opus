@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading… – International Medical Corps</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Source+Sans+3:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+    .detail-hero {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .detail-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .detail-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .4) 55%, rgba(0, 0, 0, .1) 100%);
+    }
+
+    .detail-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+      color: #fff;
+      width: 100%;
+    }
+
+    .breadcrumb {
+      font-size: 12.5px;
+      opacity: .65;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .breadcrumb span {
+      margin: 0 7px;
+      opacity: .5;
+    }
+
+    .emergency-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .3;
+        transform: scale(.6)
+      }
+    }
+
+    .detail-hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 820px;
+      margin-bottom: 18px;
+      animation: fadeUp .7s ease both;
+    }
+
+    .hero-summary {
+      font-size: 1.1rem;
+      font-weight: 300;
+      max-width: 700px;
+      line-height: 1.8;
+      opacity: .93;
+      animation: fadeUp .7s .12s ease both;
+    }
+
+    .hero-donate-card {
+      position: absolute;
+      right: 24px;
+      bottom: 56px;
+      z-index: 3;
+      background: rgba(255, 255, 255, .96);
+      border-top: 4px solid var(--red);
+      border-radius: 3px;
+      padding: 22px 22px 20px;
+      width: 215px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .25);
+    }
+
+    .hero-donate-card p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .hero-donate-card .red-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ══════════════════════════════════════
+   IMPACT STRIP
+══════════════════════════════════════ */
+    .impact-strip {
+      background: #111;
+      color: #fff;
+    }
+
+    .impact-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .impact-stat {
+      text-align: center;
+      padding: 28px 16px;
+      border-right: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .impact-stat:last-child {
+      border-right: none;
+    }
+
+    .impact-stat .num {
+      font-family: 'Merriweather', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--red);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .impact-stat .lbl {
+      font-size: 12px;
+      opacity: .6;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    /* ══════════════════════════════════════
+   BODY LAYOUT
+══════════════════════════════════════ */
+    .detail-body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px 64px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* ══════════════════════════════════════
+   ARTICLE TYPOGRAPHY
+══════════════════════════════════════ */
+    .article-intro {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #222;
+      line-height: 1.85;
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-section {
+      margin-bottom: 48px;
+    }
+
+    .article-section h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .sec-bar {
+      width: 44px;
+      height: 3px;
+      background: var(--red);
+      margin-bottom: 22px;
+    }
+
+    .article-section h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 28px 0 10px;
+    }
+
+    .article-section p {
+      font-size: 15.5px;
+      color: #333;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .article-section ul {
+      margin: 0 0 20px 20px;
+    }
+
+    .article-section ul li {
+      font-size: 15.5px;
+      color: #333;
+      line-height: 1.75;
+      margin-bottom: 9px;
+    }
+
+    .article-section ul li::marker {
+      color: var(--red);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: 4px solid var(--red);
+      background: #fdf8f8;
+      padding: 22px 28px;
+      margin: 32px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .pull-quote p {
+      font-family: 'Merriweather', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+
+    .pull-quote cite {
+      font-size: 12.5px;
+      color: var(--gray);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ══════════════════════════════════════
+   IMAGE GALLERY  ← replaces inline-stats
+══════════════════════════════════════ */
+    .img-gallery {
+      margin: 32px 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+      position: relative;
+    }
+
+    /* Main displayed image */
+    .gallery-main {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity .4s ease;
+    }
+
+    .gallery-main img.fading {
+      opacity: 0;
+    }
+
+    /* Caption bar */
+    .gallery-caption {
+      background: rgba(0, 0, 0, .82);
+      color: rgba(255, 255, 255, .88);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 12px 56px 12px 18px;
+      min-height: 44px;
+      font-style: italic;
+      position: relative;
+    }
+
+    /* Prev / Next arrows */
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, .55);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+      z-index: 4;
+    }
+
+    .gallery-arrow:hover {
+      background: var(--red);
+    }
+
+    .gallery-arrow.prev {
+      left: 12px;
+    }
+
+    .gallery-arrow.next {
+      right: 12px;
+    }
+
+    /* Counter badge */
+    .gallery-counter {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(0, 0, 0, .6);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Thumbnail strip */
+    .gallery-thumbs {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: #000;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-thumb {
+      flex-shrink: 0;
+      width: 80px;
+      height: 56px;
+      object-fit: cover;
+      cursor: pointer;
+      opacity: .5;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      transition: opacity .2s, border-color .2s;
+    }
+
+    .gallery-thumb.active {
+      opacity: 1;
+      border-color: var(--red);
+    }
+
+    .gallery-thumb:hover {
+      opacity: .85;
+    }
+
+    /* Only 1 image — simpler layout */
+    .gallery-single .gallery-main {
+      height: 340px;
+    }
+
+    .gallery-single .gallery-thumbs {
+      display: none;
+    }
+
+    .gallery-single .gallery-arrow {
+      display: none;
+    }
+
+    .gallery-single .gallery-counter {
+      display: none;
+    }
+
+    /* Placeholder when no images defined */
+    .gallery-placeholder {
+      background: var(--light);
+      border: 2px dashed var(--border);
+      border-radius: 6px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 14px;
+      margin: 32px 0;
+    }
+
+    .gallery-placeholder p {
+      margin-top: 8px;
+      font-size: 12.5px;
+      opacity: .7;
+    }
+
+    /* ══════════════════════════════════════
+   TIMELINE
+══════════════════════════════════════ */
+    .response-timeline {
+      margin: 28px 0;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .response-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--red), rgba(200, 16, 46, .1));
+    }
+
+    .rt-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .rt-item::before {
+      content: '';
+      position: absolute;
+      left: -29px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--red);
+    }
+
+    .rt-date {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--red);
+      margin-bottom: 3px;
+    }
+
+    .rt-item h4 {
+      font-family: 'Merriweather', serif;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .rt-item p {
+      font-size: 13.5px !important;
+      color: var(--gray) !important;
+      line-height: 1.6 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+    .sidebar {
+      position: sticky;
+      top: 90px;
+    }
+
+    .sidebar-donate {
+      background: var(--red);
+      color: #fff;
+      border-radius: 3px;
+      padding: 26px 22px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .sidebar-donate h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .sidebar-donate p {
+      font-size: 13px;
+      opacity: .88;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .white-btn {
+      display: block;
+      background: #fff;
+      color: var(--red);
+      padding: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 3px;
+      text-align: center;
+      transition: background .2s;
+    }
+
+    .white-btn:hover {
+      background: #f0f0f0;
+    }
+
+    .sidebar-box {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .sidebar-box-head {
+      background: var(--dark);
+      color: #fff;
+      padding: 11px 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .fact-row {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fact-row:last-child {
+      border-bottom: none;
+    }
+
+    .fact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      color: var(--gray);
+      font-weight: 700;
+      flex-shrink: 0;
+      min-width: 70px;
+    }
+
+    .fact-value {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 12.5px;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .prog-item {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prog-item:last-child {
+      border-bottom: none;
+    }
+
+    .prog-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 7px;
+    }
+
+    .prog-bar {
+      background: #eee;
+      border-radius: 2px;
+      height: 8px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--red);
+      transition: width .6s ease;
+    }
+
+    .sidebar-share {
+      margin-bottom: 22px;
+    }
+
+    .sidebar-share h4 {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .share-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .share-btn {
+      flex: 1;
+      padding: 9px 4px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark);
+      transition: all .2s;
+    }
+
+    .share-btn:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* ══════════════════════════════════════
+   RELATED STORIES SECTION
+══════════════════════════════════════ */
+    .other-section {
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      padding: 56px 0;
+    }
+
+    .other-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .other-section h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .other-bar {
+      width: 54px;
+      height: 3px;
+      background: var(--red);
+      margin-bottom: 28px;
+    }
+
+    .em-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .em-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      min-height: 185px;
+      cursor: pointer;
+      transition: transform .25s;
+    }
+
+    .em-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .em-bg {
+      width: 100%;
+      height: 100%;
+      min-height: 185px;
+      display: block;
+      transition: transform .45s;
+    }
+
+    .em-card:hover .em-bg {
+      transform: scale(1.06);
+    }
+
+    .em-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, .82), transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .em-overlay h3 {
+      font-family: 'Merriweather', serif;
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .em-overlay a {
+      color: rgba(255, 255, 255, .8);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .em-overlay a:hover {
+      color: #fff;
+    }
+
+    /* Not-found */
+    .not-found {
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .not-found h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .not-found p {
+      color: var(--gray);
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    /* Responsive */
+    @media(max-width:960px) {
+      .detail-body {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .hero-donate-card {
+        display: none;
+      }
+
+      .impact-strip-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-main {
+        height: 260px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .impact-strip-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-main {
+        height: 210px;
+      }
+
+      .gallery-thumb {
+        width: 60px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="top-bar">
+    <div class="top-bar-left"><a href="#">Work With Us</a><a href="#">Media Center</a><a href="#">Hotline:
+        +251989270024</a>
+    </div>
+    <!-- <div class="top-bar-right"><a href="who-we-are.html" class="donate-top">Contact Us</a> -->
+  </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-wrap">
+        <div class="logo-circle">IMC</div>
+        <div class="logo-text"><span class="name">International Medical Corps</span><span class="tagline">First there,
+            no matter where</span></div>
+      </a>
+      <nav class="main-nav">
+        <div class="nav-item"><a class="nav-link" href="who-we-are.html">Who We Are</a></div>
+        <div class="nav-item"><a class="nav-link active" href="what-we-do.html">What We Do</a>
+          <div class="dropdown">
+            <a href="what-we-do.html">Our Approach</a>
+            <a href="what-we-do.html">Emergencies & Disaster Relief</a>
+            <a href="what-we-do.html">Training</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="where-we-work.html">Where We Work</a></div>
+        <div class="nav-item"><a class="nav-link" href="stories.html">Stories & News</a></div>
+        <div class="nav-item"><a class="nav-link" href="get-involved.html">Get Involved</a></div>
+        <a href="who-we-are.html" class="nav-link btn-donate-nav">Contact Us</a>
+      </nav>
+      <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a><a href="who-we-are.html">Who We Are</a>
+      <a href="what-we-do.html">What We Do</a><a href="where-we-work.html">Where We Work</a>
+      <a href="stories.html">Stories & News</a><a href="get-involved.html">Get Involved</a>
+      <a href="#" style="color:var(--red)">Donate Now</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="detail-hero">
+    <div class="detail-hero-bg" id="heroBg"></div>
+    <div class="detail-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>›</span>
+        <a href="stories.html">Stories & News</a><span>›</span>
+        <span id="breadcrumbTitle">Loading…</span>
+      </div>
+      <div class="emergency-tag"><span class="pulse"></span><span id="heroTag">Loading</span></div>
+      <h1 id="heroTitle"></h1>
+      <p class="hero-summary" id="heroSummary"></p>
+    </div>
+    <div class="hero-donate-card">
+      <p>Your gift today delivers urgent relief to people affected by this crisis.</p>
+      <a href="#" class="red-btn">Donate Now</a>
+    </div>
+  </section>
+
+  <!-- IMPACT STRIP -->
+  <div class="impact-strip">
+    <div class="impact-strip-inner" id="impactStrip"></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="detail-body">
+    <main id="articleMain"></main>
+    <aside class="sidebar">
+      <div class="sidebar-donate">
+        <h3>Help People Affected by This Crisis</h3>
+        <p>Your tax-deductible donation provides urgent medical care, clean water, food and essential supplies to those
+          who need it most.</p>
+        <a href="#" class="white-btn">Donate Now</a>
+      </div>
+      <div class="sidebar-box" id="sidebarFacts"></div>
+      <div class="sidebar-box" id="sidebarProgress"></div>
+      <div class="sidebar-share">
+        <h4>Share This Page</h4>
+        <div class="share-btns">
+          <a href="#" class="share-btn">f&nbsp;Facebook</a>
+          <a href="#" class="share-btn">𝕏&nbsp;Twitter</a>
+          <a href="#" class="share-btn">in&nbsp;LinkedIn</a>
+        </div>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-box-head">Other Ways to Help</div>
+        <div style="padding:16px">
+          <a href="get-involved.html"
+            style="display:block;margin-bottom:10px;font-size:13.5px;color:var(--red);font-weight:600">→ Give
+            Monthly</a>
+          <a href="get-involved.html"
+            style="display:block;margin-bottom:10px;font-size:13.5px;color:var(--red);font-weight:600">→ Start a
+            Fundraiser</a>
+          <a href="get-involved.html"
+            style="display:block;margin-bottom:10px;font-size:13.5px;color:var(--red);font-weight:600">→ Gifts of Hope
+            Catalog</a>
+          <a href="get-involved.html" style="display:block;font-size:13.5px;color:var(--red);font-weight:600">→
+            Corporate Partnership</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- DONATE BAND -->
+  <div class="donate-band">
+    <h2 id="donateBandTitle">Support This Response</h2>
+    <p>Your gift enables our teams to deliver lifesaving care to those who need it most — no matter where they are.</p>
+    <a href="#" class="donate-band-btn">Donate Now</a>
+  </div>
+
+  <!-- RELATED STORIES -->
+  <div class="other-section">
+    <div class="other-inner">
+      <h2>Related Stories</h2>
+      <div class="other-bar"></div>
+      <div class="em-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">IMC</div>
+        <p>International Medical Corps is a global, humanitarian, nonprofit organization dedicated to saving lives and
+          relieving suffering through health care training, relief and development programs.</p>
+        <div class="f-socials"><a href="#" class="f-social">f</a><a href="#" class="f-social">𝕏</a><a href="#"
+            class="f-social">▣</a><a href="#" class="f-social">in</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Donate</a></li>
+          <li><a href="#">Give Monthly</a></li>
+          <li><a href="get-involved.html">All Ways to Give</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Who We Are</h4>
+        <ul>
+          <li><a href="who-we-are.html">Our Mission</a></li>
+          <li><a href="who-we-are.html">Leadership</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>What We Do</h4>
+        <ul>
+          <li><a href="what-we-do.html">Emergencies</a></li>
+          <li><a href="what-we-do.html">Training</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 International Medical Corps · Tax ID: 95-3949646</div>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a></div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner">
+    <span>Our website uses cookies, as detailed in our <a href="#">cookies policy</a>.</span>
+    <button class="cookie-btn" onclick="this.closest('.cookie-banner').style.display='none'">Accept</button>
+  </div>
+
+  <script src="program-data.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    // ══════════════════════════════════════════════
+    //  IMAGE GALLERY BUILDER
+    // ══════════════════════════════════════════════
+    function buildGallery(images) {
+      if (!images || images.length === 0) {
+        return `<div class="gallery-placeholder">
+      <div style="font-size:2.5rem">🖼️</div>
+      <p>No images available for this story yet.<br>
+         Add images to the <code>images</code> array in <code>stories-data.js</code></p>
+    </div>`;
+      }
+
+      const isSingle = images.length === 1;
+
+      const mainImg = `
+    <div class="gallery-main" id="galleryMain">
+      <img id="galleryImg"
+           src="${images[0].src}"
+           alt="${images[0].caption}"
+           loading="lazy">
+      <div class="gallery-counter" id="galleryCounter">
+        1 / ${images.length}
+      </div>
+      ${!isSingle ? `
+        <button class="gallery-arrow prev" onclick="galleryPrev()" aria-label="Previous">&#8592;</button>
+        <button class="gallery-arrow next" onclick="galleryNext()" aria-label="Next">&#8594;</button>
+      ` : ''}
+    </div>`;
+
+      const caption = `
+    <div class="gallery-caption" id="galleryCaption">
+      ${images[0].caption}
+    </div>`;
+
+      const thumbs = !isSingle ? `
+    <div class="gallery-thumbs" id="galleryThumbs">
+      ${images.map((img, i) => `
+        <img class="gallery-thumb ${i === 0 ? 'active' : ''}"
+             src="${img.src}"
+             alt="${img.caption}"
+             loading="lazy"
+             onclick="galleryGoTo(${i})">`
+      ).join('')}
+    </div>` : '';
+
+      return `<div class="img-gallery ${isSingle ? 'gallery-single' : ''}">
+    ${mainImg}${caption}${thumbs}
+  </div>`;
+    }
+
+    // ── Gallery state & controls
+    let _galleryImages = [];
+    let _galleryIndex = 0;
+
+    function galleryGoTo(i) {
+      if (!_galleryImages.length) return;
+      _galleryIndex = (i + _galleryImages.length) % _galleryImages.length;
+
+      const img = document.getElementById('galleryImg');
+      const caption = document.getElementById('galleryCaption');
+      const counter = document.getElementById('galleryCounter');
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+
+      // Fade out → swap → fade in
+      img.classList.add('fading');
+      setTimeout(() => {
+        img.src = _galleryImages[_galleryIndex].src;
+        img.alt = _galleryImages[_galleryIndex].caption;
+        img.classList.remove('fading');
+      }, 200);
+
+      if (caption) caption.textContent = _galleryImages[_galleryIndex].caption;
+      if (counter) counter.textContent = `${_galleryIndex + 1} / ${_galleryImages.length}`;
+      thumbs.forEach((t, idx) => t.classList.toggle('active', idx === _galleryIndex));
+
+      // Scroll active thumb into view
+      if (thumbs[_galleryIndex]) {
+        thumbs[_galleryIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function galleryNext() { galleryGoTo(_galleryIndex + 1); }
+    function galleryPrev() { galleryGoTo(_galleryIndex - 1); }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') galleryNext();
+      if (e.key === 'ArrowLeft') galleryPrev();
+    });
+
+    // ══════════════════════════════════════════════
+    //  SECTION BUILDERS
+    // ══════════════════════════════════════════════
+    function buildTimeline(section) {
+      return `
+    <div class="article-section">
+      <h2>${section.title}</h2>
+      <div class="sec-bar"></div>
+      <div class="response-timeline">
+        ${section.timeline.map(t => `
+          <div class="rt-item">
+            <div class="rt-date">${t.date}</div>
+            <h4>${t.title}</h4>
+            <p>${t.text}</p>
+          </div>`).join('')}
+      </div>
+    </div>`;
+    }
+
+    function buildSection(section, galleryHtml) {
+      if (section.isTimeline) return buildTimeline(section);
+
+      // Replace the IMAGE_GALLERY marker with the actual gallery HTML
+      const body = section.body.includes('IMAGE_GALLERY')
+        ? section.body.replace('IMAGE_GALLERY', galleryHtml)
+        : section.body;
+
+      return `
+    <div class="article-section">
+      <h2>${section.title}</h2>
+      <div class="sec-bar"></div>
+      ${body}
+    </div>`;
+    }
+
+    // ══════════════════════════════════════════════
+    //  MAIN RENDER
+    // ══════════════════════════════════════════════
+    function renderStory(story) {
+      if (!story) {
+        document.getElementById('articleMain').innerHTML = `
+      <div class="not-found">
+        <h2>Story Not Found</h2>
+        <p>The story you are looking for doesn't exist or may have been moved.</p>
+        <a href="stories.html" class="red-btn">← Back to Stories</a>
+      </div>`;
+        document.getElementById('impactStrip').innerHTML = '';
+        document.getElementById('sidebarFacts').innerHTML = '';
+        document.getElementById('sidebarProgress').innerHTML = '';
+        document.getElementById('relatedGrid').innerHTML = '';
+        return;
+      }
+
+      // Page meta
+      document.title = story.title + ' | International Medical Corps';
+
+      // Hero
+      document.getElementById('heroBg').style.background = story.color;
+      document.getElementById('breadcrumbTitle').textContent = story.title;
+      document.getElementById('heroTag').textContent = story.tag || story.label;
+      document.getElementById('heroTitle').textContent = story.title;
+      document.getElementById('heroSummary').textContent = story.subtitle || story.excerpt;
+      document.getElementById('donateBandTitle').textContent = 'Support Our Response: ' + story.title;
+
+      // Impact stats strip
+      document.getElementById('impactStrip').innerHTML = (story.stats || []).map(s => `
+    <div class="impact-stat">
+      <span class="num">${s.num}</span>
+      <div class="lbl">${s.lbl}</div>
+    </div>`).join('');
+
+      // Set up gallery state
+      _galleryImages = story.images || [];
+      _galleryIndex = 0;
+      const galleryHtml = buildGallery(_galleryImages);
+
+      // Build article — gallery replaces IMAGE_GALLERY marker in first matching section
+      let galleryInserted = false;
+      const sectionsHtml = (story.sections || []).map(sec => {
+        if (!galleryInserted && sec.body && sec.body.includes('IMAGE_GALLERY')) {
+          galleryInserted = true;
+          return buildSection(sec, galleryHtml);
+        }
+        return buildSection(sec, galleryHtml);
+      }).join('');
+
+      // If no section had IMAGE_GALLERY, append gallery after intro
+      const galleryFallback = !galleryInserted && _galleryImages.length
+        ? galleryHtml
+        : '';
+
+      document.getElementById('articleMain').innerHTML =
+        `<p class="article-intro">${story.intro}</p>` +
+        galleryFallback +
+        sectionsHtml;
+
+      // Sidebar — Key Facts
+      document.getElementById('sidebarFacts').innerHTML =
+        `<div class="sidebar-box-head">Key Facts</div>` +
+        (story.facts || []).map(f => `
+      <div class="fact-row">
+        <span class="fact-label">${f.label}</span>
+        <span class="fact-value">${f.value}</span>
+      </div>`).join('');
+
+      // Sidebar — Progress bars
+      document.getElementById('sidebarProgress').innerHTML =
+        `<div class="sidebar-box-head">Response Coverage</div>` +
+        (story.progress || []).map(p => `
+      <div class="prog-item">
+        <div class="prog-header"><span>${p.label}</span><strong>${p.pct}%</strong></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${p.pct}%"></div></div>
+      </div>`).join('');
+
+      // Related stories grid
+      const related = getRelated(story.id);
+      document.getElementById('relatedGrid').innerHTML = related.map(r => `
+    <div class="em-card" onclick="loadStory('${r.id}')">
+      <div class="em-bg ph" style="background:${r.color}"></div>
+      <div class="em-overlay">
+        <h3>${r.title}</h3>
+        <a href="${storyUrl(r.id)}">Read More →</a>
+      </div>
+    </div>`).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Navigate to another story
+    function loadStory(id) {
+      const url = new URL(window.location);
+      url.searchParams.set('id', id);
+      window.history.pushState({}, '', url);
+      renderStory(getProgramById(id));
+    }
+
+    // ── Init
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = new URLSearchParams(window.location.search).get('id');
+      renderStory(getProgramById(id) || STORIES_DATA[0]);
+    });
+
+    // ── Browser back / forward
+    window.addEventListener('popstate', () => {
+      const id = new URLSearchParams(window.location.search).get('id');
+      renderStory(getProgramById(id) || STORIES_DATA[0]);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who We Are – International Medical Corps</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* ── WHO WE ARE PAGE ── */
+    .who-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .who-tab {
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      transition: color .2s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .who-tab.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    .who-tab:hover {
+      color: var(--red);
+    }
+
+    .who-panel {
+      display: none;
+      padding-top: 44px;
+    }
+
+    .who-panel.active {
+      display: block;
+    }
+
+    /* Mission split */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .two-col .text p {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .two-col .img {
+      min-height: 360px;
+      border-radius: 3px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      max-width: 760px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--red);
+    }
+
+    .t-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .t-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--red);
+    }
+
+    .t-year {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .t-item h4 {
+      font-family: 'Merriweather', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .t-item p {
+      font-size: 13.5px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* Leadership */
+    .leader-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .leader-card {
+      text-align: center;
+    }
+
+    .leader-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      font-family: 'Merriweather', serif;
+    }
+
+    .leader-card h4 {
+      font-family: 'Merriweather', serif;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .leader-card p {
+      font-size: 12.5px;
+      color: var(--gray);
+    }
+
+    .leader-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: block;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .value-card {
+      background: var(--light);
+      padding: 28px 24px;
+      border-top: 4px solid var(--red);
+      border-radius: 2px;
+    }
+
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .value-card h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      font-size: 13.5px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* Accountability progress bars */
+    .acc-bar-wrap {
+      background: var(--light);
+      border-radius: 3px;
+      padding: 24px;
+      border-top: 4px solid var(--red);
+      margin-bottom: 28px;
+    }
+
+    .acc-row {
+      margin-bottom: 18px;
+    }
+
+    .acc-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .acc-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .acc-track {
+      background: #ddd;
+      border-radius: 2px;
+      height: 10px;
+    }
+
+    .acc-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .ratings {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rating-card {
+      background: var(--light);
+      padding: 16px 20px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .rating-card .icon {
+      font-size: 1.8rem;
+    }
+
+    .rating-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .rating-card span {
+      font-size: 12.5px;
+      color: var(--gray);
+    }
+
+    /* FAQs */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: #fff;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .faq-icon {
+      color: var(--red);
+      font-size: 1.2rem;
+      transition: transform .2s;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14.5px;
+      color: var(--gray);
+      line-height: 1.75;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    @media(max-width:900px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="top-bar">
+    <div class="top-bar-left"><a href="#">Work With Us</a><a href="#">Media Center</a><a href="#">Hotline:
+        +251989270024</a>
+    </div>
+    <!-- <div class="top-bar-right"><a href="who-we-are.html" class="donate-top">Contact Us</a> -->
+  </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-wrap">
+        <img src="images/ghof 150x50.svg" alt="Image">
+        <!-- <div class="logo-text"><span class="name">Generious Hand Of Relief</span><span class="tagline">Restoring Hope Through Helping Hands</span></div> -->
+      </a>
+      <nav class="main-nav">
+        <div class="nav-item"><a class="nav-link active" href="who-we-are.html">Who We Are</a>
+          <div class="dropdown"><a href="who-we-are.html">Our Mission</a><a href="who-we-are.html">Our History</a><a
+              href="who-we-are.html">Leadership</a><a href="who-we-are.html">Values & Principles</a><a
+              href="who-we-are.html">Accountability & Financials</a><a href="who-we-are.html">FAQs</a><a
+              href="#">Contact Us</a></div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="what-we-do.html">What We Do</a>
+          <div class="dropdown"><a href="what-we-do.html">Our Approach</a><a href="what-we-do.html">Our Work</a><a
+              href="what-we-do.html">Emergencies</a><a href="what-we-do.html">Training</a><a
+              href="what-we-do.html">Research</a></div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="where-we-work.html">Where We Work</a></div>
+        <div class="nav-item"><a class="nav-link" href="stories.html">Stories & News</a></div>
+        <div class="nav-item"><a class="nav-link" href="get-involved.html">Get Involved</a></div>
+        <a href="who-we-are.html" class="nav-link btn-donate-nav">Contact Us</a>
+      </nav>
+      <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a><a href="who-we-are.html">Who We Are</a><a href="what-we-do.html">What We Do</a>
+      <a href="where-we-work.html">Where We Work</a><a href="stories.html">Stories & News</a><a
+        href="get-involved.html">Get Involved</a>
+      <a href="#" style="color:var(--red)">Donate Now</a>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span>Who We Are</div>
+      <h1>Global First Responder. Trusted Partner.</h1>
+      <p>International Medical Corps is a global, humanitarian, nonprofit organization dedicated to saving lives and
+        relieving suffering through health care training and relief and development programs.</p>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="container" style="padding-top:40px">
+    <div class="who-tabs">
+      <button class="who-tab active" data-panel="mission">Our Mission</button>
+      <button class="who-tab" data-panel="history">Our History</button>
+      <button class="who-tab" data-panel="leadership">Leadership</button>
+      <button class="who-tab" data-panel="values">Values & Principles</button>
+      <button class="who-tab" data-panel="accountability">Contact Us</button>
+      <button class="who-tab" data-panel="faqs">FAQs</button>
+    </div>
+
+    <!-- MISSION -->
+    <div class="who-panel active" id="panel-mission">
+      <div class="two-col">
+        <div class="text">
+          <h2 class="section-title">Our Mission</h2>
+          <div class="title-bar"></div>
+          <p>At Generous Hands of Relief, our mission is to provide compassionate humanitarian support to vulnerable
+            individuals and communities facing poverty, hunger, illness, and hardship.</p>
+          <p>We strive to create sustainable and lasting change through community-centered programs, partnerships, and
+            empowerment initiatives. By promoting access to healthcare, nutritious food, clean water, education, and
+            emergency assistance, we work to strengthen families and help communities build safer, healthier, and more
+            resilient futures.</p>
+          <p>Guided by compassion, integrity, and service, we believe every person deserves the opportunity to live with
+            dignity and hope. Through collaboration and dedicated action.</p>
+          <a href="what-we-do.html" class="red-btn">Learn More About Our Approach</a>
+        </div>
+        <img src="images/kbp9.jpg" alt="Image">
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="who-panel" id="panel-history">
+      <h2 class="section-title">Our History</h2>
+      <div class="title-bar"></div>
+      <p style="font-size:15px;color:var(--gray);line-height:1.85;margin-bottom:40px;max-width:760px">We aim to reduce
+        vulnerability and improve the quality of life for the most marginalized populations in Tigray of Ethiopia by
+        providing holistic, multi-sectoral interventions that foster immediate relief and lasting resilience.</p>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-year">1</div>
+          <h4>Community Assessment</h4>
+          <p>Understanding the needs of vulnerable communities and identifying priority areas for support.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-year">2</div>
+          <h4>Strategic Planning</h4>
+          <p>Developing clear goals, sustainable programs, and long-term humanitarian solutions.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-year">3</div>
+          <h4>Building Partnerships</h4>
+          <p>Collaborating with local organizations, healthcare providers, donors, and volunteers.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-year">4</div>
+          <h4>Resource Mobilization</h4>
+          <p>Securing funding, supplies, and support to expand humanitarian impact.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-year">5</div>
+          <h4>Program Implementation</h4>
+          <p>Delivering healthcare, nutrition, education, and relief services effectively.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-year">6</div>
+          <h4>Community Empowerment</h4>
+          <p>Training and supporting communities to become self-reliant and resilient.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-year">7</div>
+          <h4>Monitoring and Evaluation</h4>
+          <p>Measuring progress, improving programs, and ensuring accountability and transparency</p>
+        </div>
+        <div class="t-item">
+          <div class="t-year">8</div>
+          <h4>Sustainable Growth and Expansion</h4>
+          <p>Expanding outreach, strengthening impact, and creating lasting positive change.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERSHIP -->
+    <div class="who-panel" id="panel-leadership">
+      <h2 class="section-title">Our Leadership</h2>
+      <div class="title-bar"></div>
+      <p style="font-size:15px;color:var(--gray);line-height:1.85;margin-bottom:40px;max-width:700px">Our experienced
+        leadership team guides Generous Hands Of Relief in fulfilling its mission of providing emergency relief and
+        long-term development assistance.</p>
+      <div class="leader-grid">
+        <div class="leader-card">
+          <!-- <div class="leader-avatar ph-navy">KG</div> -->
+          <img src="images/kbpp.jpg" alt="Kibrom Gebreanania" class="leader-img">
+          <h4>Kibrom Gebreanania</h4>
+          <p>Manager</p>
+        </div>
+        <div class="leader-card">
+          <!-- <div class="leader-avatar ph-navy">KG</div> -->
+          <img src="images/kbpp.jpg" alt="Kibrom Gebreanania" class="leader-img">
+          <h4>Kibrom Gebreanania</h4>
+          <p>Manager</p>
+        </div>
+        <div class="leader-card">
+          <!-- <div class="leader-avatar ph-navy">KG</div> -->
+          <img src="images/kbpp.jpg" alt="Kibrom Gebreanania" class="leader-img">
+          <h4>Kibrom Gebreanania</h4>
+          <p>Manager</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <div class="who-panel" id="panel-values">
+      <h2 class="section-title">Our Values & Principles</h2>
+      <div class="title-bar"></div>
+      <p style="font-size:15px;color:var(--gray);line-height:1.85;margin-bottom:40px;max-width:720px">Our values guide
+        everything we do — from how we respond in emergencies to how we work with local communities to build lasting
+        capacity.</p>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3>Humanity</h3>
+          <p>We are guided by the humanitarian imperative to save lives and alleviate suffering wherever it is found,
+            without discrimination.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚖️</div>
+          <h3>Impartiality</h3>
+          <p>We provide assistance based solely on need, giving priority to the most urgent cases without adverse
+            distinctions of any kind.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🏛️</div>
+          <h3>Independence</h3>
+          <p>We act independently of political, economic, military or other objectives. Our actions are guided solely by
+            the best interests of our beneficiaries.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌱</div>
+          <h3>Self-Reliance</h3>
+          <p>We train local staff to build lasting capacity so that communities can sustain their own healthcare systems
+            long after we depart.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔍</div>
+          <h3>Accountability</h3>
+          <p>We are accountable to those we serve, our donors and partners, and operate with the highest standards of
+            transparency.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <h3>Innovation</h3>
+          <p>We continuously seek innovative solutions to improve the quality and reach of the healthcare services we
+            deliver.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNTABILITY -->
+    <div class="who-panel" id="panel-accountability">
+      <h2 class="section-title">Contact Information:Generious Hands Of Relief</h2>
+      <div class="title-bar"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px">
+        <div>
+          <h3 style="font-family:'Merriweather',serif;font-size:1.1rem;margin-bottom:14px">Contact Us – Generous Hands
+            of Relief</h3>
+          <p style="font-size:14.5px;color:var(--gray);line-height:1.8;margin-bottom:20px">At Generous Hands of Relief,
+            we believe every message matters. Whether you want to support our mission, request assistance, volunteer, or
+            learn more about our programs, we are here to connect with you.</p>
+          <div class="acc-bar-wrap">
+            <div class="acc-row">
+              <div class="acc-label"><span>Phone Calls</span><strong>87%</strong></div>
+              <div class="acc-track">
+                <div class="acc-fill ph-red" style="width:87%"></div>
+              </div>
+            </div>
+            <div class="acc-row">
+              <div class="acc-label"><span>In person</span><strong>8%</strong></div>
+              <div class="acc-track">
+                <div class="acc-fill ph-navy" style="width:8%"></div>
+              </div>
+            </div>
+            <div class="acc-row">
+              <div class="acc-label"><span>Emails</span><strong>5%</strong></div>
+              <div class="acc-track">
+                <div class="acc-fill" style="width:5%;background:#888"></div>
+              </div>
+            </div>
+          </div>
+          <!-- <a href="#" class="red-btn">Download Annual Report</a> -->
+        </div>
+        <div>
+          <h3 style="font-family:'Merriweather',serif;font-size:1.1rem;margin-bottom:14px">Contact Information</h3>
+          <div class="ratings">
+            <div class="rating-card">
+              <div class="icon">📍</div>
+              <div><strong>Mekelle,Tigray</strong><span>Kebele 17, Hadinet sub city, Salem building</span></div>
+            </div>
+            <div class="rating-card">
+              <div class="icon">📞</div>
+              <div><strong>Phone Number</strong><span>+251 989270024</span></div>
+            </div>
+            <div class="rating-card">
+              <div class="icon">📧</div>
+              <div><strong>Email</strong><span>info@generoushandsofrelief.org</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="who-panel" id="panel-faqs">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="title-bar"></div>
+      <div id="faq-container" style="max-width:760px"></div>
+    </div>
+
+    <div style="padding-bottom:72px"></div>
+  </div><!-- /container -->
+
+  <!-- DONATE BAND -->
+  <div class="donate-band">
+    <h2>Support Our Mission</h2>
+    <p>Your generous gift today helps provide lifesaving care to families and communities who have lost everything.</p>
+    <a href="#" class="donate-band-btn">Donate Now</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="images/ghof 150x50 all white svg.svg" alt="Image">
+        <p></p>
+        <div class="f-socials"><a href="#" class="f-social">f</a><a href="#" class="f-social">𝕏</a><a href="#"
+            class="f-social">▣</a><a href="#" class="f-social">in</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Donate</a></li>
+          <li><a href="#">Give Monthly</a></li>
+          <li><a href="#">Gifts of Hope</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="#">Work With Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Who We Are</h4>
+        <ul>
+          <li><a href="who-we-are.html">Our Mission</a></li>
+          <li><a href="who-we-are.html">Our History</a></li>
+          <li><a href="who-we-are.html">Leadership</a></li>
+          <li><a href="who-we-are.html">Accountability</a></li>
+          <li><a href="who-we-are.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>What We Do</h4>
+        <ul>
+          <li><a href="what-we-do.html">Our Work</a></li>
+          <li><a href="what-we-do.html">Emergencies</a></li>
+          <li><a href="what-we-do.html">Training</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Media Center</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 International Medical Corps · Tax ID: 95-3949646</div>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms &
+          Conditions</a></div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner"><span>Our website uses cookies. By continuing we assume your permission,
+      as detailed in our <a href="#">cookies policy</a>.</span><button class="cookie-btn">Accept</button></div>
+
+  <script src="shared.js"></script>
+  <script>
+    // Tabs
+    document.querySelectorAll('.who-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.who-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.who-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+      });
+    });
+    // FAQs
+    const faqs = [
+      { q: "What is Generious Hands of Relief?", a: "Generious Hands of Relief is a nonprofit humanitarian organization dedicated to supporting vulnerable communities through relief programs, education support, community empowerment, and compassionate outreach initiatives." },
+      { q: "Where is Generious Hands of Relief located?", a: "Our organization is based in Mekelle,Tigray Ethiopia and works with communities in need through local partnerships and outreach programs." },
+      { q: "How can I contact Generious Hands of Relief?", a: "You can contact us through:Email: info@generoushandsofrelief.org Phone: +251 989270024 Address: Kebele 17, Hadinet sub city, Salem building,Mekelle Tigray Ethiopia. You can also reach us through our website contact form and social media pages." },
+      { q: "How can I donate to Generious Hands of Relief?", a: "We welcome financial donations, food supplies, clothing, educational materials, and volunteer support. Donations help us expand our humanitarian and community programs." },
+      { q: "Can I volunteer with Generious Hands of Relief?", a: "Yes. We encourage passionate individuals to join our volunteer programs. Volunteers can support community outreach, fundraising events, education initiatives, and relief activities." },
+      { q: "Who does Generious Hands of Relief help?", a: "We focus on assisting vulnerable families, children, youth, women, and underserved communities through humanitarian aid, empowerment programs, and social support services." },
+      { q: "How can organizations or businesses partner with you?", a: "We welcome partnerships with local businesses, nonprofits, schools, and community organizations that share our vision of creating positive social impact and sustainable community development." },
+    ];
+    const container = document.getElementById('faq-container');
+    faqs.forEach(faq => {
+      const div = document.createElement('div');
+      div.className = 'faq-item';
+      div.innerHTML = `<button class="faq-q">${faq.q}<span class="faq-icon">＋</span></button><div class="faq-a">${faq.a}</div>`;
+      div.querySelector('.faq-q').addEventListener('click', () => div.classList.toggle('open'));
+      container.appendChild(div);
+    });
+  </script>
+</body>
+
+</html>

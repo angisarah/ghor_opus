@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where We Work – International Medical Corps</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .map-placeholder {
+      width: 100%;
+      height: 380px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, #0a2a4a 0%, #1a3a6a 50%, #0a1a3a 100%);
+      display: contents;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .5);
+      font-family: 'Merriweather', serif;
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder .dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 28% 42%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 48% 38%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 65% 40%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 72% 33%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 55% 50%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 33% 58%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 40% 35%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 20% 48%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 80% 30%, rgba(200, 16, 46, .6) 5px, transparent 5px), radial-gradient(circle at 57% 62%, rgba(200, 16, 46, .6) 5px, transparent 5px);
+    }
+
+    .map-placeholder .inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .region-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .region-btn {
+      padding: 9px 20px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gray);
+      transition: all .2s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .region-btn.active,
+    .region-btn:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .countries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .country-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all .2s;
+      cursor: pointer;
+    }
+
+    .country-card:hover {
+      border-color: var(--red);
+      background: #fdf5f6;
+      transform: translateX(4px);
+    }
+
+    .flag {
+      font-size: 1.6rem;
+    }
+
+    .cname {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .region-count {
+      font-size: 13.5px;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .region-count strong {
+      color: var(--red);
+    }
+
+    .ethiopia-map {
+      width: 100%;
+      max-width: 500px;
+      display: block;
+      margin: auto;
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="top-bar">
+    <div class="top-bar-left"><a href="#">Work With Us</a><a href="#">Media Center</a><a href="#">Hotline:
+        +251989270024</a>
+    </div>
+    <!-- <div class="top-bar-right"><a href="who-we-are.html" class="donate-top">Contact Us</a> -->
+  </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-wrap"><img src="images/ghof 150x50.svg" alt="Image">
+        <!-- <div class="logo-text"><span class="name">Generious Hand Of Relief</span><span class="tagline">Restoring Hope Through Helping Hands</span></div></a> -->
+        <nav class="main-nav">
+          <div class="nav-item"><a class="nav-link" href="who-we-are.html">Who We Are</a></div>
+          <div class="nav-item"><a class="nav-link" href="what-we-do.html">What We Do</a></div>
+          <div class="nav-item"><a class="nav-link active" href="where-we-work.html">Where We Work</a>
+            <div class="dropdown"><a href="where-we-work.html">Africa</a><a href="where-we-work.html">Asia</a><a
+                href="where-we-work.html">Middle East</a><a href="where-we-work.html">Europe</a><a
+                href="where-we-work.html">Americas</a></div>
+          </div>
+          <div class="nav-item"><a class="nav-link" href="stories.html">Stories & News</a></div>
+          <div class="nav-item"><a class="nav-link" href="get-involved.html">Get Involved</a></div>
+          <a href="who-we-are.html" class="nav-link btn-donate-nav">Contact Us</a>
+        </nav>
+        <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a><a href="who-we-are.html">Who We Are</a><a href="what-we-do.html">What We Do</a>
+      <a href="where-we-work.html">Where We Work</a><a href="stories.html">Stories & News</a><a
+        href="get-involved.html">Get Involved</a>
+      <a href="#" style="color:var(--red)">Donate Now</a>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span>Where We Work</div>
+      <h1>Operating in Nearly 30 Countries Worldwide</h1>
+      <p>From Africa to the Middle East, Asia to the Americas — wherever people need us most, International Medical
+        Corps is there.</p>
+    </div>
+  </div>
+
+  <div class="container section-pad">
+    <!-- Map -->
+    <div class="map-placeholder">
+      <!-- <div class="dots"></div> -->
+      <!-- <div class="inner"> -->
+      <!-- <div style="font-size:3.5rem;margin-bottom:12px">🌍</div> -->
+      <img src="images/ethiopia2.jpg" alt="Map of Ethiopia" class="ethiopia-map">
+      <!-- <p style="font-size:1rem">IMC operates in nearly 30 countries across 5 regions</p> -->
+      <!-- <p style="font-size:.8rem;margin-top:6px;opacity:.6">● Each dot represents an active IMC operation</p> -->
+      <!-- </div> -->
+    </div>
+
+    <!-- Region filter -->
+    <div class="region-tabs">
+      <button class="region-btn active" data-region="All">All Regions</button>
+      <button class="region-btn" data-region="Africa">🌍 Africa</button>
+      <button class="region-btn" data-region="Asia">🌏 Asia</button>
+      <button class="region-btn" data-region="Middle East">🕌 Middle East</button>
+      <button class="region-btn" data-region="Europe">🌐 Europe</button>
+      <button class="region-btn" data-region="Americas">🌎 Americas</button>
+    </div>
+
+    <p class="region-count" id="region-count"></p>
+    <div class="countries-grid" id="countries-grid"></div>
+  </div>
+
+  <div class="donate-band">
+    <h2>Help Us Reach People Wherever They Are</h2>
+    <p>No matter where disaster strikes, your support helps Generious Hand Of Relief respond quickly and effectively.
+    </p>
+    <a href="what-we-do.html" class="donate-band-btn">Contact Us</a>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="images/ghof 150x50 all white svg.svg" alt="Image">
+        <p></p>
+        <div class="f-socials"><a href="#" class="f-social">f</a><a href="#" class="f-social">𝕏</a><a href="#"
+            class="f-social">▣</a><a href="#" class="f-social">in</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Donate</a></li>
+          <li><a href="#">Give Monthly</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Who We Are</h4>
+        <ul>
+          <li><a href="who-we-are.html">Our Mission</a></li>
+          <li><a href="who-we-are.html">Our History</a></li>
+          <li><a href="who-we-are.html">Leadership</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>What We Do</h4>
+        <ul>
+          <li><a href="what-we-do.html">Our Work</a></li>
+          <li><a href="what-we-do.html">Emergencies</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Generious Hand Of Relief</div>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a></div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner"><span>Our website uses cookies. By continuing we assume your permission,
+      as detailed in our <a href="#">cookies policy</a>.</span><button class="cookie-btn">Accept</button></div>
+  <script src="shared.js"></script>
+  <script>
+    const countries = [
+      // { name: "Cameroon", region: "Africa", flag: "🇨🇲" },
+      // { name: "Central African Republic", region: "Africa", flag: "🇨🇫" },
+      // { name: "Chad", region: "Africa", flag: "🇹🇩" },
+      // { name: "DR Congo", region: "Africa", flag: "🇨🇩" },
+      { name: "Ethiopia", region: "Africa", flag: "🇪🇹" },
+      // { name: "Libya", region: "Africa", flag: "🇱🇾" },
+      // { name: "Mali", region: "Africa", flag: "🇲🇱" },
+      // { name: "Nigeria", region: "Africa", flag: "🇳🇬" },
+      // { name: "Somalia", region: "Africa", flag: "🇸🇴" },
+      // { name: "South Sudan", region: "Africa", flag: "🇸🇸" },
+      // { name: "Sudan", region: "Africa", flag: "🇸🇩" },
+      // { name: "Zimbabwe", region: "Africa", flag: "🇿🇼" },
+      // { name: "Afghanistan", region: "Asia", flag: "🇦🇫" },
+      // { name: "Japan", region: "Asia", flag: "🇯🇵" },
+      // { name: "Myanmar", region: "Asia", flag: "🇲🇲" },
+      // { name: "Pakistan", region: "Asia", flag: "🇵🇰" },
+      // { name: "Philippines", region: "Asia", flag: "🇵🇭" },
+      // { name: "Gaza", region: "Middle East", flag: "🇵🇸" },
+      // { name: "Iraq", region: "Middle East", flag: "🇮🇶" },
+      // { name: "Jordan", region: "Middle East", flag: "🇯🇴" },
+      // { name: "Lebanon", region: "Middle East", flag: "🇱🇧" },
+      // { name: "Syria", region: "Middle East", flag: "🇸🇾" },
+      // { name: "Yemen", region: "Middle East", flag: "🇾🇪" },
+      // { name: "Ukraine", region: "Europe", flag: "🇺🇦" },
+      // { name: "Jamaica", region: "Americas", flag: "🇯🇲" },
+      // { name: "Puerto Rico", region: "Americas", flag: "🇵🇷" },
+      // { name: "United States", region: "Americas", flag: "🇺🇸" },
+      // { name: "Venezuela", region: "Americas", flag: "🇻🇪" },
+    ];
+
+    let activeRegion = 'All';
+
+    function render() {
+      const filtered = activeRegion === 'All' ? countries : countries.filter(c => c.region === activeRegion);
+      document.getElementById('region-count').innerHTML = `Showing <strong>${filtered.length}</strong> ${activeRegion === 'All' ? 'countries across all regions' : 'countries in ' + activeRegion}`;
+      document.getElementById('countries-grid').innerHTML = filtered.map(c =>
+        `<div class="country-card"><span class="flag">${c.flag}</span><span class="cname">${c.name}</span></div>`
+      ).join('');
+    }
+
+    document.querySelectorAll('.region-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRegion = btn.dataset.region;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+
+</html>
