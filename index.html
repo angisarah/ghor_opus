@@ -37,8 +37,8 @@
 
     .home-hero-content h1 {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 500;
+      font-size: clamp(4rem, 4vw, 3.2rem);
+      font-weight: 800;
       line-height: 1.2;
       max-width: 680px;
       margin-bottom: 20px;
@@ -272,168 +272,167 @@
       }
     }
 
-      /* =========================
+    /* =========================
    CORE VALUES SECTION
 ========================= */
 
-.core-values-section {
-  padding: 90px 0;
-  background: #f7f7f7;
-  overflow: hidden;
-}
+    .core-values-section {
+      padding: 90px 0;
+      background: #f7f7f7;
+      overflow: hidden;
+    }
 
-.section-header {
-  margin-bottom: 40px;
-}
+    .section-header {
+      margin-bottom: 40px;
+    }
 
-.section-title {
-  font-size: 40px;
-  font-weight: 800;
-  text-align: center;
-  color: var(--dark);
-}
+    .section-title {
+      font-size: 40px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--dark);
+    }
 
-.cards-wrapper {
-  position: relative;
-}
+    .cards-wrapper {
+      position: relative;
+    }
 
-.values-slider {
-  display: flex;
-  gap: 15px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  padding: 10px 5px 30px;
-  scrollbar-width: none;
-}
+    .values-slider {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px 5px 30px;
+      scrollbar-width: none;
+    }
 
-.values-slider::-webkit-scrollbar {
-  display: none;
-}
+    .values-slider::-webkit-scrollbar {
+      display: none;
+    }
 
-/* CARD */
+    /* CARD */
 
-.value-card {
-  min-width: 380px;
-  max-width: 380px;
-  background: #fff;
-  border-radius: 0;
-  overflow: hidden;
-  flex-shrink: 0;
-  transition: 0.4s ease;
-  border: 1px solid #eee;
-}
+    .value-card {
+      min-width: 380px;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: 0.4s ease;
+      border: 1px solid #eee;
+    }
 
-.value-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 4px 8px rgba(30, 148, 184, .11);
-}
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 4px 8px rgba(30, 148, 184, .11);
+    }
 
-.card-image {
-  height: 260px;
-  overflow: hidden;
-}
+    .card-image {
+      height: 260px;
+      overflow: hidden;
+    }
 
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: 0.5s;
-}
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
 
-.value-card:hover img {
-  transform: scale(1.05);
-}
+    .value-card:hover img {
+      transform: scale(1.05);
+    }
 
-.card-content {
-  padding: 28px;
-}
+    .card-content {
+      padding: 28px;
+    }
 
-.card-tag {
-  display: inline-block;
-  color: var(--red);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-  text-transform: uppercase;
-}
+    .card-tag {
+      display: inline-block;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
 
-.card-content h3 {
+    .card-content h3 {
 
-  font-family: 'Montserrat', sans-serif;
-  font-size: 42px;
-  line-height: 1.1;
-  margin-bottom: 18px;
-  font-weight: 500;
-  color: var(--dark);
-}
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      font-weight: 500;
+      color: var(--dark);
+    }
 
-.card-content p {
-  color: #555;
-  line-height: 1.8;
-  margin-bottom: 20px;
-  font-size: 16px;
-}
+    .card-content p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
 
-.card-content a {
-  text-decoration: none;
-  color: var(--red);
-  font-weight: 400;
-  transition: 0.3s;
-}
+    .card-content a {
+      text-decoration: none;
+      color: var(--red);
+      font-weight: 400;
+      transition: 0.3s;
+    }
 
-.card-content a:hover {
-  color: #d71920;
-}
+    .card-content a:hover {
+      color: #d71920;
+    }
 
-/* NAVIGATION BUTTONS */
+    /* NAVIGATION BUTTONS */
 
-.nav-btn {
-  position: absolute;
-  top: 45%;
-  transform: translateY(-50%);
-  width: 55px;
-  height: 55px;
-  border: none;
-  background: white;
-  color: #111;
-  font-size: 28px;
-  cursor: pointer;
-  z-index: 10;
-  box-shadow: 0 5px 18px rgba(0,0,0,0.1);
-  transition: 0.3s;
-}
+    .nav-btn {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      width: 55px;
+      height: 55px;
+      border: none;
+      background: white;
+      color: #111;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
 
-.nav-btn:hover {
-  background: var(--red);
-  color: white;
-}
+    .nav-btn:hover {
+      background: var(--red);
+      color: white;
+    }
 
-.nav-btn.left {
-  left: -20px;
-}
+    .nav-btn.left {
+      left: -20px;
+    }
 
-.nav-btn.right {
-  right: -20px;
-}
+    .nav-btn.right {
+      right: -20px;
+    }
 
-/* MOBILE */
+    /* MOBILE */
 
-@media (max-width: 768px) {
+    @media (max-width: 768px) {
 
-  .value-card {
-    min-width: 85%;
-  }
+      .value-card {
+        min-width: 85%;
+      }
 
-  .card-content h3 {
-    font-size: 30px;
-  }
+      .card-content h3 {
+        font-size: 30px;
+      }
 
-  .nav-btn {
-    display: none;
-  }
-}
-
+      .nav-btn {
+        display: none;
+      }
+    }
   </style>
 </head>
 
@@ -513,7 +512,7 @@
       <source src="images/herov.mp4" type="video/mp4">
     </video>
     <div class="home-hero-content">
-      <h1>Generious Hands Of Relief</h1>
+      <h1>We Are Generious Hands Of Relief</h1>
       <p>We are a community-led organization dedicated to supporting vulnerable populations and delivering essential aid
         to those in underserved regions.</p>
       <a href="who-we-are.html" class="red-btn hero-cta" style="font-size:16px;padding:14px 38px;">Learn More</a>
@@ -559,134 +558,134 @@
 
   <!-- IMPACT GRID -->
   <section class="core-values-section">
-  <div class="container">
+    <div class="container">
 
-    <div class="section-header">
-      <h2 class="section-title">Our Core Values</h2>
-    </div>
+      <div class="section-header">
+        <h2 class="section-title">Our Core Values</h2>
+      </div>
 
-    <div class="cards-wrapper">
+      <div class="cards-wrapper">
 
-      <button class="nav-btn left" onclick="scrollCards(-1)">
-        &#10094;
-      </button>
+        <button class="nav-btn left" onclick="scrollCards(-1)">
+          &#10094;
+        </button>
 
-      <div class="values-slider" id="valuesSlider">
+        <div class="values-slider" id="valuesSlider">
 
-        <!-- CARD -->
-        <div class="value-card">
-          <div class="card-image">
-            <img src="images/kbp1.jpg" alt="">
-          </div>
+          <!-- CARD -->
+          <div class="value-card">
+            <div class="card-image">
+              <img src="images/kbp1.jpg" alt="">
+            </div>
 
-          <div class="card-content">
-            <span class="card-tag">CORE VALUE</span>
+            <div class="card-content">
+              <span class="card-tag">CORE VALUE</span>
 
-            <h3>Restoring Hope</h3>
+              <h3>Restoring Hope</h3>
 
-            <p>
-              We empower communities to move beyond crisis toward dignity,
-              stability, and self-reliance.
-            </p>
+              <p>
+                We empower communities to move beyond crisis toward dignity,
+                stability, and self-reliance.
+              </p>
 
-<!--             <a href="#">Relief is only the first step our ultimate goal is to restore the belief
+              <!--             <a href="#">Relief is only the first step our ultimate goal is to restore the belief
               that a better tomorrow is possible</a> -->
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="value-card">
-          <div class="card-image">
-            <img src="images/kb_home_story3.jpg" alt="">
+            </div>
           </div>
 
-          <div class="card-content">
-            <span class="card-tag">CORE VALUE</span>
+          <!-- CARD -->
+          <div class="value-card">
+            <div class="card-image">
+              <img src="images/kb_home_story3.jpg" alt="">
+            </div>
 
-            <h3>Neutrality & Independence</h3>
+            <div class="card-content">
+              <span class="card-tag">CORE VALUE</span>
 
-            <p>
-              Our work is humanitarian only. Aid is delivered based on need,
-              never politics.
-            </p>
+              <h3>Neutrality & Independence</h3>
 
-<!--             <a href="#">Our focus is purely
+              <p>
+                Our work is humanitarian only. Aid is delivered based on need,
+                never politics.
+              </p>
+
+              <!--             <a href="#">Our focus is purely
               humanitarian, ensuring that aid reaches people based on beneficiary need, not political affiliation.</a> -->
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="value-card">
-          <div class="card-image">
-            <img src="images/kbp8 (2).jpg" alt="">
+            </div>
           </div>
 
-          <div class="card-content">
-            <span class="card-tag">CORE VALUE</span>
+          <!-- CARD -->
+          <div class="value-card">
+            <div class="card-image">
+              <img src="images/kbp8 (2).jpg" alt="">
+            </div>
 
-            <h3>Secular Identity</h3>
+            <div class="card-content">
+              <span class="card-tag">CORE VALUE</span>
 
-            <p>
-              We respect all faiths while ensuring services are provided
-              without religious bias.
-            </p>
+              <h3>Secular Identity</h3>
 
-            <!-- <a href="#">Our services are provided without religious bias or proselytizing.</a> -->
-          </div>
-        </div>
+              <p>
+                We respect all faiths while ensuring services are provided
+                without religious bias.
+              </p>
 
-        <!-- CARD -->
-        <div class="value-card">
-          <div class="card-image">
-            <img src="images/kbp5.jpg" alt="">
-          </div>
-
-          <div class="card-content">
-            <span class="card-tag">CORE VALUE</span>
-
-            <h3>Inclusivity</h3>
-
-            <p>
-              Every human being deserves equal dignity regardless of ethnicity,
-              age, or gender.
-            </p>
-
-            <!-- <a href="#">We believe that every human being in Ethiopia deserves to be treated with equal dignity</a> -->
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="value-card">
-          <div class="card-image">
-            <img src="images/kbp1.jpg" alt="">
+              <!-- <a href="#">Our services are provided without religious bias or proselytizing.</a> -->
+            </div>
           </div>
 
-          <div class="card-content">
-            <span class="card-tag">CORE VALUE</span>
+          <!-- CARD -->
+          <div class="value-card">
+            <div class="card-image">
+              <img src="images/kbp5.jpg" alt="">
+            </div>
 
-            <h3>Integrity</h3>
+            <div class="card-content">
+              <span class="card-tag">CORE VALUE</span>
 
-            <p>
-              Transparency and accountability guide every program and every
-              contribution.
-            </p>
+              <h3>Inclusivity</h3>
 
-<!--             <a>As a
+              <p>
+                Every human being deserves equal dignity regardless of ethnicity,
+                age, or gender.
+              </p>
+
+              <!-- <a href="#">We believe that every human being in Ethiopia deserves to be treated with equal dignity</a> -->
+            </div>
+          </div>
+
+          <!-- CARD -->
+          <div class="value-card">
+            <div class="card-image">
+              <img src="images/kbp1.jpg" alt="">
+            </div>
+
+            <div class="card-content">
+              <span class="card-tag">CORE VALUE</span>
+
+              <h3>Integrity</h3>
+
+              <p>
+                Transparency and accountability guide every program and every
+                contribution.
+              </p>
+
+              <!--             <a>As a
               non-profit, every resource is dedicated to our mission, ensuring contributions go directly to programs
               that
               save lives.</a> -->
+            </div>
           </div>
+
         </div>
 
+        <button class="nav-btn right" onclick="scrollCards(1)">
+          &#10095;
+        </button>
+
       </div>
-
-      <button class="nav-btn right" onclick="scrollCards(1)">
-        &#10095;
-      </button>
-
     </div>
-  </div>
-</section>
+  </section>
 
 
   <!-- DONATE BAND -->
@@ -813,16 +812,16 @@
       }
     }
 
-      function scrollCards(direction) {
-    const slider = document.getElementById("valuesSlider");
+    function scrollCards(direction) {
+      const slider = document.getElementById("valuesSlider");
 
-    const scrollAmount = 420;
+      const scrollAmount = 420;
 
-    slider.scrollBy({
-      left: direction * scrollAmount,
-      behavior: "smooth"
-    });
-  }
+      slider.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth"
+      });
+    }
 
 
   </script>
