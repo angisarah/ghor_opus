@@ -6,7 +6,36 @@
 // ═══════════════════════════════════════════════════════════
 
 window.STORIES_DATA = [
+  {
+    id: "ange-story-test",
+    title: "ange story test",
+    type: "event",
+    label: "Story",
+    subtitle: "ange-story-test",
+    date: "December 2026",
+    location: "Tigray, Ethiopia",
+    featured: false,
+    excerpt: "",
+    image: "",
+    intro: `First agents got a sandbox. Then they got a computer. Now agents get the whole cloud.
 
+Today we're announcing the Railway Express release, an extraordinarily powerful new way to develop software on Railway.`,
+    images: [
+      { src: "", caption: "test1" },
+      { src: "", caption: "" },
+      { src: "images/uploads/images-1-mxtbcgsx.jpg", caption: "" }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      { title: "", body: `<p></p>
+IMAGE_GALLERY` }
+    ],
+    relatedIds: [],
+    tag: "ange hero",
+    region: "adigrat"
+  },
   {
     id: "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh the Heart of GHR: Volunteers Week",
     type: "event",
