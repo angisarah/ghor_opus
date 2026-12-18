@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GHOR Admin · Content editor</title>
+  <link rel="icon" href="images/ghor80px.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin">
+  <!-- ═══ SIGN-IN ═══ -->
+  <section class="gate" id="gate">
+    <div class="gate-card">
+      <img src="images/ghof 150x50.svg" alt="Generous Hands of Relief" width="150" height="50">
+      <h1>Content editor</h1>
+      <p class="muted">Add, edit and delete <strong>stories</strong> and <strong>programs</strong>. Changes are published
+        by saving the data files to the website's GitHub repository.</p>
+
+      <form id="ghForm" class="stack" autocomplete="off">
+        <div class="row-2">
+          <label>GitHub owner<input class="input" name="owner" required spellcheck="false"></label>
+          <label>Repository<input class="input" name="repo" required spellcheck="false"></label>
+        </div>
+        <div class="row-2">
+          <label>Branch<input class="input" name="branch" required spellcheck="false" value="main"></label>
+          <label>Folder in repo<input class="input" name="dir" spellcheck="false"
+              placeholder="blank = top level"></label>
+        </div>
+        <label>Access token
+          <input class="input" name="token" type="password" required spellcheck="false" autocomplete="off"
+            placeholder="github_pat_…">
+        </label>
+        <label class="check"><input type="checkbox" name="remember"> Remember on this device</label>
+        <button class="btn btn--primary" type="submit">Connect &amp; edit</button>
+        <p class="form-error" id="ghError" role="alert"></p>
+      </form>
+
+      <div class="or"><span>or</span></div>
+      <button class="btn btn--outline" type="button" id="offlineBtn">Work offline (download files)</button>
+
+      <details class="help">
+        <summary>How do I get an access token?</summary>
+        <ol>
+          <li>On GitHub open <em>Settings → Developer settings → Personal access tokens → Fine-grained tokens</em>.</li>
+          <li>Choose <em>Only select repositories</em> and pick this website's repository.</li>
+          <li>Under <em>Repository permissions</em> set <strong>Contents: Read and write</strong> (nothing else).</li>
+          <li>Set an expiry date, create the token and paste it above.</li>
+        </ol>
+        <p>The token stays in this browser only and is sent only to api.github.com. Anyone without it cannot change
+          the website — even if they find this page.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══ EDITOR ═══ -->
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <a href="index.html" class="brand" target="_blank" rel="noopener"><img src="images/ghor80px.svg" alt="" width="32"
+          height="32"><span>GHOR Admin</span></a>
+      <nav class="tabs" role="tablist" aria-label="Content type">
+        <button type="button" role="tab" data-col="stories" aria-selected="true">Stories</button>
+        <button type="button" role="tab" data-col="programs" aria-selected="false">Programs</button>
+      </nav>
+      <span class="conn" id="connInfo"></span>
+      <div class="topbar-actions">
+        <span class="dirty" id="dirtyInfo" hidden>● Unsaved changes</span>
+        <button type="button" class="btn btn--outline btn--sm" id="downloadBtn">Download file</button>
+        <button type="button" class="btn btn--primary btn--sm" id="publishBtn">Publish</button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+        <button type="button" class="icon-btn" id="signOutBtn" aria-label="Sign out" title="Sign out">⎋</button>
+      </div>
+    </header>
+
+    <div class="draft-banner" id="draftBanner" hidden>
+      <span id="draftText"></span>
+      <button type="button" class="btn btn--primary btn--sm" id="draftRestore">Restore</button>
+      <button type="button" class="btn btn--outline btn--sm" id="draftDiscard">Discard</button>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-top">
+          <input class="input" type="search" id="search" placeholder="Search…" aria-label="Search items">
+          <button type="button" class="btn btn--primary btn--sm" id="addBtn">+ New</button>
+        </div>
+        <ul class="item-list" id="itemList" aria-label="Items"></ul>
+      </aside>
+
+      <main class="editor" id="editor" aria-live="polite"></main>
+
+      <aside class="preview">
+        <h2>Card preview</h2>
+        <div id="previewCard"></div>
+        <button type="button" class="btn btn--outline btn--sm" id="previewPageBtn">Preview full page ↗</button>
+        <div class="issues" id="issues"></div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="publishDialog">
+    <form method="dialog" class="stack">
+      <h2>Publish changes</h2>
+      <p class="muted" id="publishSummary"></p>
+      <label>Describe the change<input class="input" id="commitMsg" maxlength="120"></label>
+      <div class="dialog-actions">
+        <button class="btn btn--outline btn--sm" value="cancel">Cancel</button>
+        <button class="btn btn--primary btn--sm" value="ok" id="publishConfirm">Publish now</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="stories-data.js"></script>
+  <script src="program-data.js"></script>
+  <script src="js/serialize.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

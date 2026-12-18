@@ -3,371 +3,135 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What We Do – International Medical Corps</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>What We Do · Generous Hands of Relief</title>
+  <meta name="description" content="Health, nutrition, WASH, education, protection and livelihood programs for vulnerable communities in Tigray, Ethiopia.">
+  <link rel="icon" href="images/ghor80px.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="shared.css">
   <style>
-    .approach-split {
+    .split {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(32px, 6vw, 80px);
       align-items: center;
-      margin-bottom: 72px;
     }
 
-    .approach-split .text h2 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.7rem;
-      font-weight: 300;
-      margin-bottom: 16px;
-    }
-
-    .approach-split .text p {
-      font-size: 15px;
-      color: var(--gray);
-      line-height: 1.8;
-      margin-bottom: 18px;
-    }
-
-    .program-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .program-card {
-      background: #fff;
-      /* border: 1px solid var(--border); */
-      border-radius: 8px;
-      padding: 28px 24px;
-      /* border-top: 4px solid var(--red); */
-      transition: box-shadow .2s, transform .2s;
-      box-shadow: 0 4px 8px rgba(30, 148, 184, .11);
-
-    }
-
-    .program-card:hover {
-      box-shadow: 0 10px 32px rgba(30, 148, 184, .11);
-      transform: translateY(-3px);
-    }
-
-    .prog-icon {
-      font-size: 2.2rem;
-      margin-bottom: 16px;
-    }
-
-    .program-card h3 {
-      font-family: 'Merriweather', serif;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .program-card p {
-      font-size: 13.5px;
-      color: var(--gray);
-      line-height: 1.65;
-      margin-bottom: 16px;
-    }
-
-    .program-card a {
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .emergency-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-    }
-
-    .em-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 3px;
-      min-height: 240px;
-    }
-
-    .em-bg {
+    .split-img {
       width: 100%;
-      height: 100%;
-      min-height: 240px;
-      transition: transform .4s;
-      display: block;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 28px;
+      box-shadow: var(--shadow-lg);
     }
 
-    .em-card:hover .em-bg {
-      transform: scale(1.05);
-    }
-
-    .em-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, .8), transparent 55%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 20px;
-      color: #fff;
-    }
-
-    .em-overlay h3 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .em-overlay p {
+    .step-num {
+      font-family: var(--font-head);
       font-size: 13px;
-      opacity: .88;
-      margin-bottom: 10px;
-      line-height: 1.5;
+      font-weight: 800;
+      letter-spacing: .14em;
+      color: var(--brand);
     }
 
-    .em-overlay a {
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .alt-section {
-      background: var(--light);
-      padding: 64px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    @media(max-width:900px) {
-      .approach-split {
+    @media (max-width: 860px) {
+      .split {
         grid-template-columns: 1fr;
+      }
+
+      .split-img {
+        aspect-ratio: 16 / 10;
       }
     }
   </style>
 </head>
 
 <body>
-
-  <!-- TOPBAR -->
-  <div class="top-bar">
-    <div class="top-bar-left"><a href="#">Work With Us</a><a href="#">Media Center</a><a href="#">Hotline:
-        +251989270024</a>
-    </div>
-    <!-- <div class="top-bar-right"><a href="who-we-are.html" class="donate-top">Contact Us</a> -->
-  </div>
-  </div>
-
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo-wrap"><img src="images/ghof 150x50.svg" alt="Image">
-        <!-- <div class="logo-text"><span class="name">Generious Hand Of Relief</span><span class="tagline">Restoring Hope Through Helping Hands</span></div></a> -->
-        <nav class="main-nav">
-          <div class="nav-item"><a class="nav-link" href="who-we-are.html">Who We Are</a></div>
-          <div class="nav-item"><a class="nav-link active" href="what-we-do.html">What We Do</a>
-            <div class="dropdown"><a href="what-we-do.html">Our Approach</a><a href="what-we-do.html">Our Work</a><a
-                href="what-we-do.html">Emergencies & Disaster Relief</a><a href="what-we-do.html">Training</a><a
-                href="what-we-do.html">Research</a><a href="what-we-do.html">Partnerships</a></div>
-          </div>
-          <div class="nav-item"><a class="nav-link" href="where-we-work.html">Where We Work</a></div>
-          <div class="nav-item"><a class="nav-link" href="stories.html">Stories & News</a></div>
-          <div class="nav-item"><a class="nav-link" href="get-involved.html">Get Involved</a></div>
-          <a href="who-we-are.html" class="nav-link btn-donate-nav">Contact Us</a>
-        </nav>
-        <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
-    </div>
-    <div class="mobile-nav" id="mobileNav">
-      <a href="index.html">Home</a><a href="who-we-are.html">Who We Are</a><a href="what-we-do.html">What We Do</a>
-      <a href="where-we-work.html">Where We Work</a><a href="stories.html">Stories & News</a><a
-        href="get-involved.html">Get Involved</a>
-      <a href="#" style="color:var(--red)">Donate Now</a>
-    </div>
-  </header>
-
-  <div class="page-hero">
-    <div class="page-hero-inner">
-      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span>What We Do</div>
-      <h1>Empowering Communities Through Humanitarian Support</h1>
-      <p>At Generous Hands of Relief, we are dedicated to improving lives and strengthening communities through
-        compassionate humanitarian support. Our work focuses on addressing critical needs in health, nutrition,
-        community development, and emergency assistance for vulnerable individuals and families in Ethiopia.</p>
-    </div>
-  </div>
-
-  <!-- OUR APPROACH -->
-  <div class="container section-pad">
-    <div class="approach-split">
-      <img src="images/kbp1.jpg" alt="Image">
-      <div class="text">
-        <h2 class="section-title">Our Approach: Relief to Self-Reliance</h2>
-        <div class="title-bar"></div>
-        <p>At Generous Hands of Relief, our approach is centered on compassion, community partnership, and sustainable
-          impact. We work closely with local communities to understand their needs and develop practical solutions that
-          address the root causes of poverty, hunger, and limited access to healthcare and essential services.</p>
-        <p>We believe that lasting change happens when communities are empowered and included in the process. Through
-          collaboration, education, humanitarian assistance, and capacity-building programs, we aim to provide not only
-          immediate relief but also long-term support that helps individuals and families become stronger and more
-          self-reliant.</p>
-        <p>Our work is guided by dignity, transparency, accountability, and a commitment to serving vulnerable
-          populations with care and respect.</p>
-        <a href="#" class="red-btn">Learn More</a>
-      </div>
-    </div>
-
-    <!-- PROGRAMS -->
-    <h2 class="section-title centered">Our Programs</h2>
-    <div class="title-bar centered"></div>
-    <div class="program-grid" id="programsGrid"></div>
-  </div>
-
-  <!-- EMERGENCIES -->
-  <!-- <div class="alt-section">
-    <div class="container">
-      <h2 class="section-title centered">Active Projects</h2>
-      <div class="title-bar centered"></div>
-      <div class="emergency-grid">
-        <div class="em-card">
-          <div class="ph ph-red em-bg"></div>
-          <div class="em-overlay">
-            <h3>Israel & Gaza</h3>
-            <p>Urgent humanitarian assistance is critically needed across the region as the crisis continues to
-              escalate.</p><a href="emergency-detail.html?emergency=ukraine">Read More →</a>
-          </div>
-        </div>
-        <div class="em-card">
-          <div class="ph ph-amber em-bg"></div>
-          <div class="em-overlay">
-            <h3>Sudan Crisis</h3>
-            <p>Ongoing conflict has displaced millions and devastated the country's health infrastructure.</p><a
-              href="emergency-detail.html?emergency=ukraine">Read More →</a>
-          </div>
-        </div>
-        <div class="em-card">
-          <div class="ph ph-navy em-bg"></div>
-          <div class="em-overlay">
-            <h3>War in Ukraine</h3>
-            <p>We are providing relief to people affected by the ongoing conflict in Ukraine and surrounding regions.
-            </p><a href="emergency-detail.html?emergency=ukraine">Read More →</a>
-          </div>
-        </div>
-        <div class="em-card">
-          <div class="ph ph-green em-bg"></div>
-          <div class="em-overlay">
-            <h3>Global Hunger Crisis</h3>
-            <p>We are battling world hunger and food insecurity by providing aid and training to vulnerable groups.</p>
-            <a href="emergency-detail.html?emergency=ukraine">Read More →</a>
-          </div>
-        </div>
-        <div class="em-card">
-          <div class="ph ph-teal em-bg"></div>
-          <div class="em-overlay">
-            <h3>Myanmar Earthquake</h3>
-            <p>Rapidly deploying teams to provide emergency medical care following the devastating earthquake.</p><a
-              href="emergency-detail.html?emergency=ukraine">Read More →</a>
-          </div>
-        </div>
-        <div class="em-card">
-          <div class="ph ph-brown em-bg"></div>
-          <div class="em-overlay">
-            <h3>Hurricane Melissa – Jamaica</h3>
-            <p>Six months after the Category 5 hurricane, we continue providing recovery support to affected
-              communities.</p><a href="emergency-detail.html?emergency=ukraine">Read More →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div> -->
-
-  <!-- STATS -->
-  <div class="stats-band">
-    <div class="stats-grid">
-      <div><span class="stat-num">15.6M</span>
-        <div class="stat-lbl">People helped worldwide in 2025</div>
-      </div>
-      <div><span class="stat-num">9.1M</span>
-        <div class="stat-lbl">Health consultations provided</div>
-      </div>
-      <div><span class="stat-num">153K</span>
-        <div class="stat-lbl">Babies delivered safely</div>
-      </div>
-      <div><span class="stat-num">3.9M</span>
-        <div class="stat-lbl">People with clean water access</div>
-      </div>
-      <div><span class="stat-num">72K</span>
-        <div class="stat-lbl">People in training programs</div>
-      </div>
-      <div><span class="stat-num">~30</span>
-        <div class="stat-lbl">Countries of operation</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="donate-band">
-    <h2>Help Us Respond to Emergencies Around the World</h2>
-    <p>Your gift enables us to be first on the ground in any emergency, anywhere in the world.</p>
-    <a href="#" class="donate-band-btn">Donate Now</a>
-  </div>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand"><img src="images/ghof 150x50 all white svg.svg" alt="Image">
-        <p></p>
-        <div class="f-socials"><a href="#" class="f-social">f</a><a href="#" class="f-social">𝕏</a><a href="#"
-            class="f-social">▣</a><a href="#" class="f-social">in</a></div>
-      </div>
-      <div class="footer-col">
-        <h4>Get Involved</h4>
-        <ul>
-          <li><a href="#">Donate</a></li>
-          <li><a href="#">Give Monthly</a></li>
-          <li><a href="get-involved.html">Get Involved</a></li>
-          <li><a href="#">Work With Us</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Who We Are</h4>
-        <ul>
-          <li><a href="who-we-are.html">Our Mission</a></li>
-          <li><a href="who-we-are.html">Our History</a></li>
-          <li><a href="who-we-are.html">Leadership</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>What We Do</h4>
-        <ul>
-          <li><a href="what-we-do.html">Our Work</a></li>
-          <li><a href="what-we-do.html">Our Approach</a></li>
-          <li><a href="what-we-do.html">Emergencies</a></li>
-          <li><a href="what-we-do.html">Training</a></li>
-          <li><a href="#">Contact Us</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 International Medical Corps · Tax ID: 95-3949646</div>
-      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms &
-          Conditions</a></div>
-    </div>
-  </footer>
-
-  <div class="cookie-banner" id="cookieBanner"><span>Our website uses cookies. By continuing we assume your permission,
-      as detailed in our <a href="#">cookies policy</a>.</span><button class="cookie-btn">Accept</button></div>
+  <header id="site-header"></header>
   <script src="shared.js"></script>
+
+  <main id="main">
+    <section class="page-hero" style="--hero-img:url('images/kbp1.jpg')">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">What We Do</span></nav>
+        <h1>Empowering communities through humanitarian support</h1>
+        <p>We address critical needs in health, nutrition, clean water, education, protection and livelihoods for vulnerable individuals and families in Ethiopia.</p>
+      </div>
+    </section>
+    <section class="section" id="approach">
+      <div class="container split">
+        <img class="split-img reveal" src="images/kbp1.jpg" alt="GHOR team members with community members" loading="lazy">
+        <div class="reveal" style="--d:.1s">
+          <span class="eyebrow">Our approach</span>
+          <h2 class="section-title">From relief to self-reliance</h2>
+          <div class="prose">
+            <p>Our approach is centered on compassion, community partnership and sustainable impact. We work closely with
+              local communities to understand their needs and develop practical solutions that address the root causes of
+              poverty, hunger and limited access to healthcare and essential services.</p>
+            <p>Lasting change happens when communities are empowered and included. Through collaboration, education,
+              humanitarian assistance and capacity-building, we provide immediate relief and long-term support that helps
+              families become stronger and more self-reliant.</p>
+            <p>Our work is guided by dignity, transparency, accountability and a commitment to serving vulnerable people
+              with care and respect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="programs">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Our programs</span>
+          <h2 class="section-title">Where your support goes</h2>
+          <p class="lead">Integrated programs that meet urgent needs today and build resilience for tomorrow.</p>
+        </div>
+        <div class="grid grid--4" id="programsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">How we work</span>
+          <h2 class="section-title">Listen. Respond. Strengthen. Sustain.</h2>
+        </div>
+        <div class="grid grid--4">
+          <article class="card reveal"><div class="card-body"><span class="step-num">01 · LISTEN</span>
+            <h3 class="card-title">Community assessment</h3>
+            <p class="card-text">We start by understanding the needs of vulnerable communities and identifying priority areas together.</p></div></article>
+          <article class="card reveal"><div class="card-body"><span class="step-num">02 · RESPOND</span>
+            <h3 class="card-title">Life-saving relief</h3>
+            <p class="card-text">We deliver healthcare, nutrition, clean water, education and protection services where they are needed most.</p></div></article>
+          <article class="card reveal"><div class="card-body"><span class="step-num">03 · STRENGTHEN</span>
+            <h3 class="card-title">Local capacity</h3>
+            <p class="card-text">We train and support local volunteers, health workers and partners so communities can lead their own recovery.</p></div></article>
+          <article class="card reveal"><div class="card-body"><span class="step-num">04 · SUSTAIN</span>
+            <h3 class="card-title">Accountable growth</h3>
+            <p class="card-text">We monitor progress, report transparently and expand what works to create lasting change.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Help us respond where it matters most</h2>
+        <p>Your gift lets our teams act quickly when families need help — and stay to help them rebuild.</p>
+        <div class="actions"><a href="get-involved.html#donate" class="btn btn--light btn--lg">Donate now</a>
+          <a href="get-involved.html#more" class="btn btn--glass btn--lg">Partner with us</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="program-data.js"></script>
+  <script src="js/programs.js"></script>
 </body>
 
 </html>
-
-
-<script src="program-data.js"></script>
-<script>
-  document.getElementById('programsGrid').innerHTML = PROGRAMS_DATA.map(p => `
-    <div class="program-card">
-      <div class="prog-icon">${p.icon}</div>
-      <h3>${p.title}</h3>
-      <p>${p.summary}</p>
-      <a href="${programUrl(p.id)}">Learn more →</a>
-    </div>`
-  ).join('');
-</script>

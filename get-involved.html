@@ -3,176 +3,137 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Get Involved – International Medical Corps</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Get Involved · Generous Hands of Relief</title>
+  <meta name="description" content="Donate, volunteer or partner with Generous Hands of Relief to support families in Tigray, Ethiopia.">
+  <link rel="icon" href="images/ghor80px.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="shared.css">
   <style>
-    /* Impact multiplier */
-    .impact-hero {
-      background: var(--navy);
-      color: #fff;
-      text-align: center;
-      padding: 64px 24px;
-    }
-
-    .impact-hero .big-num {
-      font-family: 'Merriweather', serif;
-      font-size: 5.5rem;
-      font-weight: 700;
-      color: var(--red);
-      display: block;
-      line-height: 1;
-    }
-
-    .impact-hero p {
-      font-size: 1.15rem;
-      opacity: .85;
-      max-width: 500px;
-      margin: 14px auto 28px;
-      line-height: 1.7;
-    }
-
-    /* Give options */
-    .give-grid {
+    .donate-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
     }
 
-    .give-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 32px 26px;
-      text-align: center;
-      transition: all .25s;
-      border-top: 4px solid transparent;
+    .donate-box {
+      padding: clamp(24px, 4vw, 40px);
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
     }
 
-    .give-card:hover {
-      border-top-color: var(--red);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, .1);
-      transform: translateY(-4px);
+    .donate-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
     }
 
-    .give-icon {
-      font-size: 2.4rem;
-      margin-bottom: 16px;
-    }
-
-    .give-card h3 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .give-card p {
-      font-size: 13.5px;
-      color: var(--gray);
-      line-height: 1.65;
-      margin-bottom: 22px;
-    }
-
-    /* Gift catalog */
-    .gift-section {
-      background: var(--light);
-      padding: 64px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .gift-inner {
+    .freq {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      margin: 18px 0;
     }
 
-    .gift-text h2 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.7rem;
-      font-weight: 300;
-      margin-bottom: 16px;
-    }
-
-    .gift-text p {
-      font-size: 15px;
-      color: var(--gray);
-      line-height: 1.8;
-      margin-bottom: 24px;
-    }
-
-    .gift-text .btn-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .gift-img {
-      min-height: 300px;
-      border-radius: 3px;
-      display: block;
-    }
-
-    /* Donate amount picker */
-    .donate-amounts {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .amount-btn {
-      padding: 11px 22px;
-      border: 2px solid var(--border);
-      border-radius: 3px;
-      background: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--dark);
+    .freq button,
+    .amounts button {
+      border: 0;
       cursor: pointer;
-      font-family: inherit;
+      font-weight: 700;
       transition: all .2s;
     }
 
-    .amount-btn.active,
-    .amount-btn:hover {
-      border-color: var(--red);
-      color: var(--red);
-      background: #fdf5f6;
+    .freq button {
+      padding: 10px;
+      border-radius: 999px;
+      background: none;
+      color: var(--muted);
     }
 
-    .amount-custom {
+    .freq button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .amounts button {
+      padding: 14px 8px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+    }
+
+    .amounts button:hover {
+      border-color: var(--brand);
+    }
+
+    .amounts button[aria-pressed="true"] {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .donate-box .btn {
       width: 100%;
-      padding: 12px 16px;
-      border: 2px solid var(--border);
-      border-radius: 3px;
-      font-size: 15px;
-      font-family: inherit;
-      outline: none;
-      transition: border-color .2s;
+      margin-top: 14px;
     }
 
-    .amount-custom:focus {
-      border-color: var(--red);
+    .ways {
+      display: grid;
+      gap: 12px;
     }
 
-    .donate-widget {
-      background: var(--light);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 32px;
+    .way {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px;
     }
 
-    .donate-widget h3 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 20px;
+    .way .card-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0;
     }
 
-    @media(max-width:900px) {
-      .gift-inner {
+    .way strong {
+      display: block;
+      font-family: var(--font-head);
+    }
+
+    .way small {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .give .btn {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    @media (max-width: 860px) {
+      .donate-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -180,279 +141,133 @@
 </head>
 
 <body>
-
-  <!-- TOPBAR -->
-  <div class="top-bar">
-    <div class="top-bar-left"><a href="#">Work With Us</a><a href="#">Media Center</a><a href="#">Hotline:
-        +251989270024</a>
-    </div>
-    <!-- <div class="top-bar-right"><a href="who-we-are.html" class="donate-top">Contact Us</a> -->
-  </div>
-  </div>
-
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo-wrap"><img src="images/ghof 150x50.svg" alt="Image">
-        <!-- <div class="logo-text"><span class="name">Generious Hand Of Relief</span><span class="tagline">Generious Hand Of Relief</span></div></a> -->
-        <nav class="main-nav">
-          <div class="nav-item"><a class="nav-link" href="who-we-are.html">Who We Are</a></div>
-          <div class="nav-item"><a class="nav-link" href="what-we-do.html">What We Do</a></div>
-          <div class="nav-item"><a class="nav-link" href="where-we-work.html">Where We Work</a></div>
-          <div class="nav-item"><a class="nav-link" href="stories.html">Stories & News</a></div>
-          <div class="nav-item"><a class="nav-link active" href="get-involved.html">Get Involved</a>
-            <div class="dropdown"><a href="#">Donate</a><a href="#">Donate Monthly</a><a href="#">Gifts of Hope
-                Catalog</a><a href="#">Start a Fundraiser</a><a href="#">Corporate Partnerships</a><a href="#">Work With
-                Us</a><a href="#">Attend an Event</a></div>
-          </div>
-          <a href="who-we-are.html" class="nav-link btn-donate-nav">Contact Us</a>
-        </nav>
-        <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
-    </div>
-    <div class="mobile-nav" id="mobileNav">
-      <a href="index.html">Home</a><a href="who-we-are.html">Who We Are</a><a href="what-we-do.html">What We Do</a>
-      <a href="where-we-work.html">Where We Work</a><a href="stories.html">Stories & News</a><a
-        href="get-involved.html">Get Involved</a>
-      <a href="#" style="color:var(--red)">Donate Now</a>
-    </div>
-  </header>
-
-  <div class="page-hero">
-    <div class="page-hero-inner">
-      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span>Get Involved</div>
-      <h1>Get Involved</h1>
-      <p>There are many ways to support International Medical Corps — from donating to starting your own fundraiser,
-        attending an event or working with us directly in the field.</p>
-    </div>
-  </div>
-
-  <!-- IMPACT HERO -->
-  <div class="impact-hero">
-    <span class="big-num">$30</span>
-    <p>For every $1 you donate, we unlock an additional $30 in grants from institutions, donated medicines and supplies
-      — a 30:1 leverage ratio.</p>
-    <a href="#" class="donate-band-btn" style="background:#fff;color:var(--red)">Donate Now</a>
-  </div>
-
-  <!-- DONATE WIDGET + WAYS TO GIVE -->
-  <div class="container section-pad">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:72px;align-items:start">
-      <div>
-        <h2 class="section-title">Make a Donation</h2>
-        <div class="title-bar"></div>
-        <div class="donate-widget">
-          <h3>Choose Your Gift Amount</h3>
-          <div class="donate-amounts">
-            <button class="amount-btn" onclick="selectAmount(this)">$25</button>
-            <button class="amount-btn active" onclick="selectAmount(this)">$50</button>
-            <button class="amount-btn" onclick="selectAmount(this)">$100</button>
-            <button class="amount-btn" onclick="selectAmount(this)">$250</button>
-            <button class="amount-btn" onclick="selectAmount(this)">$500</button>
-          </div>
-          <input class="amount-custom" type="text" placeholder="Other amount ($)">
-          <div style="display:flex;gap:10px;margin-top:14px">
-            <button class="red-btn" style="flex:1">Give Once</button>
-            <button class="outline-btn" style="flex:1">Give Monthly</button>
-          </div>
-          <p style="font-size:12px;color:var(--gray);margin-top:14px;line-height:1.6">Your gift is tax-deductible. Tax
-            ID: 95-3949646. For every $1 donated, we unlock $30 in additional resources.</p>
-        </div>
-      </div>
-      <div>
-        <h2 class="section-title">Ways to Give</h2>
-        <div class="title-bar"></div>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div
-            style="background:var(--light);padding:16px 20px;border-radius:3px;border-left:4px solid var(--red);display:flex;align-items:center;gap:14px">
-            <span style="font-size:1.5rem">💳</span>
-            <div><strong style="display:block;font-size:14px;margin-bottom:2px">Online Donation</strong><span
-                style="font-size:13px;color:var(--gray)">Fast, secure and tax-deductible</span></div><a href="#"
-              class="red-btn" style="margin-left:auto;padding:8px 16px;font-size:13px">Donate</a>
-          </div>
-          <div
-            style="background:var(--light);padding:16px 20px;border-radius:3px;border-left:4px solid var(--navy);display:flex;align-items:center;gap:14px">
-            <span style="font-size:1.5rem">🔄</span>
-            <div><strong style="display:block;font-size:14px;margin-bottom:2px">Monthly Giving</strong><span
-                style="font-size:13px;color:var(--gray)">Sustain our year-round response</span></div><a href="#"
-              class="outline-btn" style="margin-left:auto;padding:7px 14px;font-size:13px">Join</a>
-          </div>
-          <div
-            style="background:var(--light);padding:16px 20px;border-radius:3px;border-left:4px solid #888;display:flex;align-items:center;gap:14px">
-            <span style="font-size:1.5rem">₿</span>
-            <div><strong style="display:block;font-size:14px;margin-bottom:2px">Cryptocurrency</strong><span
-                style="font-size:13px;color:var(--gray)">Donate Bitcoin, Ethereum and more</span></div><a href="#"
-              class="outline-btn" style="margin-left:auto;padding:7px 14px;font-size:13px">Learn More</a>
-          </div>
-          <div
-            style="background:var(--light);padding:16px 20px;border-radius:3px;border-left:4px solid #888;display:flex;align-items:center;gap:14px">
-            <span style="font-size:1.5rem">🏢</span>
-            <div><strong style="display:block;font-size:14px;margin-bottom:2px">Corporate Partnership</strong><span
-                style="font-size:13px;color:var(--gray)">Amplify impact through your business</span></div><a href="#"
-              class="outline-btn" style="margin-left:auto;padding:7px 14px;font-size:13px">Partner</a>
-          </div>
-          <div
-            style="background:var(--light);padding:16px 20px;border-radius:3px;border-left:4px solid #888;display:flex;align-items:center;gap:14px">
-            <span style="font-size:1.5rem">📜</span>
-            <div><strong style="display:block;font-size:14px;margin-bottom:2px">Legacy Giving</strong><span
-                style="font-size:13px;color:var(--gray)">Leave a lasting impact in your will</span></div><a href="#"
-              class="outline-btn" style="margin-left:auto;padding:7px 14px;font-size:13px">Learn More</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Give options -->
-    <h2 class="section-title centered">More Ways to Get Involved</h2>
-    <div class="title-bar centered"></div>
-    <div class="give-grid">
-      <div class="give-card">
-        <div class="give-icon">🎁</div>
-        <h3>Gifts of Hope</h3>
-        <p>Give a meaningful, tangible gift in someone's honor — from providing vaccines to funding clean water for a
-          community.</p><a href="#" class="red-btn">Shop Now</a>
-      </div>
-      <div class="give-card">
-        <div class="give-icon">🕯️</div>
-        <h3>Memorial Giving</h3>
-        <p>Honor a loved one's memory with a gift that saves lives and relieves suffering in their name.</p><a href="#"
-          class="red-btn">Give in Memory</a>
-      </div>
-      <div class="give-card">
-        <div class="give-icon">📣</div>
-        <h3>Start a Fundraiser</h3>
-        <p>Rally your friends, family and colleagues around a cause that matters. Start your own fundraising campaign
-          today.</p><a href="#" class="red-btn">Start Fundraising</a>
-      </div>
-      <div class="give-card">
-        <div class="give-icon">🏢</div>
-        <h3>Corporate Giving</h3>
-        <p>Partner with us to create real, measurable impact and amplify the reach of our programs worldwide.</p><a
-          href="#" class="red-btn">Partner With Us</a>
-      </div>
-      <div class="give-card">
-        <div class="give-icon">💼</div>
-        <h3>Work With Us</h3>
-        <p>Join our dedicated team of professionals working on the front lines of global health emergencies worldwide.
-        </p><a href="#" class="red-btn">View Openings</a>
-      </div>
-      <div class="give-card">
-        <div class="give-icon">📅</div>
-        <h3>Attend an Event</h3>
-        <p>Connect with our community at upcoming galas, community fundraisers, webinars and advocacy days.</p><a
-          href="#" class="red-btn">See Events</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- GIFTS OF HOPE -->
-  <div class="gift-section">
-    <div class="container">
-      <div class="gift-inner">
-        <div class="gift-text">
-          <div class="card-label">Featured</div>
-          <h2>Gifts of Hope Catalog</h2>
-          <p>Give a meaningful, tangible gift in someone's honor — from providing lifesaving vaccines to funding clean
-            water access for an entire community. You can also send an optional e-card to let them know about this
-            special gift.</p>
-          <div class="btn-row">
-            <a href="#" class="red-btn">Shop the Catalog</a>
-            <a href="#" class="outline-btn">Learn More</a>
-          </div>
-        </div>
-        <div class="ph ph-green gift-img"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STATS -->
-  <div class="stats-band">
-    <div class="stats-grid">
-      <div><span class="stat-num">$30</span>
-        <div class="stat-lbl">Unlocked for every $1 donated</div>
-      </div>
-      <div><span class="stat-num">87%</span>
-        <div class="stat-lbl">Goes directly to programs</div>
-      </div>
-      <div><span class="stat-num">4⭐</span>
-        <div class="stat-lbl">Charity Navigator rating</div>
-      </div>
-      <div><span class="stat-num">40+</span>
-        <div class="stat-lbl">Years of lifesaving service</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="donate-band">
-    <h2>Every Gift Makes a Difference</h2>
-    <p>No matter how you choose to support us, your involvement helps save lives and relieve suffering around the world.
-    </p>
-    <a href="#" class="donate-band-btn">Donate Now</a>
-  </div>
-
-  <div class="signup-band">
-    <div class="signup-band-inner">
-      <h2>Stay Connected</h2>
-      <p>Sign up for email updates to learn how your support is making a difference in the world.</p>
-      <div class="signup-form">
-        <div class="form-row"><input type="text" placeholder="First Name *"><input type="text"
-            placeholder="Last Name *"></div>
-        <input type="email" placeholder="Email Address *">
-        <button class="sub-btn">Get Email Updates</button>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand"><img src="images/ghof 150x50 all white svg.svg" alt="Image">
-        <p></p>
-        <div class="f-socials"><a href="#" class="f-social">f</a><a href="#" class="f-social">𝕏</a><a href="#"
-            class="f-social">▣</a><a href="#" class="f-social">in</a></div>
-      </div>
-      <div class="footer-col">
-        <h4>Get Involved</h4>
-        <ul>
-          <li><a href="#">Donate</a></li>
-          <li><a href="#">Give Monthly</a></li>
-          <li><a href="#">Gifts of Hope</a></li>
-          <li><a href="#">Start a Fundraiser</a></li>
-          <li><a href="get-involved.html">All Ways to Give</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Who We Are</h4>
-        <ul>
-          <li><a href="who-we-are.html">Our Mission</a></li>
-          <li><a href="who-we-are.html">Our History</a></li>
-          <li><a href="who-we-are.html">Leadership</a></li>
-          <li><a href="who-we-are.html">FAQs</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>What We Do</h4>
-        <ul>
-          <li><a href="what-we-do.html">Our Work</a></li>
-          <li><a href="what-we-do.html">Emergencies</a></li>
-          <li><a href="what-we-do.html">Training</a></li>
-          <li><a href="#">Contact Us</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 International Medical Corps · Tax ID: 95-3949646</div>
-      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms &
-          Conditions</a></div>
-    </div>
-  </footer>
-
-  <div class="cookie-banner" id="cookieBanner"><span>Our website uses cookies. By continuing we assume your permission,
-      as detailed in our <a href="#">cookies policy</a>.</span><button class="cookie-btn">Accept</button></div>
+  <header id="site-header"></header>
   <script src="shared.js"></script>
-  <script>
-    function selectAmount(btn) {
-      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-  </script>
+
+  <main id="main">
+    <section class="page-hero" style="--hero-img:url('images/kbp5.jpg')">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Get Involved</span></nav>
+        <h1>Your generosity, their new beginning</h1>
+        <p>There are many ways to support Generous Hands of Relief — give once or monthly, volunteer, fundraise or partner with us.</p>
+      </div>
+    </section>
+    <section class="section" id="donate">
+      <div class="container donate-grid">
+        <div class="reveal">
+          <span class="eyebrow">Make a donation</span>
+          <h2 class="section-title">Every gift makes a difference</h2>
+          <div class="prose">
+            <p>Your donation helps us provide nutrition support, health care, clean water, school supplies and trauma
+              recovery to families who need it most.</p>
+            <p>Gifts can be one-time or monthly. Monthly giving lets us plan ahead and stay with communities for the long
+              run.</p>
+          </div>
+        </div>
+        <form class="donate-box reveal" id="donateForm" novalidate>
+          <h3>Choose your gift</h3>
+          <p class="lead" style="font-size:13px">Amounts in US dollars.</p>
+          <div class="freq" role="group" aria-label="Frequency">
+            <button type="button" data-freq="once" aria-pressed="true">Give once</button>
+            <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
+          </div>
+          <div class="amounts" role="group" aria-label="Amount">
+            <button type="button" data-amount="25" aria-pressed="false">$25</button>
+            <button type="button" data-amount="50" aria-pressed="true">$50</button>
+            <button type="button" data-amount="100" aria-pressed="false">$100</button>
+            <button type="button" data-amount="250" aria-pressed="false">$250</button>
+            <button type="button" data-amount="500" aria-pressed="false">$500</button>
+            <button type="button" data-amount="1000" aria-pressed="false">$1,000</button>
+          </div>
+          <label class="visually-hidden" for="customAmount">Other amount</label>
+          <input class="input" id="customAmount" type="text" inputmode="decimal" placeholder="Other amount ($)" maxlength="9">
+          <button type="submit" class="btn btn--primary btn--lg" id="donateBtn">Donate $50</button>
+          <p class="form-note" id="donateNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="ways">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ways to give</span>
+          <h2 class="section-title">Choose what works for you</h2>
+        </div>
+        <div class="ways">
+          <article class="card way reveal"><span class="card-icon" aria-hidden="true">💳</span>
+            <span><strong>One-time donation</strong><small>A single gift that goes to work right away.</small></span>
+            <a class="btn btn--outline btn--sm" href="#donate">Donate</a></article>
+          <article class="card way reveal"><span class="card-icon" aria-hidden="true">🔄</span>
+            <span><strong>Monthly giving</strong><small>Sustain our year-round work with a regular gift.</small></span>
+            <a class="btn btn--outline btn--sm" href="#donate">Join</a></article>
+          <article class="card way reveal"><span class="card-icon" aria-hidden="true">🏢</span>
+            <span><strong>Corporate partnership</strong><small>Amplify your impact through your business.</small></span>
+            <a class="btn btn--outline btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Corporate%20partnership">Partner</a></article>
+          <article class="card way reveal"><span class="card-icon" aria-hidden="true">📜</span>
+            <span><strong>Legacy giving</strong><small>Leave a lasting impact through your will.</small></span>
+            <a class="btn btn--outline btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Legacy%20giving">Learn more</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="more">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">More ways to help</span>
+          <h2 class="section-title">Give your time, voice or skills</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="card give reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">🙋</span>
+            <h3 class="card-title">Volunteer</h3><p class="card-text">Support community outreach, fundraising events, education initiatives and relief activities.</p>
+            <a class="btn btn--primary btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Volunteering">Become a volunteer</a></div></article>
+          <article class="card give reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">🎁</span>
+            <h3 class="card-title">Give in someone’s honor</h3><p class="card-text">Celebrate a birthday, wedding or holiday with a gift that changes a life.</p>
+            <a class="btn btn--primary btn--sm" href="#donate">Give a gift</a></div></article>
+          <article class="card give reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">🕯️</span>
+            <h3 class="card-title">Memorial giving</h3><p class="card-text">Honor a loved one’s memory with a gift that relieves suffering in their name.</p>
+            <a class="btn btn--primary btn--sm" href="#donate">Give in memory</a></div></article>
+          <article class="card give reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">📣</span>
+            <h3 class="card-title">Start a fundraiser</h3><p class="card-text">Rally friends, family and colleagues around a cause that matters to you.</p>
+            <a class="btn btn--primary btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Fundraiser">Start fundraising</a></div></article>
+          <article class="card give reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">🏫</span>
+            <h3 class="card-title">Partner with us</h3><p class="card-text">Schools, nonprofits and businesses — let’s build lasting community impact together.</p>
+            <a class="btn btn--primary btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Partnership">Get in touch</a></div></article>
+          <article class="card give reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">💼</span>
+            <h3 class="card-title">Work with us</h3><p class="card-text">Join our dedicated team serving vulnerable communities in Tigray.</p>
+            <a class="btn btn--primary btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Working%20with%20GHOR">Contact us</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="signup">
+      <div class="container">
+        <div class="signup-card reveal">
+          <div>
+            <span class="eyebrow">Stay connected</span>
+            <h2>Get updates from the field</h2>
+            <p class="lead">The latest stories and news on how your support is making a difference.</p>
+          </div>
+          <form class="signup-form" data-newsletter novalidate>
+            <div class="form-row">
+              <label class="visually-hidden" for="nl-first">First name</label>
+              <input class="input" id="nl-first" name="first" autocomplete="given-name" placeholder="First name" maxlength="60">
+              <label class="visually-hidden" for="nl-last">Last name</label>
+              <input class="input" id="nl-last" name="last" autocomplete="family-name" placeholder="Last name" maxlength="60">
+            </div>
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <input class="input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Email address" required maxlength="120">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+            <button class="btn btn--primary" type="submit">Get email updates</button>
+            <p class="form-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/get-involved.js"></script>
 </body>
 
 </html>
