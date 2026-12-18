@@ -25,7 +25,7 @@
   const { serializeDataFile, parseDataFile } = window.GHORSerialize;
 
   // ── Config ───────────────────────────────────────────────
-  const DEFAULT_REPO = { owner: 'angisarah', repo: 'ghor_opus', branch: 'main', dir: '' };
+  const DEFAULT_REPO = { owner: 'angisarah', repo: 'ghor_opus', branch: 'master', dir: '' };
   const TYPES = ['story', 'event', 'report', 'emergency', 'program'];
   const COLLECTIONS = {
     stories: {
@@ -170,7 +170,7 @@
       e.preventDefault();
       const f = form.elements;
       const cfg = {
-        owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || 'main',
+        owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || 'master',
         dir: f.dir.value.trim(), token: f.token.value.trim()
       };
       if (!/^[\w.-]+$/.test(cfg.owner) || !/^[\w.-]+$/.test(cfg.repo)) {
