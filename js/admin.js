@@ -25,7 +25,7 @@
   const { serializeDataFile, parseDataFile } = window.GHORSerialize;
 
   // ── Config ───────────────────────────────────────────────
-  const DEFAULT_REPO = { owner: 'angisarah', repo: 'ghor', branch: 'main', dir: '' };
+  const DEFAULT_REPO = { owner: 'angisarah', repo: 'ghor_opus', branch: 'main', dir: '' };
   const TYPES = ['story', 'event', 'report', 'emergency', 'program'];
   const COLLECTIONS = {
     stories: {
