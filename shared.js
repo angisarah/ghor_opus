@@ -98,6 +98,94 @@
     return doc.body.innerHTML;
   }
 
+  // ── Language: English / Amharic / Tigrinya ───────────────
+  // Pages are written in English. theme-init.js sets <html lang>; for am/ti, i18n.js
+  // supplies a dictionary keyed by the English text, and translate() swaps matching text
+  // nodes and attributes after rendering. Text without a translation (for example stories
+  // added in the admin) simply stays in English. Strings built in JS go through t().
+  // Add ?i18n=missing to a URL to list untranslated strings in the console.
+  const LANGS = [
+    { code: 'en', short: 'EN', name: 'English' },
+    { code: 'am', short: 'አማ', name: 'አማርኛ' },
+    { code: 'ti', short: 'ትግ', name: 'ትግርኛ' }
+  ];
+  const LANG = (LANGS.find(l => l.code === document.documentElement.lang) || LANGS[0]).code;
+  const DICT = (LANG !== 'en' && window.GHOR_I18N && window.GHOR_I18N[LANG]) || null;
+  const I18N_DEBUG = /[?&]i18n=missing(&|$)/.test(location.search);
+  const missing = new Set();
+  const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  function lookup(key) {
+    if (!DICT || !key) return null;
+    if (Object.prototype.hasOwnProperty.call(DICT, key)) return DICT[key];
+    if (I18N_DEBUG && /[A-Za-z]/.test(key)) missing.add(key);
+    return null;
+  }
+
+  /** Translate a UI string. {name} placeholders are filled from vars (after translating). */
+  function t(text, vars) {
+    const v = lookup(norm(text));
+    let out = v == null ? String(text == null ? '' : text) : v;
+    if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+    return out;
+  }
+
+  const I18N_SKIP = 'script,style,svg,textarea,code,[translate="no"],[data-i18n-html]';
+  const I18N_ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
+
+  /** Translate every text node and attribute under root that has a dictionary entry. */
+  function translate(root) {
+    if (!DICT || !root) return;
+    // Elements whose sentence contains inline markup are translated whole (sanitized HTML).
+    root.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const v = lookup(norm(el.textContent));
+      if (v != null) el.innerHTML = sanitizeHtml(v);
+    });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.parentElement && n.parentElement.closest(I18N_SKIP)
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const v = lookup(norm(n.nodeValue));
+      if (v == null) return;
+      // keep the surrounding spaces; an empty translation removes the fragment entirely
+      n.nodeValue = v === '' ? '' : n.nodeValue.match(/^\s*/)[0] + v + n.nodeValue.match(/\s*$/)[0];
+    });
+    root.querySelectorAll(I18N_ATTRS.map(a => '[' + a + ']').join(',')).forEach(el => {
+      if (el.closest('[translate="no"]')) return;
+      I18N_ATTRS.forEach(a => {
+        const v = el.hasAttribute(a) ? lookup(norm(el.getAttribute(a))) : null;
+        if (v) el.setAttribute(a, v);
+      });
+    });
+  }
+
+  function langSwitchHtml() {
+    const cur = LANGS.find(l => l.code === LANG);
+    return `
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" aria-expanded="false" aria-controls="langMenu" title="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span lang="${cur.code}" translate="no">${cur.short}</span><span class="visually-hidden">Language</span>
+        </button>
+        <ul class="lang-menu" id="langMenu" translate="no" hidden>
+          ${LANGS.map(l => `<li><button type="button" data-lang="${l.code}" lang="${l.code}"${l.code === LANG ? ' aria-current="true"' : ''}>${l.name}</button></li>`).join('')}
+        </ul>
+      </div>`;
+  }
+
+  function setLanguage(code) {
+    if (code === LANG || !LANGS.some(l => l.code === code)) return;
+    store('lang', code);
+    const url = new URL(location.href);
+    // ?lang= wins over the saved choice, so drop it — or use it if storage is unavailable
+    if (read('lang') === code) url.searchParams.delete('lang');
+    else url.searchParams.set('lang', code);
+    history.replaceState(null, '', url);
+    location.reload();
+  }
+
   // ── Data helpers ─────────────────────────────────────────
   const stories = () => (Array.isArray(window.STORIES_DATA) ? window.STORIES_DATA : []);
   const programs = () => (Array.isArray(window.PROGRAMS_DATA) ? window.PROGRAMS_DATA : []);
@@ -153,6 +241,7 @@
           ${nav}
           <a href="get-involved.html#donate" class="btn btn--primary btn--sm nav-cta">Donate</a>
         </nav>
+        ${langSwitchHtml()}
         <button type="button" class="theme-toggle" role="switch" aria-label="Dark mode">
           <span class="tt-icon" aria-hidden="true">☀️</span><span class="tt-icon" aria-hidden="true">🌙</span><span class="tt-thumb" aria-hidden="true"></span>
         </button>
@@ -205,7 +294,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <div>© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.</div>
+          <div>© ${new Date().getFullYear()} ${SITE.name}. <span>All rights reserved.</span></div>
           <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms</a></nav>
         </div>
       </div>`;
@@ -220,7 +309,7 @@
     else document.documentElement.removeAttribute('data-theme');
     document.querySelectorAll('.theme-toggle').forEach(btn => {
       btn.setAttribute('aria-checked', String(theme === 'dark'));
-      btn.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.title = t(theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
   }
 
@@ -243,6 +332,7 @@
   if (header) {
     header.className = 'site-header';
     header.innerHTML = headerHtml();
+    translate(header);
     applyTheme(isDark() ? 'dark' : 'light');
     header.querySelector('.theme-toggle').addEventListener('click', () => {
       const next = isDark() ? 'light' : 'dark';
@@ -264,8 +354,25 @@
     burger.addEventListener('click', () => {
       const open = mobile.classList.toggle('open');
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      burger.setAttribute('aria-label', t(open ? 'Close menu' : 'Open menu'));
       syncSolid();
+    });
+
+    // Language menu (a disclosure: button + list)
+    const langBtn = header.querySelector('.lang-btn');
+    const langMenu = header.querySelector('#langMenu');
+    const setLangOpen = open => {
+      langMenu.hidden = !open;
+      langBtn.setAttribute('aria-expanded', String(open));
+    };
+    langBtn.addEventListener('click', () => setLangOpen(langMenu.hidden));
+    langMenu.addEventListener('click', e => {
+      const b = e.target.closest('[data-lang]');
+      if (b) { setLangOpen(false); setLanguage(b.dataset.lang); }
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.lang-switch')) setLangOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !langMenu.hidden) { setLangOpen(false); langBtn.focus(); }
     });
   }
 
@@ -283,8 +390,8 @@
       banner.className = 'cookie-banner';
       banner.setAttribute('role', 'region');
       banner.setAttribute('aria-label', 'Cookie notice');
-      banner.innerHTML = '<span>We use only essential browser storage (for example, to remember your light/dark preference). No tracking cookies.</span>' +
-        '<button type="button" class="btn btn--primary btn--sm">Got it</button>';
+      banner.innerHTML = '<span>' + esc(t('We use only essential browser storage (for example, to remember your light/dark preference and language). No tracking cookies.')) + '</span>' +
+        '<button type="button" class="btn btn--primary btn--sm">' + esc(t('Got it')) + '</button>';
       banner.querySelector('button').addEventListener('click', () => {
         store('cookieNotice', '1');
         banner.remove();
@@ -301,7 +408,7 @@
         if (data.get('website')) return; // honeypot field filled → bot
         const email = String(data.get('email') || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          note.textContent = 'Please enter a valid email address.';
+          note.textContent = t('Please enter a valid email address.');
           note.className = 'form-note';
           return;
         }
@@ -310,10 +417,10 @@
             const res = await fetch(SITE.newsletterEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
             if (!res.ok) throw new Error(res.status);
             form.reset();
-            note.textContent = 'Thank you — you are subscribed.';
+            note.textContent = t('Thank you — you are subscribed.');
             note.className = 'form-note ok';
           } catch (err) {
-            note.textContent = 'Sorry, something went wrong. Please email us instead.';
+            note.textContent = t('Sorry, something went wrong. Please email us instead.');
             note.className = 'form-note';
           }
         } else {
@@ -323,6 +430,20 @@
         }
       });
     });
+
+    // Translate everything rendered so far (page scripts have run by now), then show the page.
+    translate(document.body);
+    // Page titles: the whole title, else its first part ("Who We Are · Generous Hands of Relief")
+    const parts = document.title.split(' · ');
+    const whole = lookup(norm(document.title));
+    const head = !whole && parts.length > 1 ? lookup(norm(parts[0])) : null;
+    if (whole) document.title = whole;
+    else if (head) document.title = [head, ...parts.slice(1)].join(' · ');
+    const desc = document.querySelector('meta[name="description"]');
+    const descT = desc && lookup(norm(desc.content));
+    if (descT) desc.content = descT;
+    document.documentElement.classList.remove('i18n-pending');
+    if (I18N_DEBUG && DICT) console.info('[i18n] missing ' + LANG + ' translations:', JSON.stringify([...missing], null, 1));
 
     reveal();
   }
@@ -362,13 +483,13 @@
       <article class="card reveal">
         <div class="card-media">
           ${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}
-          ${s.label ? `<span class="card-badge">${esc(s.label)}</span>` : ''}
+          ${s.label ? `<span class="card-badge">${esc(t(s.label))}</span>` : ''}
         </div>
         <div class="card-body">
           <div class="card-meta">${s.date ? `<span>${esc(s.date)}</span>` : ''}${s.location ? `<span>${esc(s.location)}</span>` : ''}</div>
           <h3 class="card-title"><a class="card-stretch" href="${esc(storyUrl(s.id))}">${esc(s.title)}</a></h3>
           <p class="card-text">${esc(s.excerpt || s.subtitle || '')}</p>
-          <span class="card-cta">Read story <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="card-cta">${esc(t('Read story'))} <span class="arrow" aria-hidden="true">→</span></span>
         </div>
       </article>`;
   }
@@ -380,13 +501,13 @@
           <span class="card-icon" aria-hidden="true">${esc(p.icon || '✦')}</span>
           <h3 class="card-title"><a class="card-stretch" href="${esc(programUrl(p.id))}">${esc(p.title)}</a></h3>
           <p class="card-text">${esc(p.summary || p.intro || '')}</p>
-          <span class="card-cta">Learn more <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="card-cta">${esc(t('Learn more'))} <span class="arrow" aria-hidden="true">→</span></span>
         </div>
       </article>`;
   }
 
   window.GHOR = {
-    SITE, esc, safeUrl, safeColor, sanitizeHtml, reveal,
+    SITE, LANG, t, translate, esc, safeUrl, safeColor, sanitizeHtml, reveal,
     stories, programs, storyUrl, programUrl, storyCard, programCard, firstImage
   };
 })();

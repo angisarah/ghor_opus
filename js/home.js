@@ -2,14 +2,14 @@
 // and wires the hero video control and the core-values rail.
 (function () {
   'use strict';
-  const { esc, safeUrl, storyUrl, stories, programs, storyCard, programCard, firstImage, reveal } = window.GHOR;
+  const { t, esc, safeUrl, storyUrl, stories, programs, storyCard, programCard, firstImage, reveal } = window.GHOR;
 
   // Hero rail: two latest stories (featured first)
   const latest = [...stories()].sort((a, b) => (b.featured === true) - (a.featured === true));
   document.getElementById('heroStories').innerHTML = latest.slice(0, 2).map(s => `
     <a class="rail-story" href="${esc(storyUrl(s.id))}">
       <img src="${esc(safeUrl(firstImage(s), ''))}" alt="" width="52" height="52">
-      <span><small>${esc(s.label || 'Story')}</small><strong>${esc(s.title)}</strong></span>
+      <span><small>${esc(t(s.label || 'Story'))}</small><strong>${esc(s.title)}</strong></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>`).join('');
 
@@ -31,7 +31,7 @@
     !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || '');
   const setState = playing => {
     toggle.toggleAttribute('data-playing', playing);
-    toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    toggle.setAttribute('aria-label', t(playing ? 'Pause background video' : 'Play background video'));
   };
   if (wantVideo) {
     video.src = video.dataset.src;

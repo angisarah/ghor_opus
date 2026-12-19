@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const G = window.GHOR;
-  const { esc, safeUrl, safeColor, sanitizeHtml } = G;
+  const { t, esc, safeUrl, safeColor, sanitizeHtml } = G;
 
   const isPrograms = document.body.dataset.source === 'programs';
   const list = isPrograms ? G.programs() : G.stories();
@@ -17,16 +17,16 @@
     if (!images.length) return '';
     const many = images.length > 1;
     return `
-      <figure class="gallery" aria-roledescription="carousel" aria-label="Photo gallery">
+      <figure class="gallery" aria-roledescription="carousel" aria-label="${esc(t('Photo gallery'))}">
         <div class="gallery-main">
           <img id="galleryImg" src="${esc(images[0].src)}" alt="${esc(images[0].caption || '')}">
           ${many ? `<span class="gallery-count" id="galleryCount">1 / ${images.length}</span>
-          <button type="button" class="gallery-btn prev" data-gallery="prev" aria-label="Previous photo">←</button>
-          <button type="button" class="gallery-btn next" data-gallery="next" aria-label="Next photo">→</button>` : ''}
+          <button type="button" class="gallery-btn prev" data-gallery="prev" aria-label="${esc(t('Previous photo'))}">←</button>
+          <button type="button" class="gallery-btn next" data-gallery="next" aria-label="${esc(t('Next photo'))}">→</button>` : ''}
         </div>
         <figcaption class="gallery-caption" id="galleryCaption">${esc(images[0].caption || '')}</figcaption>
         ${many ? `<div class="gallery-thumbs">${images.map((img, i) => `
-          <button type="button" class="gallery-thumb" data-gallery="${i}" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}>
+          <button type="button" class="gallery-thumb" data-gallery="${i}" aria-label="${esc(t('Show photo {n}', { n: i + 1 }))}"${i === 0 ? ' aria-current="true"' : ''}>
             <img src="${esc(img.src)}" alt="" loading="lazy">
           </button>`).join('')}</div>` : ''}
       </figure>`;
@@ -77,12 +77,12 @@
   // ── Render ───────────────────────────────────────────────
   function render(item) {
     if (!item) {
-      document.title = 'Not found · Generous Hands of Relief';
-      $('detailTitle').textContent = 'Page not found';
+      document.title = t('Page not found') + ' · Generous Hands of Relief';
+      $('detailTitle').textContent = t('Page not found');
       $('detailSub').textContent = '';
-      $('articleMain').innerHTML = `<div class="not-found"><h2>We couldn’t find that page</h2>
-        <p>It may have been moved or removed.</p>
-        <a class="btn btn--primary" href="${isPrograms ? 'what-we-do.html' : 'stories.html'}">← Back to ${isPrograms ? 'programs' : 'stories'}</a></div>`;
+      $('articleMain').innerHTML = `<div class="not-found"><h2>${esc(t('We couldn’t find that page'))}</h2>
+        <p>${esc(t('It may have been moved or removed.'))}</p>
+        <a class="btn btn--primary" href="${isPrograms ? 'what-we-do.html' : 'stories.html'}">← ${esc(t(isPrograms ? 'Back to programs' : 'Back to stories'))}</a></div>`;
       ['stats', 'sidebarFacts', 'sidebarProgress', 'relatedGrid'].forEach(id => { $(id).innerHTML = ''; });
       return;
     }
@@ -96,9 +96,9 @@
     $('heroBg').style.background = heroImg
       ? `url("${heroImg.replace(/["\\]/g, '')}") center/cover`
       : safeColor(item.color);
-    $('breadcrumbSection').textContent = isPrograms ? 'Programs' : 'Stories & News';
+    $('breadcrumbSection').textContent = t(isPrograms ? 'Programs' : 'Stories & News');
     $('breadcrumbTitle').textContent = item.title;
-    $('detailTag').textContent = item.tag || item.label || (isPrograms ? 'Program' : 'Story');
+    $('detailTag').textContent = t(item.tag || item.label || (isPrograms ? 'Program' : 'Story'));
     $('detailTitle').textContent = item.title;
     $('detailSub').textContent = item.subtitle || item.excerpt || '';
     $('detailMeta').innerHTML = [item.date && `📅 ${esc(item.date)}`, item.location && `📍 ${esc(item.location)}`]
@@ -122,11 +122,11 @@
 
     // Sidebar
     $('sidebarFacts').innerHTML = (item.facts || []).length
-      ? `<h3>Key facts</h3>` + item.facts.map(f => `<div class="fact"><span>${esc(f.label)}</span><strong>${esc(f.value)}</strong></div>`).join('')
+      ? `<h3>${esc(t('Key facts'))}</h3>` + item.facts.map(f => `<div class="fact"><span>${esc(f.label)}</span><strong>${esc(f.value)}</strong></div>`).join('')
       : '';
     $('sidebarFacts').hidden = !(item.facts || []).length;
     $('sidebarProgress').innerHTML = (item.progress || []).length
-      ? `<h3>Progress</h3>` + item.progress.map(p => {
+      ? `<h3>${esc(t('Progress'))}</h3>` + item.progress.map(p => {
         const pct = Math.max(0, Math.min(100, Number(p.pct) || 0));
         return `<div class="prog"><div class="prog-head"><span>${esc(p.label)}</span><strong>${pct}%</strong></div>
           <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div></div>`;
@@ -145,17 +145,18 @@
     const byId = id => list.find(x => x.id === id);
     const related = (item.relatedIds || []).map(byId).filter(x => x && x !== item);
     list.forEach(x => { if (related.length < 3 && x !== item && !related.includes(x)) related.push(x); });
-    $('relatedTitle').textContent = isPrograms ? 'Other programs' : 'More stories';
+    $('relatedTitle').textContent = t(isPrograms ? 'Other programs' : 'More stories');
     $('relatedGrid').innerHTML = related.slice(0, 3).map(isPrograms ? G.programCard : G.storyCard).join('');
     G.reveal(document);
   }
 
   $('copyLink').addEventListener('click', async e => {
+    const btn = e.currentTarget; // currentTarget is null once the handler awaits
     try {
       await navigator.clipboard.writeText(location.href);
-      e.currentTarget.textContent = 'Copied ✓';
+      btn.textContent = t('Copied ✓');
     } catch (err) {
-      e.currentTarget.textContent = 'Copy failed';
+      btn.textContent = t('Copy failed');
     }
   });
 
@@ -167,7 +168,7 @@
       if (!p || p.source !== document.body.dataset.source || !p.item || typeof p.item !== 'object') return null;
       const bar = document.createElement('div');
       bar.className = 'preview-bar';
-      bar.textContent = 'Preview — this version is not published yet.';
+      bar.textContent = t('Preview — this version is not published yet.');
       document.body.prepend(bar);
       return p.item;
     } catch (e) { return null; }

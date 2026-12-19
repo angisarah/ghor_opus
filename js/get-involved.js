@@ -1,7 +1,7 @@
 // get-involved.html — donation amount picker.
 (function () {
   'use strict';
-  const { SITE } = window.GHOR;
+  const { SITE, t } = window.GHOR;
   const form = document.getElementById('donateForm');
   const btn = document.getElementById('donateBtn');
   const custom = document.getElementById('customAmount');
@@ -11,7 +11,7 @@
 
   const fmt = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
   const update = () => {
-    btn.textContent = amount ? `Donate ${fmt(amount)}${freq === 'monthly' ? ' / month' : ''}` : 'Donate';
+    btn.textContent = amount ? t(freq === 'monthly' ? 'Donate {amount} / month' : 'Donate {amount}', { amount: fmt(amount) }) : t('Donate');
   };
 
   form.querySelectorAll('[data-freq]').forEach(b => b.addEventListener('click', () => {
@@ -38,7 +38,7 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!amount) {
-      note.textContent = 'Please choose or enter an amount.';
+      note.textContent = t('Please choose or enter an amount.');
       return;
     }
     if (SITE.donateUrl) {
@@ -49,7 +49,7 @@
     const body = `Hello GHOR team,\n\nI would like to give ${fmt(amount)}${freq === 'monthly' ? ' every month' : ''}. ` +
       'Please send me the details for making my donation.\n\nThank you!';
     location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = 'Opening your email app — our team will reply with how to complete your gift.';
+    note.textContent = t('Opening your email app — our team will reply with how to complete your gift.');
     note.className = 'form-note ok';
   });
 

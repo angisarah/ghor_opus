@@ -20,8 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap">
   <script src="theme-init.js"></script>
+  <script src="i18n.js"></script>
   <link rel="stylesheet" href="shared.css">
   <link rel="preload" as="image" href="images/herokb.jpg" fetchpriority="high">
   <style>
@@ -553,7 +554,7 @@
 
       <div class="hero-foot">
         <div class="container hero-foot-inner">
-          <span class="hero-foot-label">Latest from<br>the field</span>
+          <span class="hero-foot-label" data-i18n-html>Latest from<br> the field</span>
           <div class="hero-stories" id="heroStories"></div>
           <button type="button" class="video-toggle" id="videoToggle" aria-label="Play background video" hidden>
             <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
@@ -597,7 +598,7 @@
       <div class="container mission">
         <div class="reveal">
           <span class="eyebrow">Who we are</span>
-          <p class="mission-statement">We are defined by our ability to provide <em>life-saving assistance</em> across
+          <p class="mission-statement" data-i18n-html>We are defined by our ability to provide <em>life-saving assistance</em> across
             the most critical sectors — Health, Nutrition, WASH and Protection.</p>
           <p class="lead" style="margin-bottom:28px">Relief is only the first step. Our goal is to restore the belief that
             a better tomorrow is possible — working alongside local volunteers, health workers and partners so that

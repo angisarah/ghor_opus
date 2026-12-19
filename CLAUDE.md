@@ -19,7 +19,7 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
 ## Architecture
 
 **Page skeleton.** Every public page follows the same pattern:
-- `<head>` contains a CSP `<meta>`, the Google Fonts link, `theme-init.js` (applies dark mode before first paint) and `shared.css`.
+- `<head>` contains a CSP `<meta>`, the Google Fonts link (Montserrat + Noto Sans Ethiopic), `theme-init.js` (applies dark mode and picks the language before first paint), `i18n.js` (translations) and `shared.css`.
 - `<body>` starts with `<header id="site-header"></header><script src="shared.js"></script>`. `shared.js` runs synchronously and renders the **entire header** (nav, theme toggle, mobile menu) into that placeholder. On DOMContentLoaded it renders the **footer** into `<footer id="site-footer">`, then the cookie notice.
 - Nav links, footer links and contact details (`SITE`, `NAV`) live only in `shared.js`. Never hand-copy header or footer markup into pages.
 - Data files and the page script (`js/<page>.js`) load at the end of `<body>`.
@@ -41,6 +41,13 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
   - A literal `IMAGE_GALLERY` in a section body marks where the photo gallery goes.
 - Array order is display order. The home page shows the first 3 stories and first 4 programs.
 - `emergency-detail.html` (stories) and `emergency-detail2.html` (programs) are the same template, chosen by `<body data-source>`. Both use `js/detail.js` and `css/detail.css` with `?id=<id>`; `?preview=1` shows an unpublished item from the admin's `localStorage`.
+
+**Languages (English / Amharic / Tigrinya).**
+- Pages are written in English. `theme-init.js` picks the language (`?lang=` in the URL, then the saved choice, then the browser language) and sets `<html lang>`.
+- `i18n.js` holds `[English, Amharic, Tigrinya]` rows keyed by the exact English text. After rendering, `shared.js` swaps matching text nodes and `alt`/`placeholder`/`aria-label`/`title`. Strings built in JS use `GHOR.t('English text', {vars})`.
+- **Changing English text on a page breaks its translation**: update the key in `i18n.js` too. Open a page with `?lang=am&i18n=missing` and the console lists untranslated strings.
+- A sentence with inline markup (`<em>`, `<a>`) gets `data-i18n-html` and is translated whole (sanitized HTML), because word order differs. Mark text that must never be translated with `translate="no"`.
+- Story/program content from the admin is not translated (only the program titles/summaries that have rows). The admin page stays English.
 
 **Admin (`admin.html` + `js/admin.js` + `css/admin.css`).**
 - Edits both data files in the browser. It reads them with `GHORSerialize.parseDataFile` (a literal parser, never `eval`) and writes them with `serializeDataFile`. Keep the two round-trip stable when changing the format.
