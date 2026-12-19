@@ -7,6 +7,50 @@
 
 window.STORIES_DATA = [
   {
+    id: "celebrating-international-women-s-day",
+    title: "Celebrating International Women’s Day",
+    type: "event",
+    label: "Event",
+    subtitle: "Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day",
+    date: "December 2026",
+    location: "Mekelle",
+    featured: false,
+    excerpt: `On March 8, Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day. Our dedicated teams were active participants in high-profile events held in Mekelle, Adigrat, and Shire, standing in solidarity with those working toward gender equality and empowerment.`,
+    image: "images/uploads/photo-2026-03-11-22-03-36-mxuc0uez.jpg",
+    intro: `On March 8, Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day. Our dedicated teams were active participants in high-profile events held in Mekelle, Adigrat, and Shire, standing in solidarity with those working toward gender equality and empowerment.`,
+    images: [
+      {
+        src: "images/uploads/photo-2026-03-11-22-03-36-3-mxuc164m.jpg",
+        caption: "Celebrating International Women’s Day"
+      },
+      {
+        src: "images/uploads/photo-2026-03-11-22-03-36-2-mxuc1lxq.jpg",
+        caption: "Celebrating International Women’s Day"
+      },
+      {
+        src: "images/uploads/photo-2026-03-11-22-03-36-mxuc1tth.jpg",
+        caption: "Celebrating International Women’s Day"
+      }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "Relief in Action",
+        body: `<p>On March 8, Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day. Our dedicated teams were active participants in high-profile events held in Mekelle, Adigrat, and Shire, standing in solidarity with those working toward gender equality and empowerment.
+Organized through the collaborative efforts of Local and International NGOs, UN agencies, and government stakeholders, these celebrations highlighted the vital role of women in both humanitarian response and sustainable development.</p>
+<p>Under this year’s powerful theme, “GIVE TO GAIN,” our staff engaged in community dialogues and commemorative activities. The theme underscores a fundamental truth: when we invest in the dignity, health, and rights of women, the entire community gains in resilience and strength.
+At GHR, we remain committed to integrating these values into our emergency programs and long-term initiatives, ensuring that the spirit of “Give to Gain” drives our mission forward every day.Paragraph text</p>
+
+`
+      }
+    ],
+    relatedIds: [],
+    tag: "Generous Hands of Relief in Action",
+    region: "Tigray, Ethiopia"
+  },
+  {
     id: "ghr-s-commitment-to-polio-eradication-in-tigray",
     title: "GHR’s Commitment to Polio Eradication in Tigray",
     type: "event",
@@ -58,35 +102,6 @@ GHR Leadership</p>
     relatedIds: [],
     tag: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)",
     region: "Tigray, Ethiopia"
-  },
-  {
-    id: "unite-to-end-violence-against-women-and-girls",
-    title: "Unite to End Violence Against Women and Girls",
-    type: "event",
-    label: "Story",
-    subtitle: "Generous Hands of Relief (GHR) Marks the 16 Days of Activism in Tigray",
-    date: "November 25 to December 10",
-    location: "Mekelle",
-    featured: false,
-    excerpt: "Generous Hands of Relief (GHR) Marks the 16 Days of Activism in Tigray",
-    image: "images/uploads/photo-2026-11-27-10-59-16-mxub33ni.jpg",
-    intro: `Generous Hands of Relief (GHR) joins communities across the Tigray region and the globe in commemorating the annual 16 Days of Activism Against Gender-Based Violence. Under this year’s rallying call—”Unite to End Violence Against Women and Girls“—we reaffirm our unwavering commitment to protecting the dignity, safety, and rights of women and girls in every community we serve.
-Across Tigray, women and girls have borne the heaviest brunt of conflict, displacement, and economic hardship. Addressing gender-based violence is not merely a seasonal campaign; it is an urgent humanitarian imperative. At GHR, our dedicated community-based volunteers work tirelessly at the grassroots level to foster healing, provide psychosocial and recreational support, and create safe spaces where survivors and vulnerable individuals can rebuild their resilience.
-Ending violence requires collective action. During these 16 days—from November 25 to December 10—GHR calls upon community leaders, local authorities, humanitarian partners, and every citizen in Tigray to stand together, break the silence, and challenge the root causes of violence and inequality.
-When women and girls are safe, empowered, and heard, entire communities thrive. Join GHR in turning solidarity into lasting protection.
-#16DaysOfActivism #UniteToEndViolence #EndGBV #Tigray #GenerousHandsOfRelief #GHR #WomenAndGirlsRights`,
-    images: [],
-    stats: [],
-    facts: [],
-    progress: [],
-    sections: [
-      { title: "", body: `<p></p>
-IMAGE_GALLERY` }
-    ],
-    relatedIds: [],
-    tag: "Unite to End Violence Against Women and Girls",
-    region: "Tigray, Ethiopia",
-    color: "Generous Hands of Relief (GHR) joins communities across the Tigray region"
   },
   {
     id: "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh the Heart of GHR: Volunteers Week",
