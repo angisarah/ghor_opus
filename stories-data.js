@@ -7,6 +7,38 @@
 
 window.STORIES_DATA = [
   {
+    id: "ghr-commemorates-16-days-of-activism-and-white-ribbon-day",
+    title: "GHR Commemorates 16 Days of Activism and White Ribbon Day",
+    type: "event",
+    label: "event",
+    subtitle: `On December 5, 2026, GHR joined government stakeholders and local partners in Adigrat town to commemorate the 16 Days of Activism against Gender-Based Violence and International White Ribbon Day.`,
+    date: "December 2026",
+    location: "Adigrat",
+    featured: true,
+    excerpt: `On December 5, 2026, GHR joined government stakeholders and local partners in Adigrat town to commemorate the 16 Days of Activism against Gender-Based Violence and International White Ribbon Day.`,
+    image: "images/uploads/6-mxudgptl.jpg",
+    intro: `On December 5, 2026, GHR joined government stakeholders and local partners in Adigrat town to commemorate the 16 Days of Activism against Gender-Based Violence and International White Ribbon Day. The event brought the community together to reaffirm a shared commitment to ending violence against women and girls and promoting gender equality.`,
+    images: [
+      { src: "images/uploads/6-mxudh2w1.jpg", caption: "White Ribbon Day in Adigrat Town" },
+      { src: "images/uploads/5-mxudhble.jpg", caption: "White Ribbon Day in Adigrat Town" },
+      { src: "images/uploads/3-mxudhjgx.jpg", caption: "White Ribbon Day in Adigrat Town" },
+      { src: "images/uploads/2-mxudhqyy.jpg", caption: "White Ribbon Day in Adigrat Town" }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "16 Days of Activism",
+        body: `<p>As part of the celebration, GHR provided cash support to 20 schoolgirls who achieved top academic marks. By recognizing their hard work and investing in their education, GHR aims to encourage young women to stay in school and reach their full potential. GHR is proud to see these girls shining and leading the way for their peers.</p>
+`
+      }
+    ],
+    relatedIds: [],
+    tag: "GHR Commemorates 16 Days of Activism and White Ribbon Day",
+    region: "Tigray, Ethiopia"
+  },
+  {
     id: "unite-to-end-violence-against-women-and-girls",
     title: "Unite to End Violence Against Women and Girls",
     type: "event",
