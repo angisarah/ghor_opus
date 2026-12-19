@@ -7,6 +7,40 @@
 
 window.STORIES_DATA = [
   {
+    id: "unite-to-end-violence-against-women-and-girls",
+    title: "Unite to End Violence Against Women and Girls",
+    type: "event",
+    label: "event",
+    subtitle: `Generous Hands of Relief (GHR) joins communities across the Tigray region and the globe in commemorating the annual 16 Days of Activism Against Gender-Based Violence`,
+    date: "November 25 to December 10",
+    location: "Tigray, Ethiopia",
+    featured: false,
+    excerpt: "End Violence Against Women ",
+    image: "images/uploads/photo-2026-11-27-10-59-16-mxuddarz.jpg",
+    intro: `Under this year’s rallying call—”Unite to End Violence Against Women and Girls“—we reaffirm our unwavering commitment to protecting the dignity, safety, and rights of women and girls in every community we serve.`,
+    images: [
+      {
+        src: "images/uploads/photo-2026-11-27-10-59-16-mxuddy17.jpg",
+        caption: "End Violence Against Women and Girls"
+      }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "16 Days of Activism in Tigray",
+        body: `<p>Across Tigray, women and girls have borne the heaviest brunt of conflict, displacement, and economic hardship. Addressing gender-based violence is not merely a seasonal campaign; it is an urgent humanitarian imperative. At GHR, our dedicated community-based volunteers work tirelessly at the grassroots level to foster healing, provide psychosocial and recreational support, and create safe spaces where survivors and vulnerable individuals can rebuild their resilience.</p>
+<p>Ending violence requires collective action. During these 16 days—from November 25 to December 10—GHR calls upon community leaders, local authorities, humanitarian partners, and every citizen in Tigray to stand together, break the silence, and challenge the root causes of violence and inequality.
+When women and girls are safe, empowered, and heard, entire communities thrive. Join GHR in turning solidarity into lasting protection.</p>
+
+`
+      }
+    ],
+    relatedIds: [],
+    tag: "Generous Hands of Relief (GHR) Marks the 16 Days of Activism in Tigray"
+  },
+  {
     id: "humanitarian-update",
     title: "Humanitarian Update",
     type: "event",
