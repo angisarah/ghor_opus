@@ -41,7 +41,6 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 
   --font-head: 'Montserrat', system-ui, sans-serif;
-  --font-body: 'Space Mono', ui-monospace, monospace;
   --header-h: 72px;
 }
 
@@ -351,6 +350,64 @@ textarea {
 .logo-wrap img {
   height: 50px;
   width: auto;
+}
+
+.logo-wrap .logo-white {
+  display: none;
+}
+
+/* ── HEADER OVER A FULL-BLEED HERO (<body class="has-hero">) ──
+   Transparent while over the hero; shared.js adds .is-solid on scroll
+   or when the mobile menu is open, restoring the normal header. */
+.has-hero .site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  transition: background-color .35s, border-color .35s, box-shadow .35s;
+}
+
+.has-hero .site-header.is-solid {
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .35);
+}
+
+.has-hero .site-header:not(.is-solid) {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, .12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.has-hero .site-header:not(.is-solid) .top-bar {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.has-hero .site-header:not(.is-solid) .logo-color {
+  display: none;
+}
+
+.has-hero .site-header:not(.is-solid) .logo-white {
+  display: block;
+}
+
+.has-hero .site-header:not(.is-solid) .nav-link {
+  color: #fff;
+}
+
+.has-hero .site-header:not(.is-solid) .nav-item:hover>.nav-link,
+.has-hero .site-header:not(.is-solid) .nav-item:focus-within>.nav-link,
+.has-hero .site-header:not(.is-solid) .nav-link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+}
+
+.has-hero .site-header:not(.is-solid) .theme-toggle,
+.has-hero .site-header:not(.is-solid) .hamburger {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .28);
+}
+
+.has-hero .site-header:not(.is-solid) .hamburger span {
+  background: #fff;
 }
 
 .main-nav {
@@ -804,7 +861,8 @@ html[data-theme="dark"] .theme-toggle .tt-thumb {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 36px;
+  margin-bottom: 12px;
+  margin-top: 12px;
 }
 
 .chip {

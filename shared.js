@@ -146,7 +146,8 @@
       </div>
       <div class="container header-inner">
         <a href="index.html" class="logo-wrap" aria-label="${SITE.name} — home">
-          <img src="images/ghof 150x50.svg" alt="${SITE.name}" width="150" height="50">
+          <img class="logo-color" src="images/ghof 150x50.svg" alt="${SITE.name}" width="150" height="50">
+          <img class="logo-white" src="images/ghof 150x50 all white svg.svg" alt="" width="150" height="50" loading="lazy">
         </a>
         <nav class="main-nav" aria-label="Main">
           ${nav}
@@ -250,10 +251,21 @@
     });
     const burger = header.querySelector('.hamburger');
     const mobile = header.querySelector('#mobileNav');
+    // Pages with a full-bleed hero (<body class="has-hero">): the header floats transparently
+    // over the hero and turns solid once the page scrolls or the mobile menu opens.
+    const overHero = document.body.classList.contains('has-hero');
+    const syncSolid = () => {
+      if (overHero) header.classList.toggle('is-solid', window.scrollY > 24 || mobile.classList.contains('open'));
+    };
+    if (overHero) {
+      window.addEventListener('scroll', syncSolid, { passive: true });
+      syncSolid();
+    }
     burger.addEventListener('click', () => {
       const open = mobile.classList.toggle('open');
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      syncSolid();
     });
   }
 
@@ -375,8 +387,6 @@
 
   window.GHOR = {
     SITE, esc, safeUrl, safeColor, sanitizeHtml, reveal,
-    stories, programs, storyUrl, programUrl, storyCard, programCard, firstImage,
-    getStoryById: id => stories().find(s => s.id === id) || null,
-    getProgramById: id => programs().find(p => p.id === id) || null
+    stories, programs, storyUrl, programUrl, storyCard, programCard, firstImage
   };
 })();

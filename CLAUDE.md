@@ -50,10 +50,11 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
 - Never build admin UI with `innerHTML` from data (the token lives on that origin). Use the `h()` helper or `textContent`.
 
 **Styling.** `shared.css` is the design system:
-- Tokens: `--brand` blue `#1E94B8`, `--accent` green, `--sun` yellow, `--ink`, `--muted`, `--bg`, `--surface`, `--line`, `--band`. Dark mode is `html[data-theme="dark"]` redefining the tokens, so use tokens rather than hard-coded colours.
+- Tokens: `--brand` mint `#2FD3A0`, `--brand-strong` `#157491`, `--accent` green, `--sun` yellow, `--ink`, `--muted`, `--bg`, `--surface`, `--line`, `--band`. Dark mode is `html[data-theme="dark"]` redefining the tokens, so use tokens rather than hard-coded colours.
 - Components: `.card` (with `.card-media`, `.card-body`, `.card-title`, `.card-text`, `.card-cta`, `.card-stretch` for whole-card links, `.card-icon`, `.card--overlay`), `.btn` variants, `.chip`, `.section`, `.section-head`, `.eyebrow`, `.cta-band`, `.page-hero` (`--hero-img`), `.reveal` (scroll animation; call `GHOR.reveal(el)` after rendering).
 - Page-only CSS sits in each page's `<style>`.
-- Body font is Space Mono (the owner's choice); headings use Montserrat.
+- `<body class="has-hero">` (home page) makes the header float transparently over a full-bleed hero; `shared.js` adds `.is-solid` on scroll or when the mobile menu opens. The hero video is attached by `js/home.js` only on wide screens without reduced motion, Data Saver or 2G.
+- Montserrat is the only web font (body and headings).
 
 ## Settings to fill in
 

@@ -8,8 +8,9 @@
   const latest = [...stories()].sort((a, b) => (b.featured === true) - (a.featured === true));
   document.getElementById('heroStories').innerHTML = latest.slice(0, 2).map(s => `
     <a class="rail-story" href="${esc(storyUrl(s.id))}">
-      <img src="${esc(safeUrl(firstImage(s), ''))}" alt="" loading="lazy">
+      <img src="${esc(safeUrl(firstImage(s), ''))}" alt="" width="52" height="52">
       <span><small>${esc(s.label || 'Story')}</small><strong>${esc(s.title)}</strong></span>
+      <span class="arrow" aria-hidden="true">→</span>
     </a>`).join('');
 
   // Programs + stories sections
@@ -20,21 +21,27 @@
   reveal(progEl);
   reveal(storyEl);
 
-  // Background video: respect reduced-motion and give users a pause control
+  // Background video (~5 MB): only load it on larger screens, without Data Saver or a
+  // slow connection, and never with reduced motion. Everyone else keeps the poster photo.
   const video = document.getElementById('heroVideo');
   const toggle = document.getElementById('videoToggle');
+  const conn = navigator.connection || {};
+  const mq = q => window.matchMedia && matchMedia(q).matches;
+  const wantVideo = video.dataset.src && mq('(min-width: 768px)') && !mq('(prefers-reduced-motion: reduce)') &&
+    !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || '');
   const setState = playing => {
-    toggle.textContent = playing ? '❚❚' : '▶';
+    toggle.toggleAttribute('data-playing', playing);
     toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
   };
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.removeAttribute('autoplay');
-    video.pause();
-    setState(false);
+  if (wantVideo) {
+    video.src = video.dataset.src;
+    video.play().then(() => setState(true), () => setState(false));
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      if (video.paused) video.play().then(() => setState(true), () => {});
+      else { video.pause(); setState(false); }
+    });
   }
-  toggle.addEventListener('click', () => {
-    if (video.paused) { video.play(); setState(true); } else { video.pause(); setState(false); }
-  });
 
   // Core-values rail buttons
   const rail = document.getElementById('valuesRail');
