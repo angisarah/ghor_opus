@@ -70,7 +70,8 @@
         ${(sec.timeline || []).map(t => `<div class="tl-item"><div class="tl-date">${esc(t.date)}</div>
           <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>`).join('')}</div></section>`;
     }
-    const body = sanitizeHtml(sec.body || '').replace('IMAGE_GALLERY', gallery.take());
+    // Only consume the gallery when this section actually contains the marker.
+    const body = sanitizeHtml(sec.body || '').replace('IMAGE_GALLERY', () => gallery.take());
     return `<section class="article-section">${sec.title ? `<h2>${esc(sec.title)}</h2>` : ''}${body}</section>`;
   }
 
