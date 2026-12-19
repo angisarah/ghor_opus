@@ -7,6 +7,57 @@
 
 window.STORIES_DATA = [
   {
+    id: "may-16-2026-impact-story-healing-through-play",
+    title: "May 16, 2026 | Impact Story Healing Through Play",
+    type: "story",
+    label: "Story",
+    subtitle: `We are excited to share that GHR has successfully organized our “Play to Heal” initiative across Maida Agame IDP sites found in Adigrat town for the second consecutive time on May 16, 2026.`,
+    date: "May 16, 2026",
+    location: "Tigray, Ethiopia",
+    featured: false,
+    excerpt: "",
+    image: "images/uploads/photo-2026-05-19-22-35-06-mxud1bhz.jpg",
+    intro: `We are excited to share that GHR has successfully organized our “Play to Heal” initiative across Maida Agame IDP sites found in Adigrat town for the second consecutive time on May 16, 2026. Designed specifically for crisis-affected children and youth, this program serves as a vital pathway for trauma healing and mental well-being.`,
+    images: [
+      {
+        src: "images/uploads/photo-2026-05-19-22-35-14-mxud1w9u.jpg",
+        caption: "During the event, our dedicated teams facilitated a diverse range of recreational activities, including:"
+      },
+      {
+        src: "images/uploads/photo-2026-05-20-10-52-26-mxud2b2q.jpg",
+        caption: "During the event, our dedicated teams facilitated a diverse range of recreational activities, including:"
+      },
+      { src: "images/uploads/photo-2026-05-19-22-35-06-mxud2pgr.jpg", caption: "" }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "Team Sports:",
+        body: `<p>Energizing football and volleyball matches to build community and resilience.</p>
+`
+      },
+      {
+        title: "Interactive Challenges",
+        body: "<p>Specially designed games that encourage problem-solving and engagement.</p>"
+      },
+      {
+        title: "Specially designed games that encourage problem-solving and engagement.",
+        body: "<p>Safe, playful spaces for younger children to rediscover the joy of childhood.</p>"
+      },
+      {
+        title: "Summary ",
+        body: `<p>Beyond physical activities, music played a central role in the event acting as a powerful tool for relaxation, emotional expression, and fostering deep connections among the participants.
+</p>
+<p>By creating these safe spaces for entertainment and social engagement, GHR remains committed to relieving stress, restoring a sense of normalcy, and providing essential psychosocial support to vulnerable youth and children enduring displacement.</p>
+`
+      }
+    ],
+    relatedIds: ["beyond-mobility-a-new-chapter-for-mr-mamuye", "from-silence-to-smiles", "empowering-local-healers"],
+    tag: "GHR Brings Joy and Psychosocial Support to Crisis-Affected IDP Sites"
+  },
+  {
     id: "beyond-mobility-a-new-chapter-for-mr-mamuye",
     title: "Beyond Mobility: A New Chapter for Mr. Mamuye",
     type: "event",
@@ -236,98 +287,6 @@ GHR Leadership</p>
     relatedIds: [],
     tag: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)",
     region: "Tigray, Ethiopia"
-  },
-  {
-    id: "Empowering Local Healers",
-    type: "event",
-    label: "event",
-    title: "Empowering Local Healers",
-    subtitle: `Ongoing conflict in Sudan has triggered the world's largest internal displacement crisis. IMC is providing critical healthcare and nutrition assistance to millions in need.`,
-    date: "12 March, 2026",
-    location: "Sudan",
-    region: "Africa",
-    color: "linear-gradient(135deg,#2a1800 0%,#6b3c00 50%,#b87800 100%)",
-    image: "images/kbp2.jpg",
-    featured: true,
-    excerpt: `On March 12, Generous Hands of Relief (GHR) gathered our dedicated volunteers in Adigrat for a transformative training on Trauma Recovery Awareness.At GHR, we believe that effective relief begins with a “Do No Harm” foundation. This training equipped our local first responders with the vital skills to recognize psychological distress and provide stabilizing Psychological First Aid.`,
-    tag: "Active Emergency",
-    images: [
-      { src: "images/kbp2.jpg", caption: " GHR Hosts Trauma Recovery Training in Adigrat" },
-      { src: "images/kbp5.jpg", caption: " GHR Hosts Trauma Recovery Training in Adigrat" }
-    ],
-    stats: [
-      { num: "11M+", lbl: "Internally displaced persons" },
-      { num: "25M", lbl: "People in need of humanitarian aid" },
-      { num: "70%", lbl: "Of health facilities non-functional" },
-      { num: "2004", lbl: "Year IMC began working in Sudan" }
-    ],
-    facts: [
-      { label: "Crisis Escalated", value: "April 15, 2023" },
-      { label: "IMC in Sudan Since", value: "2004" },
-      { label: "Region", value: "Sub-Saharan Africa" },
-      { label: "States Served", value: "Khartoum, Gezira, N. Darfur, White Nile" },
-      { label: "Key Partners", value: "UNHCR, WFP, UNICEF, OCHA" }
-    ],
-    progress: [
-      { label: "Health consultations delivered", pct: 78 },
-      { label: "Nutrition program coverage", pct: 61 },
-      { label: "Clean water access restored", pct: 52 }
-    ],
-    intro: `International Medical Corps has been working in Sudan since 2004, but the escalation of armed conflict in April 2023 created a humanitarian catastrophe of unprecedented scale. More than 11 million people have been internally displaced — making Sudan home to the world's largest internal displacement crisis.`,
-    sections: [
-      {
-        title: "A Crisis of Catastrophic Proportions",
-        body: `<p>The conflict has devastated Sudan's already fragile healthcare system. An estimated 70–80% of health facilities in conflict-affected areas are non-functional — damaged, looted, abandoned by staff, or converted to military use.</p>
-        IMAGE_GALLERY`
-      },
-      {
-        title: "Primary Health Care",
-        body: `<p>Our mobile health teams are often the only source of medical care for displaced communities across conflict-affected states in Sudan.</p>
-        <ul>
-          <li>Tens of thousands of health consultations every month through fixed and mobile facilities</li>
-          <li>Emergency obstetric care and skilled birth attendance to prevent maternal and newborn deaths</li>
-          <li>Vaccination campaigns against measles, polio and meningitis</li>
-          <li>Treatment of malaria, acute watery diarrhea and other outbreak diseases</li>
-          <li>Training community health workers to extend health services to remote communities</li>
-        </ul>
-        <div class="pull-quote">
-          <p>"We walked for three days to escape the fighting. When we arrived, my youngest child was severely malnourished. The IMC health team found us and treated her. She is alive today because of them."</p>
-          <cite>— Fatima, 34, displaced from Khartoum North, Sudan</cite>
-        </div>`
-      },
-      {
-        title: "Our Response Timeline",
-        isTimeline: false,
-        timeline: [
-          {
-            date: "2004",
-            title: "IMC Begins Sudan Operations",
-            text: "IMC first established operations in Sudan during the Darfur crisis."
-          },
-          {
-            date: "April 15, 2023",
-            title: "New Conflict Erupts",
-            text: "Armed conflict breaks out between the Sudanese Armed Forces and Rapid Support Forces."
-          },
-          {
-            date: "May 2023",
-            title: "Emergency Response Scaled Up",
-            text: "IMC dramatically scales up its emergency response, expanding into Khartoum, Gezira and White Nile states."
-          },
-          {
-            date: "Late 2023",
-            title: "Darfur Crisis Deepens",
-            text: "Violence spreads to North Darfur. IMC expands its presence in the region."
-          },
-          {
-            date: "Ongoing — 2026",
-            title: "Response Continues",
-            text: "IMC continues to provide lifesaving healthcare, nutrition and WASH services to millions."
-          }
-        ]
-      }
-    ],
-    relatedIds: ["global-hunger-crisis", "somalia-families", "war-in-ukraine"]
   },
   {
     id: "Celebrating International Women’s Day",
