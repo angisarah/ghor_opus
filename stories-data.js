@@ -7,6 +7,47 @@
 
 window.STORIES_DATA = [
   {
+    id: "from-silence-to-smiles",
+    title: "From Silence to Smiles",
+    type: "event",
+    label: "Story",
+    subtitle: "In the crowded environment of the IDP sites in Adigrat, the sounds of childhood—laughter, running, and play—are often replaced by a heavy, uncertain silence.",
+    date: "December 2026",
+    location: "Mekelle",
+    featured: false,
+    excerpt: "",
+    image: "images/uploads/photo-2026-03-17-20-24-42-mxucnowp.jpg",
+    intro: ` For many children and youth, the weight of displacement has stolen their sense of safety. To address this, Generous Hands of Relief (GHR) launched the “Play to Heal” initiative, transforming the open spaces within the camps into sanctuaries of recovery.
+`,
+    images: [
+      {
+        src: "images/uploads/screenshot-2026-03-17-202559-mxuco2ja.png",
+        caption: "Restoring Childhood in IDP Sites"
+      },
+      { src: "images/uploads/photo-2026-03-15-14-08-54-mxucos8i.jpg", caption: "Restoring Childhood in IDP Sites" },
+      { src: "images/uploads/photo-2026-03-17-20-24-42-mxucp8iw.jpg", caption: "Restoring Childhood in IDP Sites" }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "Restoring Childhood in IDP Sites",
+        body: `<p>The site came alive as children engaged in a variety of therapeutic activities. From the high-energy teamwork of football and volleyball to the rhythmic joy of group rope skipping, the physical movement helped release months of pent-up tension. The air was filled with melody as children participated in dancing to music, while games like “Simon Says” focused their minds, helping them regain a sense of concentration and structure.
+The impact was best captured at the end of the session, when a group of children came to our volunteers and said, “Please come frequently and play with us! We are very happy today and enjoyed the games.” Seeing their bright faces, our volunteers felt how truly excited the children were and how much they were already longing for the next day of play. This wasn’t just a game; it was a vital moment of connection that proved even in the most difficult circumstances, healing begins with the freedom to play.</p>
+<p>The “Play to Heal” event in Adigrat proved that recreation is a powerful form of therapy. By providing these structured outlets for stress and spaces for social connection, GHR is helping children move from isolation to interaction, building the resilience needed for a brighter future.</p>
+`
+      }
+    ],
+    relatedIds: [
+      "empowering-local-healers",
+      "celebrating-international-women-s-day",
+      "ghr-s-commitment-to-polio-eradication-in-tigray"
+    ],
+    tag: "How “Play to Heal” is Restoring Childhood in IDP Sites",
+    region: "Tigray, Ethiopia"
+  },
+  {
     id: "empowering-local-healers",
     title: "Empowering Local Healers🌿",
     type: "event",
@@ -149,116 +190,6 @@ GHR Leadership</p>
     relatedIds: [],
     tag: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)",
     region: "Tigray, Ethiopia"
-  },
-  {
-    id: "Beyond Mobility",
-    type: "story",
-    label: "story",
-    title: "Beyond Mobility",
-    subtitle: " A New Chapter for Mr. Mamuye",
-    date: "March 2026",
-    location: "Tigray,Ethiopia",
-    region: "Africa",
-    color: "linear-gradient(135deg,#001530 0%,#0a2a6a 60%,#1a3a8b 100%)",
-    image: "images/kbp3.jpg",
-    featured: false,
-    excerpt: `Mr. Mamuye is a 60-year-old father of six who has spent the last four years receiving care at a medical rehabilitation facility. After losing his left arm and left lower leg, his world became very small. Without the means to move independently, he faced deep physical and social isolation from the community he loves.`,
-    tag: "Active Emergency",
-    images: [
-      {
-        src: "images/kbp32.jpg",
-        caption: "The change was immediate. With his new mobility, Mr. Mamuye is no longer a spectator in his own lif"
-      },
-      {
-        src: "images/kbp3.jpg",
-        caption: "The change was immediate. With his new mobility, Mr. Mamuye is no longer a spectator in his own lif"
-      }
-    ],
-    stats: [
-      { num: "18M+", lbl: "People needing humanitarian aid" },
-      { num: "6.8M", lbl: "Internally displaced persons" },
-      { num: "8.4M", lbl: "Ukrainian refugees abroad" },
-      { num: "2022", lbl: "Year IMC first responded" }
-    ],
-    facts: [
-      { label: "Crisis Start", value: "Feb 24, 2022" },
-      { label: "IMC Active Since", value: "Feb 28, 2022" },
-      { label: "Region", value: "Eastern Europe" },
-      { label: "Areas Served", value: "Kyiv, Kharkiv, Mykolayiv, Odesa, Dnipro" },
-      { label: "Key Partners", value: "WHO, UNHCR, UNICEF, EU" }
-    ],
-    progress: [
-      { label: "Medical consultations", pct: 87 },
-      { label: "Mental health reach", pct: 64 },
-      { label: "WASH coverage", pct: 72 }
-    ],
-    intro: `Russia's full-scale invasion of Ukraine on February 24, 2022 triggered the largest displacement crisis in Europe since World War II. International Medical Corps was among the first international humanitarian organizations to deploy, reaching conflict-affected communities within days of the invasion. Today, our teams work across multiple oblasts — often in active conflict zones — providing medical care, mental health services and essential supplies to millions of people whose lives have been shattered by the war.`,
-    sections: [
-      {
-        title: "The Crisis at a Glance",
-        body: `<p>The war has caused catastrophic damage to Ukraine's infrastructure, economy and healthcare system. Hospitals have been bombed, medical staff have fled or been mobilized, and supply chains for medicines and equipment have been severely disrupted. An estimated 18 million people — nearly half the country's pre-war population — are in need of humanitarian assistance.</p>
-        <p>International Medical Corps is working across the full spectrum of the response: from emergency trauma care in frontline areas to long-term mental health support for survivors rebuilding their lives in safer regions.</p>
-        IMAGE_GALLERY`
-      },
-      {
-        title: "Emergency Medical Care",
-        body: `<p>With healthcare infrastructure severely damaged in conflict-affected areas, International Medical Corps deploys mobile health units that bring care directly to communities where clinics and hospitals are damaged or inaccessible.</p>
-        <h3>What Our Medical Teams Do</h3>
-        <ul>
-          <li>Deploy mobile medical teams to frontline communities and collective shelters</li>
-          <li>Provide trauma and emergency care, including wound management and surgery support</li>
-          <li>Supply essential medicines and medical equipment to damaged health facilities</li>
-          <li>Deliver reproductive health care, including prenatal visits and safe delivery support</li>
-          <li>Vaccinate children to prevent outbreaks of preventable diseases</li>
-        </ul>
-        <div class="pull-quote">
-          <p>"Before the war, I was a nurse in a well-equipped hospital in Kharkiv. After the bombing, we had almost nothing. The IMC team brought supplies and helped us keep caring for our patients."</p>
-          <cite>— Olena, 42, nurse, Kharkiv Oblast, Ukraine</cite>
-        </div>`
-      },
-      {
-        title: "Mental Health & Psychosocial Support",
-        body: `<p>International Medical Corps has established one of the largest mental health programs in Ukraine, with teams providing services across multiple oblasts tailored to Ukrainian communities' specific needs.</p>
-        <ul>
-          <li>Individual counseling and psychotherapy for adults, adolescents and children</li>
-          <li>Group therapy and psychosocial support activities</li>
-          <li>Psychological first aid training for frontline workers, teachers and volunteers</li>
-          <li>Remote mental health services via telephone and online platforms</li>
-        </ul>`
-      },
-      {
-        title: "Our Response Timeline",
-        isTimeline: true,
-        timeline: [
-          {
-            date: "Feb 28, 2022",
-            title: "IMC Deploys Emergency Team",
-            text: "Within 72 hours of the invasion, IMC deployed its first emergency response team to Ukraine."
-          },
-          {
-            date: "March 2022",
-            title: "Mobile Medical Units Launched",
-            text: "IMC launched mobile health units to reach communities in Kyiv Oblast and eastern Ukraine."
-          },
-          {
-            date: "June 2022",
-            title: "Mental Health Program Established",
-            text: "IMC established a dedicated mental health program, deploying psychologists and social workers."
-          },
-          {
-            date: "October 2022",
-            title: "Expanded to Kharkiv & Mykolayiv",
-            text: "As conflict shifted, IMC expanded to Kharkiv and Mykolayiv oblasts."
-          },
-          {
-            date: "March 2026",
-            title: "Ongoing Response Continues",
-            text: "IMC continues to operate across 12 oblasts, adapting to the evolving conflict."
-          }
-        ]
-      }
-    ],
-    relatedIds: ["gaza-crisis", "sudan-crisis", "ukraine-mental-health"]
   },
   {
     id: "From Silence to Smiles",
