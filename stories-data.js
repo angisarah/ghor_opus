@@ -7,24 +7,22 @@
 
 window.STORIES_DATA = [
   {
-    id: "ange-story-test",
-    title: "ange story test",
+    id: "unite-to-end-violence-against-women-and-girls",
+    title: "Unite to End Violence Against Women and Girls",
     type: "event",
     label: "Story",
-    subtitle: "ange-story-test",
-    date: "December 2026",
-    location: "Tigray, Ethiopia",
+    subtitle: "Generous Hands of Relief (GHR) Marks the 16 Days of Activism in Tigray",
+    date: "November 25 to December 10",
+    location: "Mekelle",
     featured: false,
-    excerpt: "",
-    image: "",
-    intro: `First agents got a sandbox. Then they got a computer. Now agents get the whole cloud.
-
-Today we're announcing the Railway Express release, an extraordinarily powerful new way to develop software on Railway.`,
-    images: [
-      { src: "", caption: "test1" },
-      { src: "", caption: "" },
-      { src: "images/uploads/images-1-mxtbcgsx.jpg", caption: "" }
-    ],
+    excerpt: "Generous Hands of Relief (GHR) Marks the 16 Days of Activism in Tigray",
+    image: "images/uploads/photo-2026-11-27-10-59-16-mxub33ni.jpg",
+    intro: `Generous Hands of Relief (GHR) joins communities across the Tigray region and the globe in commemorating the annual 16 Days of Activism Against Gender-Based Violence. Under this year’s rallying call—”Unite to End Violence Against Women and Girls“—we reaffirm our unwavering commitment to protecting the dignity, safety, and rights of women and girls in every community we serve.
+Across Tigray, women and girls have borne the heaviest brunt of conflict, displacement, and economic hardship. Addressing gender-based violence is not merely a seasonal campaign; it is an urgent humanitarian imperative. At GHR, our dedicated community-based volunteers work tirelessly at the grassroots level to foster healing, provide psychosocial and recreational support, and create safe spaces where survivors and vulnerable individuals can rebuild their resilience.
+Ending violence requires collective action. During these 16 days—from November 25 to December 10—GHR calls upon community leaders, local authorities, humanitarian partners, and every citizen in Tigray to stand together, break the silence, and challenge the root causes of violence and inequality.
+When women and girls are safe, empowered, and heard, entire communities thrive. Join GHR in turning solidarity into lasting protection.
+#16DaysOfActivism #UniteToEndViolence #EndGBV #Tigray #GenerousHandsOfRelief #GHR #WomenAndGirlsRights`,
+    images: [],
     stats: [],
     facts: [],
     progress: [],
@@ -33,8 +31,9 @@ Today we're announcing the Railway Express release, an extraordinarily powerful 
 IMAGE_GALLERY` }
     ],
     relatedIds: [],
-    tag: "ange hero",
-    region: "adigrat"
+    tag: "Unite to End Violence Against Women and Girls",
+    region: "Tigray, Ethiopia",
+    color: "Generous Hands of Relief (GHR) joins communities across the Tigray region"
   },
   {
     id: "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh the Heart of GHR: Volunteers Week",
