@@ -7,6 +7,52 @@
 
 window.STORIES_DATA = [
   {
+    id: "beyond-mobility-a-new-chapter-for-mr-mamuye",
+    title: "Beyond Mobility: A New Chapter for Mr. Mamuye",
+    type: "event",
+    label: "event",
+    subtitle: "At Generous Hands of Relief (GHR), we believe that physical barriers should never limit a person’s potential.",
+    date: "March 2026",
+    location: "Mekelle",
+    featured: false,
+    excerpt: "A New Chapter for Mr. Mamuye",
+    image: "images/uploads/herokb-mxucujya.jpg",
+    intro: `This month, through the incredible generosity of our Diaspora supporters, GHR successfully facilitated a life-changing donation: a specialized electrical three-wheel motorbike for a resilient father and community member.`,
+    images: [
+      { src: "images/uploads/photo-2026-04-02-19-43-08-mxucvbc4.jpg", caption: "A New Chapter for Mr. Mamuye" },
+      { src: "images/uploads/photo-2026-04-02-19-41-40-mxucvuym.jpg", caption: "A New Chapter for Mr. Mamuye" }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "The Challenge: Overcoming Years of Isolation",
+        body: `<p>Mr. Mamuye is a 60-year-old father of six who has spent the last four years receiving care at a medical rehabilitation facility. After losing his left arm and left lower leg, his world became very small. Without the means to move independently, he faced deep physical and social isolation from the community he loves.
+“The past four years were a very difficult time for me,” Mamuye shared. “I couldn’t even travel to church to thank God or visit my family and friends. Starting any kind of work felt impossible.”</p>
+`
+      },
+      {
+        title: "The Intervention: A Sustainable Path to Independence",
+        body: `<p>GHR acted as the trusted bridge between the Diaspora community and the frontlines of recovery. We prioritized an electrical model to ensure Mr. Mamuye would not be burdened by high fuel costs, providing him with a truly sustainable solution for his daily life.
+This intervention is a core part of GHR’s mission to support inclusive reintegration for persons with disabilities (PWDs) as they transition from medical care back to their families and livelihoods.</p>`
+      },
+      {
+        title: "The Impact: A Bright Future Ahead",
+        body: `<p>The change was immediate. With his new mobility, Mr. Mamuye is no longer a spectator in his own life; he is an active participant once again.
+“Thanks to GHR, I have gained hope again. I feel I have a bright future ahead. With the help of this bike, I can go anywhere I want, and I am already planning to start working so I can support my family once more.”
+Our Commitment to Localization</p>
+<p>By overcoming physical isolation and providing a reliable means of movement, GHR is directly empowering vulnerable individuals to lead self-sufficient lives. This project is a testament to how local action, fueled by global support, can restore dignity and social stability.
+Support Our Mission
+GHR continues to identify individuals like Mr. Mamuye who need specialized support to regain their independence. Your contributions create a ripple effect of hope across the region.</p>
+`
+      }
+    ],
+    relatedIds: ["from-silence-to-smiles", "empowering-local-healers", "celebrating-international-women-s-day"],
+    tag: "Beyond Mobility: A New Chapter for Mr. Mamuye",
+    region: "Tigray,Ethiopia"
+  },
+  {
     id: "from-silence-to-smiles",
     title: "From Silence to Smiles",
     type: "event",
@@ -190,108 +236,6 @@ GHR Leadership</p>
     relatedIds: [],
     tag: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)",
     region: "Tigray, Ethiopia"
-  },
-  {
-    id: "From Silence to Smiles",
-    type: "event",
-    label: "event",
-    title: "From Silence to Smiles",
-    subtitle: `In the crowded environment of the IDP sites in Adigrat, the sounds of childhood—laughter, running, and play—are often replaced by a heavy, uncertain silence. For many children and youth, the weight of displacement has stolen their sense of safety. To address this, Generous Hands of Relief (GHR) launched the “Play to Heal” initiative, transforming the open spaces within the camps into sanctuaries of recovery.`,
-    date: "March 2026",
-    location: "Adigrat,Tigray",
-    region: "Africa",
-    color: "linear-gradient(135deg,#4a0000 0%,#8b0010 50%,#c8102e 100%)",
-    image: "images/kbp8 (1).jpg",
-    featured: false,
-    excerpt: `In the crowded environment of the IDP sites in Adigrat, the sounds of childhood—laughter, running, and play—are often replaced by a heavy, uncertain silence. For many children and youth, the weight of displacement has stolen their sense of safety. To address this, Generous Hands of Relief (GHR) launched the “Play to Heal” initiative, transforming the open spaces within the camps into sanctuaries of recovery.`,
-    tag: "Critical Emergency",
-    images: [
-      {
-        src: "images/kbp8 (1).jpg",
-        caption: "The “Play to Heal” event in Adigrat proved that recreation is a powerful form of therapy. "
-      },
-      {
-        src: "images/kbp8 (1).png",
-        caption: "The “Play to Heal” event in Adigrat proved that recreation is a powerful form of therapy. "
-      },
-      {
-        src: "images/kbp8 (2).jpg",
-        caption: "Play to Heal” event in Adigrat proved that recreation is a powerful form of therapy. "
-      }
-    ],
-    stats: [
-      { num: "2.3M", lbl: "People in need of humanitarian aid" },
-      { num: "90%+", lbl: "Health facilities damaged or destroyed" },
-      { num: "80%+", lbl: "Of Gaza population displaced" },
-      { num: "2023", lbl: "Year crisis escalated" }
-    ],
-    facts: [
-      { label: "Crisis Escalated", value: "October 7, 2023" },
-      { label: "IMC Active Since", value: "October 2023" },
-      { label: "Region", value: "Middle East / Gaza Strip" },
-      { label: "IMC Focus", value: "Trauma care, Primary health, WASH, MH" },
-      { label: "Key Partners", value: "WHO, OCHA, UNRWA" }
-    ],
-    progress: [
-      { label: "Health facilities supported", pct: 45 },
-      { label: "Trauma cases treated", pct: 91 },
-      { label: "WASH coverage", pct: 38 }
-    ],
-    intro: `The humanitarian crisis in Gaza is among the most acute and devastating the world has witnessed in decades. Since October 2023, International Medical Corps has been working under extraordinarily difficult and dangerous conditions to deliver lifesaving medical care, trauma services, mental health support and essential supplies to civilians who have lost nearly everything.`,
-    sections: [
-      {
-        title: "The Scale of the Crisis",
-        body: `<p>Gaza's 2.3 million people are living through a catastrophe of extraordinary scale. Nearly the entire population has been displaced at least once. Food, water, medicine and fuel are critically scarce. The healthcare system has essentially collapsed.</p>
-        IMAGE_GALLERY`
-      },
-      {
-        title: "Emergency Medical & Trauma Care",
-        body: `<p>International Medical Corps has been working to restore critical healthcare capacity in Gaza, ensuring people can access emergency care despite enormous access and security challenges.</p>
-        <ul>
-          <li>Supporting field hospitals and trauma care facilities in Gaza City and southern Gaza</li>
-          <li>Providing emergency medical supplies and medicines to functioning health centers</li>
-          <li>Deploying mobile medical teams to displaced populations in schools, tents and shelters</li>
-          <li>Training local health workers in emergency trauma care and mass casualty management</li>
-          <li>Providing reproductive health services including safe delivery support</li>
-        </ul>
-        <div class="pull-quote">
-          <p>"People are dying from war injuries, yes, but also from infections, from diarrhea, from diabetes without insulin. Every day we are here is a day we can make a difference."</p>
-          <cite>— Dr. Ahmad Saleh, IMC Emergency Medical Coordinator, Gaza</cite>
-        </div>`
-      },
-      {
-        title: "Our Response Timeline",
-        isTimeline: true,
-        timeline: [
-          {
-            date: "October 7, 2023",
-            title: "Crisis Escalates",
-            text: "The conflict escalates dramatically, causing mass displacement and catastrophic damage to Gaza's healthcare system."
-          },
-          {
-            date: "October 2023",
-            title: "IMC Activates Emergency Response",
-            text: "IMC immediately activates its emergency operations center and begins mobilizing staff and supplies."
-          },
-          {
-            date: "November 2023",
-            title: "Medical Teams Deploy to Southern Gaza",
-            text: "IMC deploys medical teams to Rafah and Khan Younis, supporting field hospitals under dangerous conditions."
-          },
-          {
-            date: "Early 2024",
-            title: "Mental Health Programs Launch",
-            text: "IMC launches psychosocial support activities for children and families in displacement sites."
-          },
-          {
-            date: "Ongoing — 2026",
-            title: "Sustained Presence Continues",
-            text: "IMC continues to provide medical care, WASH and mental health support across Gaza."
-          }
-        ]
-      }
-    ],
-    relatedIds: ["war-in-ukraine", "sudan-crisis", "vaccination-conflict"]
   },
   {
     id: "Empowering Local Healers",
