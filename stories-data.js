@@ -7,6 +7,59 @@
 
 window.STORIES_DATA = [
   {
+    id: "ghr-s-commitment-to-polio-eradication-in-tigray",
+    title: "GHR’s Commitment to Polio Eradication in Tigray",
+    type: "event",
+    label: "event",
+    subtitle: `Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB) and a dedicated network of local stakeholders to conduct a vital nOPV2 (novel Oral Polio Vaccine type 2) immunization campaign.`,
+    date: "DECEMBER 2025",
+    location: "Mekelle",
+    featured: false,
+    excerpt: `Against a backdrop of rebuilding health systems and reaching underserved communities, this campaign was a critical step toward ensuring that no child in the Tigray region is left vulnerable to the threat of polio.
+Collaboration in Action`,
+    image: "",
+    intro: `Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB) and a dedicated network of local stakeholders to conduct a vital nOPV2 (novel Oral Polio Vaccine type 2) immunization campaign.
+Against a backdrop of rebuilding health systems and reaching underserved communities, this campaign was a critical step toward ensuring that no child in the Tigray region is left vulnerable to the threat of polio.
+Collaboration in Action`,
+    images: [
+      { src: "images/uploads/ghor-gallary-1-mxubuw8j.jpg", caption: "GHR, the nOPV2 campaign in Tigray" },
+      {
+        src: "images/uploads/screenshot-2026-01-08-155749-mxubvree.png",
+        caption: "GHR, the nOPV2 campaign in Tigray"
+      },
+      {
+        src: "images/uploads/photo-2026-03-24-20-58-21-mxubwkcu.jpg",
+        caption: "GHR, the nOPV2 campaign in Tigray Certification "
+      }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "The success of this mission",
+        body: `<p>
+The success of this mission was rooted in a strong partnership between GHR, the TRHB, and community leaders. By combining technical expertise with local knowledge, we were able to navigate complex logistics and reach remote areas that had previously faced barriers to healthcare access.
+Integrated Support: GHR provided on-the-ground technical assistance, cold chain management, and monitoring.</p>`
+      },
+      {
+        title: "Community Trust",
+        body: `<p>Working with local stakeholders allowed us to engage directly with families, addressing vaccine hesitancy and ensuring high participation.
+Targeted Reach: The campaign focused on children under five, with a special emphasis on identifying “zero-dose” children who had never before received a vaccination.
+Overcoming Challenges</p>
+<p>The December 2025 campaign took place during a pivotal time for the region. Despite challenges related to infrastructure and hard-to-reach geography, our teams utilized house-to-house strategies to ensure every household was visited. This proactive approach did more than just deliver vaccines; it served as a platform to monitor general child health and strengthen the regional surveillance system for Acute Flaccid Paralysis (AFP).
+Looking Forward</p>
+<p>For GHR, the nOPV2 campaign in Tigray is more than just a campaign; it is a testament to our mission of health equity. By supporting the TRHB’s vision of a resilient health system, we are helping to build a future where preventable diseases like polio are a thing of the past.
+“Our partnership with the TRHB and local communities proves that when we work together, we can overcome any obstacle to protect the next generation.”
+GHR Leadership</p>
+`
+      }
+    ],
+    relatedIds: [],
+    tag: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)",
+    region: "Tigray, Ethiopia"
+  },
+  {
     id: "unite-to-end-violence-against-women-and-girls",
     title: "Unite to End Violence Against Women and Girls",
     type: "event",
@@ -521,107 +574,5 @@ IMAGE_GALLERY` }
       }
     ],
     relatedIds: ["hurricane-melissa", "global-hunger-crisis", "war-in-ukraine"]
-  },
-  {
-    id: "GHR’s Commitment to Polio Eradication in Tigray",
-    type: "emergency",
-    label: "emergency",
-    title: "GHR’s Commitment to Polio Eradication in Tigray",
-    subtitle: `Six months after Category 5 Hurricane Melissa devastated southwest Jamaica, International Medical Corps continues to deliver healthcare and support to communities still rebuilding.`,
-    date: "December 2025",
-    location: "Tigray,Ethiopia",
-    region: "Africa",
-    color: "linear-gradient(135deg,#1a0a00 0%,#4a2000 50%,#8b4010 100%)",
-    image: "images/kbp7 (1).jpg",
-    featured: true,
-    excerpt: `Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB) and a dedicated network of local stakeholders to conduct a vital nOPV2 (novel Oral Polio Vaccine type 2) immunization campaign.`,
-    tag: "Recovery Response",
-    images: [
-      {
-        src: "images/kbp7 (1).jpg",
-        caption: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)"
-      },
-      {
-        src: "images/kbp7 (2).jpg",
-        caption: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)"
-      },
-      {
-        src: "images/kbp7 (3).jpg",
-        caption: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)"
-      }
-    ],
-    stats: [
-      { num: "350K+", lbl: "People affected across Jamaica" },
-      { num: "Cat 5", lbl: "Hurricane category at landfall" },
-      { num: "$4.2B", lbl: "Estimated total damage" },
-      { num: "6+", lbl: "Months of ongoing IMC response" }
-    ],
-    facts: [
-      { label: "Hurricane Date", value: "October 28, 2025" },
-      { label: "IMC Response Since", value: "October 31, 2025" },
-      { label: "Hardest-Hit Area", value: "St. Elizabeth, Westmoreland, Hanover" },
-      { label: "IMC Focus", value: "Mobile health, Mental health, WASH" },
-      { label: "Key Partners", value: "MOH Jamaica, PAHO, UN agencies" }
-    ],
-    progress: [
-      { label: "Communities reached", pct: 72 },
-      { label: "Health facility restoration", pct: 58 },
-      { label: "Water access restored", pct: 65 }
-    ],
-    intro: `On October 28, 2025, Hurricane Melissa made landfall in southwest Jamaica as a Category 5 storm with sustained winds exceeding 165 mph. The storm unleashed catastrophic rainfall and storm surge along the island's southern and western coastlines, causing widespread destruction of homes, infrastructure and public services.`,
-    sections: [
-      {
-        title: "The Storm and Its Aftermath",
-        body: `<p>Hurricane Melissa was one of the most destructive storms to hit Jamaica in living memory, causing severe flooding across southwestern parishes and destroying or damaging more than 40,000 homes and cutting off dozens of communities.</p>
-        IMAGE_GALLERY`
-      },
-      {
-        title: "Six Months On: Mobile Health Services",
-        body: `<p>International Medical Corps continues to run mobile health clinics across the most severely affected communities, reaching thousands of patients each week.</p>
-        <ul>
-          <li>Mobile health clinics reaching thousands of patients every week</li>
-          <li>Distributing essential medicines including chronic disease medications</li>
-          <li>Wound care and infection treatment — critical after flooding</li>
-          <li>Disease surveillance and outbreak response for leptospirosis</li>
-          <li>Reproductive health care including prenatal visits and safe delivery support</li>
-        </ul>
-        <div class="pull-quote">
-          <p>"We lost everything in the hurricane. The IMC team came to our neighborhood every week and helped us get medical care and clean water. Just knowing someone was there made a terrible situation bearable."</p>
-          <cite>— Marcus, 55, resident of St. Elizabeth Parish, Jamaica</cite>
-        </div>`
-      },
-      {
-        title: "Our Response Timeline",
-        isTimeline: true,
-        timeline: [
-          {
-            date: "October 28, 2025",
-            title: "Hurricane Melissa Makes Landfall",
-            text: "Category 5 Hurricane Melissa strikes southwest Jamaica with catastrophic force."
-          },
-          {
-            date: "October 31, 2025",
-            title: "IMC Emergency Team Arrives",
-            text: "IMC deploys its first emergency team to Jamaica within 72 hours of the hurricane."
-          },
-          {
-            date: "November 2025",
-            title: "Mobile Clinics Launched",
-            text: "IMC launches mobile health clinics across the most severely affected communities."
-          },
-          {
-            date: "December 2025",
-            title: "Mental Health Program Begins",
-            text: "IMC establishes a dedicated mental health program across three parishes."
-          },
-          {
-            date: "April 2026",
-            title: "Six-Month Response Continues",
-            text: "IMC continues operating mobile health clinics, WASH programs and mental health services."
-          }
-        ]
-      }
-    ],
-    relatedIds: ["myanmar-earthquake", "global-hunger-crisis", "somalia-families"]
   }
 ];
