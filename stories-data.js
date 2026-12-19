@@ -7,6 +7,53 @@
 
 window.STORIES_DATA = [
   {
+    id: "empowering-local-healers",
+    title: "Empowering Local Healers🌿",
+    type: "event",
+    label: "event",
+    subtitle: "On March 12, Generous Hands of Relief (GHR) gathered our dedicated volunteers in Adigrat for a transformative training on Trauma Recovery Awareness.",
+    date: "12 March, 2026",
+    location: "Mekelle",
+    featured: false,
+    excerpt: "On March 12, Generous Hands of Relief (GHR) gathered our dedicated volunteers in Adigrat for a transformative training on Trauma Recovery Awareness.",
+    image: "images/uploads/whatsapp-image-2026-03-13-at-9-00-09-am-mxucj5gt.jpg",
+    intro: `At GHR, we believe that effective relief begins with a “Do No Harm” foundation. This training equipped our local first responders with the vital skills to recognize psychological distress and provide stabilizing Psychological First Aid. By establishing strict boundaries and confidentiality, we are building a professional bridge between vulnerable survivors and the clinical care they deserve.`,
+    images: [
+      {
+        src: "images/uploads/whatsapp-image-2026-03-12-at-7-20-49-pm-mxucjsye.jpg",
+        caption: "Generous Hands of Relief (GHR) gathered our dedicated volunteers in Adigrat"
+      },
+      {
+        src: "images/uploads/whatsapp-image-2026-03-13-at-9-00-09-am-mxuckcaz.jpg",
+        caption: "Generous Hands of Relief (GHR) gathered our dedicated volunteers in Adigrat"
+      },
+      { src: "", caption: "" }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "The Heart of the Mission: Volunteer Reactions",
+        body: `<p>The atmosphere in the room was one of deep commitment and renewed purpose.
+A sense of readiness: Many volunteers expressed that the training “filled a gap,” giving them the language to describe what they see in the field every day.</p>
+`
+      },
+      {
+        title: "Emotional connection",
+        body: `<p>One participant shared: “I now realize that listening is just as important as giving. I feel better prepared to protect my community—and myself—from the weight of this work.”
+Empowerment: There was a collective sense of pride in becoming a “resilient, trusted resource” capable of fostering healing from within our own community.</p>`
+      },
+      {
+        title: "The Result",
+        body: "<p>GHR is now stronger and more resilient. We aren’t just providing aid; we are fostering long-term, sustainable healing for the people of Tigray.</p>"
+      }
+    ],
+    relatedIds: ["celebrating-international-women-s-day", "ghr-s-commitment-to-polio-eradication-in-tigray"],
+    tag: "GHR Hosts Trauma Recovery Training in Adigrat",
+    region: "Tigray, Ethiopia"
+  },
+  {
     id: "celebrating-international-women-s-day",
     title: "Celebrating International Women’s Day",
     type: "event",
@@ -102,93 +149,6 @@ GHR Leadership</p>
     relatedIds: [],
     tag: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)",
     region: "Tigray, Ethiopia"
-  },
-  {
-    id: "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh the Heart of GHR: Volunteers Week",
-    type: "event",
-    label: "event",
-    title: "Honoring the Heart of GHR: Volunteers Week",
-    subtitle: " A New Chapter for Mr. Mamuye",
-    date: "April 20, 2026",
-    location: "Tigray,Ethiopia",
-    region: "Africa",
-    color: "linear-gradient(135deg,#001530 0%,#0a2a6a 60%,#1a3a8b 100%)",
-    image: "images/kb_home_story2.jpg",
-    featured: false,
-    excerpt: `This Volunteers Week, we celebrate the incredible individuals who are the backbone of GHR. Our volunteers bring more than just their time; they bring the passion and expertise needed to support our community during its most challenging times.`,
-    tag: "Active Emergency",
-    images: [
-      {
-        src: "images/kb_home_story2.jpg",
-        caption: "Volunteers Week, we celebrate the incredible individuals who are the backbone of GHR."
-      },
-      {
-        src: "images/kbp9.jpg",
-        caption: "Volunteers Week, we celebrate the incredible individuals who are the backbone of GHR."
-      },
-      {
-        src: "images/v1 (1).jpg",
-        caption: "Volunteers Week, we celebrate the incredible individuals who are the backbone of GHR."
-      },
-      {
-        src: "images/v1 (2).jpg",
-        caption: "Volunteers Week, we celebrate the incredible individuals who are the backbone of GHR."
-      }
-    ],
-    stats: [
-      { num: "18M+", lbl: "People needing humanitarian aid" },
-      { num: "6.8M", lbl: "Internally displaced persons" },
-      { num: "8.4M", lbl: "Ukrainian refugees abroad" },
-      { num: "2022", lbl: "Year IMC first responded" }
-    ],
-    facts: [
-      { label: "Crisis Start", value: "Feb 24, 2022" },
-      { label: "IMC Active Since", value: "Feb 28, 2022" },
-      { label: "Region", value: "Eastern Europe" },
-      { label: "Areas Served", value: "Kyiv, Kharkiv, Mykolayiv, Odesa, Dnipro" },
-      { label: "Key Partners", value: "WHO, UNHCR, UNICEF, EU" }
-    ],
-    progress: [
-      { label: "Medical consultations", pct: 87 },
-      { label: "Mental health reach", pct: 64 },
-      { label: "WASH coverage", pct: 72 }
-    ],
-    intro: `Russia's full-scale invasion of Ukraine on February 24, 2022 triggered the largest displacement crisis in Europe since World War II. International Medical Corps was among the first international humanitarian organizations to deploy, reaching conflict-affected communities within days of the invasion. Today, our teams work across multiple oblasts — often in active conflict zones — providing medical care, mental health services and essential supplies to millions of people whose lives have been shattered by the war.`,
-    sections: [
-      {
-        title: "The Crisis at a Glance",
-        body: `<p>The war has caused catastrophic damage to Ukraine's infrastructure, economy and healthcare system. Hospitals have been bombed, medical staff have fled or been mobilized, and supply chains for medicines and equipment have been severely disrupted. An estimated 18 million people — nearly half the country's pre-war population — are in need of humanitarian assistance.</p>
-        <p>International Medical Corps is working across the full spectrum of the response: from emergency trauma care in frontline areas to long-term mental health support for survivors rebuilding their lives in safer regions.</p>
-        IMAGE_GALLERY`
-      },
-      {
-        title: "Emergency Medical Care",
-        body: `<p>With healthcare infrastructure severely damaged in conflict-affected areas, International Medical Corps deploys mobile health units that bring care directly to communities where clinics and hospitals are damaged or inaccessible.</p>
-        <h3>What Our Medical Teams Do</h3>
-        <ul>
-          <li>Deploy mobile medical teams to frontline communities and collective shelters</li>
-          <li>Provide trauma and emergency care, including wound management and surgery support</li>
-          <li>Supply essential medicines and medical equipment to damaged health facilities</li>
-          <li>Deliver reproductive health care, including prenatal visits and safe delivery support</li>
-          <li>Vaccinate children to prevent outbreaks of preventable diseases</li>
-        </ul>
-        <div class="pull-quote">
-          <p>"Before the war, I was a nurse in a well-equipped hospital in Kharkiv. After the bombing, we had almost nothing. The IMC team brought supplies and helped us keep caring for our patients."</p>
-          <cite>— Olena, 42, nurse, Kharkiv Oblast, Ukraine</cite>
-        </div>`
-      },
-      {
-        title: "Mental Health & Psychosocial Support",
-        body: `<p>International Medical Corps has established one of the largest mental health programs in Ukraine, with teams providing services across multiple oblasts tailored to Ukrainian communities' specific needs.</p>
-        <ul>
-          <li>Individual counseling and psychotherapy for adults, adolescents and children</li>
-          <li>Group therapy and psychosocial support activities</li>
-          <li>Psychological first aid training for frontline workers, teachers and volunteers</li>
-          <li>Remote mental health services via telephone and online platforms</li>
-        </ul>`
-      }
-    ],
-    relatedIds: ["gaza-crisis", "sudan-crisis", "ukraine-mental-health"]
   },
   {
     id: "Beyond Mobility",
