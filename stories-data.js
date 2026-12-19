@@ -7,6 +7,59 @@
 
 window.STORIES_DATA = [
   {
+    id: "humanitarian-update",
+    title: "Humanitarian Update",
+    type: "event",
+    label: "event",
+    subtitle: "Restoring Dignity Through Unconditional Cash Support in Adigrat IDP Sites",
+    date: "September 8, 2026",
+    location: "Adigrat",
+    featured: false,
+    excerpt: "",
+    image: "images/uploads/photo-2-mxud7ek2.jpg",
+    intro: `At Generous Hands of Relief (GHR), protecting human dignity and empowering local communities remain central to our mission. On September 8, our field teams delivered unconditional cash assistance to 50 severely impacted Internally Displaced Persons (IDPs) in Adigrat, Tigray.`,
+    images: [
+      { src: "images/uploads/photo-3-mxud7z1x.jpg", caption: "GHOR cash support" },
+      { src: "images/uploads/photo-1-mxud8h98.jpg", caption: "GHOR cash support" },
+      { src: "images/uploads/photo-2-mxud8or0.jpg", caption: "GHOR cash support" }
+    ],
+    stats: [],
+    facts: [],
+    progress: [],
+    sections: [
+      {
+        title: "Why Cash Support?",
+        body: `<p>Cash-based interventions offer one of the most dignified and effective mechanisms for humanitarian response. Direct, non-restrictive support allows families to prioritize their most pressing immediate needs—whether purchasing essential medicines, securing food, or buying basic household goods</p>
+`
+      },
+      {
+        title: "Focusing on the Most Vulnerable",
+        body: `<p>To maximize community impact, GHR prioritized households facing the greatest hardship:
+</p>
+<ul>
+  <li>Female-headed households balancing primary caregiving with family survival
+</li>
+ <li>Elderly individuals living without family or financial safety nets
+</li>
+ <li>Persons with disabilities encountering heightened daily vulnerabilities
+</li>
+ <li>Displaced families working to regain stability following severe disruption
+</li>
+</ul>
+`
+      },
+      {
+        title: "Driven by Individual Donors",
+        body: `<p>This targeted distribution was fully funded by private individual donors. Their ongoing support enables our teams to respond rapidly and directly on the ground.
+GHR remains committed to transparent, accountable, and community-led relief efforts across Northern Ethiopia. We extend our sincere gratitude to our field staff, local partners, and donors who made this intervention possible.
+To support future field interventions, visit our website.</p>`
+      }
+    ],
+    relatedIds: [],
+    tag: "Restoring Dignity Through Unconditional Cash Support in Adigrat IDP Sites",
+    region: "Tigray, Ethiopia"
+  },
+  {
     id: "may-16-2026-impact-story-healing-through-play",
     title: "May 16, 2026 | Impact Story Healing Through Play",
     type: "story",
@@ -287,101 +340,5 @@ GHR Leadership</p>
     relatedIds: [],
     tag: "Generous Hands of Relief (GHR) joined forces with the Tigray Regional Health Bureau (TRHB)",
     region: "Tigray, Ethiopia"
-  },
-  {
-    id: "Celebrating International Women’s Day",
-    type: "event",
-    label: "event",
-    title: "Celebrating International Women’s Day",
-    subtitle: "International Medical Corps rapidly deployed emergency response teams to Myanmar following the devastating 7.7-magnitude earthquake.",
-    date: "March 8, 2025",
-    location: "Mandalay, Myanmar",
-    region: "Tigray,Ethiopia",
-    color: "linear-gradient(135deg,#001f2a 0%,#003a4a 50%,#007080 100%)",
-    image: "images/kbp6 (1).jpg",
-    featured: false,
-    excerpt: "On March 8, Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day.",
-    tag: "Emergency Response",
-    images: [
-      {
-        src: "images/kbp6 (1).jpg",
-        caption: "Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day."
-      },
-      {
-        src: "images/kbp6 (2).jpg",
-        caption: "Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day."
-      },
-      {
-        src: "images/kbp6 (3).jpg",
-        caption: "Generous Hands of Relief (GHR) joined partners and communities across the region to celebrate International Women’s Day."
-      }
-    ],
-    stats: [
-      { num: "3,800+", lbl: "Deaths confirmed" },
-      { num: "5,000+", lbl: "People injured" },
-      { num: "1M+", lbl: "People affected" },
-      { num: "7.7", lbl: "Earthquake magnitude" }
-    ],
-    facts: [
-      { label: "Earthquake Date", value: "March 28, 2025" },
-      { label: "IMC Response", value: "Since March 30, 2025" },
-      { label: "Epicenter", value: "Near Mandalay, Myanmar" },
-      { label: "IMC Focus", value: "Trauma care, Emergency medical, WASH, MH" },
-      { label: "Key Partners", value: "WHO, OCHA, Myanmar Red Cross" }
-    ],
-    progress: [
-      { label: "Medical consultations", pct: 69 },
-      { label: "Trauma cases treated", pct: 84 },
-      { label: "Water access restored", pct: 47 }
-    ],
-    intro: `On March 28, 2025, a magnitude 7.7 earthquake struck central Myanmar near Mandalay, causing catastrophic damage across a wide area of the country. The disaster hit a nation already in the grip of years of armed conflict and a humanitarian crisis, overwhelming an already fragile health system. International Medical Corps deployed its emergency response team within 48 hours.`,
-    sections: [
-      {
-        title: "The Earthquake and Its Impact",
-        body: `<p>The March 28, 2025 earthquake was one of the most powerful to strike Myanmar in decades, striking at a shallow depth and causing widespread building collapses across Mandalay, Sagaing and nearby regions. Tens of thousands of homes were destroyed and hospitals were overwhelmed.</p>
-        IMAGE_GALLERY`
-      },
-      {
-        title: "Emergency Trauma & Medical Care",
-        body: `<ul>
-          <li>Deploying emergency medical teams with surgical support capacity to Mandalay and Sagaing</li>
-          <li>Distributing critical medicines, surgical supplies and medical equipment to damaged hospitals</li>
-          <li>Setting up field medical posts in areas where health facilities were destroyed</li>
-          <li>Managing crush injuries, fractures and wound infections</li>
-          <li>Providing first aid training to community volunteers</li>
-        </ul>
-        <div class="pull-quote">
-          <p>"When the earthquake hit, our hospital's emergency ward was overwhelmed within hours. The IMC team arrived with medicines and equipment we desperately needed. They helped us save lives we could not have saved alone."</p>
-          <cite>— Dr. Kyaw Thu, Mandalay General Hospital</cite>
-        </div>`
-      },
-      {
-        title: "Our Response Timeline",
-        isTimeline: true,
-        timeline: [
-          {
-            date: "March 28, 2025",
-            title: "Earthquake Strikes",
-            text: "A 7.7-magnitude earthquake strikes central Myanmar, causing catastrophic destruction."
-          },
-          {
-            date: "March 30, 2025",
-            title: "IMC Emergency Team Deploys",
-            text: "IMC activates its emergency operations center and deploys the first response team to Mandalay within 48 hours."
-          },
-          {
-            date: "Early April 2025",
-            title: "Field Medical Posts Established",
-            text: "IMC sets up field medical posts and begins distributing emergency medical supplies."
-          },
-          {
-            date: "Ongoing — 2026",
-            title: "Recovery Support Continues",
-            text: "IMC continues supporting recovery of earthquake-affected communities."
-          }
-        ]
-      }
-    ],
-    relatedIds: ["hurricane-melissa", "global-hunger-crisis", "war-in-ukraine"]
   }
 ];
