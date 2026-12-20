@@ -123,6 +123,7 @@
   font-weight: 600;
   line-height: 1.6;
   margin-bottom: 40px;
+  margin-top: 32px;
 }
 
 .article-section {
@@ -347,6 +348,7 @@
 }
 
 .side-donate {
+  margin-top: 40px;
   color: #fff;
   border: 0;
   background:
