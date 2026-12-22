@@ -262,8 +262,9 @@
             <img src="images/ghof 150x50 all white svg.svg" alt="${SITE.name}" width="162" height="54" loading="lazy">
             <p>A community-led humanitarian organization in Tigray, Ethiopia — restoring hope through helping hands.</p>
             <div class="socials">
-              <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X (Twitter)">𝕏</a>
-              <a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a>
+              <a href="https://web.facebook.com/profile.php?id=61590722670297" aria-label="Facebook">f</a>
+              
+              <a href="https://www.linkedin.com/company/generous-hands-of-relief" aria-label="LinkedIn">in</a>
             </div>
           </div>
           <div class="footer-col">
