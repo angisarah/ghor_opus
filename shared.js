@@ -206,15 +206,15 @@
     },
     { href: 'where-we-work.html', label: 'Where We Work' },
     {
-      href: 'stories.html', label: 'Stories & News', items: [
+      href: 'stories.html', label: 'Events and Stories', items: [
         ['stories.html', 'All Stories'], ['stories.html?type=story', 'Stories'],
         ['stories.html?type=event', 'Events'], ['stories.html?type=emergency', 'Emergencies']]
     },
-    {
-      href: 'get-involved.html', label: 'Get Involved', items: [
-        ['get-involved.html#donate', 'Donate'], ['get-involved.html#ways', 'Ways to Give'],
-        ['get-involved.html#more', 'Volunteer & Partner']]
-    }
+    // {
+    //   href: 'get-involved.html', label: 'Get Involved', items: [
+    //     ['get-involved.html#donate', 'Donate'], ['get-involved.html#ways', 'Ways to Give'],
+    //     ['get-involved.html#more', 'Volunteer & Partner']]
+    // }
   ];
 
   function headerHtml() {
