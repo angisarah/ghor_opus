@@ -12,7 +12,7 @@
     content="Generous Hands of Relief is a community-led humanitarian organization in Tigray, Ethiopia, delivering health, nutrition, clean water, education and protection to vulnerable families.">
   <meta property="og:title" content="Generous Hands of Relief (GHOR)">
   <meta property="og:description" content="Restoring hope through helping hands — community-led relief in Tigray, Ethiopia.">
-  <meta property="og:image" content="images/herokb.jpg">
+  <meta property="og:image" content="images/herokb.jpeg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b1416">
@@ -24,10 +24,10 @@
   <script src="theme-init.js"></script>
   <script src="i18n.js"></script>
   <link rel="stylesheet" href="shared.css">
-  <link rel="preload" as="image" href="images/herokb.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="images/herokb.jpeg" fetchpriority="high">
   <style>
     /* ── HERO ─────────────────────────────────────────────
-       Full-bleed photo/video; the site header floats over it
+       Full-bleed photos that slowly cross-fade; the site header floats over it
        (body.has-hero, see shared.css) and turns solid on scroll. */
     .hero {
       --hero-ink: 7 17 20;
@@ -53,6 +53,27 @@
       object-fit: cover;
       object-position: 68% 30%;
       animation: heroZoom 20s cubic-bezier(.25, .1, .25, 1) both;
+    }
+
+    /* Second photo: sits on top of the first and fades in and out */
+    .hero-media--fade {
+      opacity: 0;
+      animation: none;
+      object-position: 55% 40%;
+      transition: opacity 2.5s ease-in-out;
+    }
+
+    .hero-media--fade.is-visible {
+      opacity: 1;
+    }
+
+    @media (min-width: 900px) {
+      /* enlarge from the left edge so the flag sits to the right of the copy */
+      .hero-media--fade {
+        max-width: none;
+        width: 122%;
+        height: 122%;
+      }
     }
 
     @keyframes heroZoom {
@@ -233,7 +254,7 @@
       border: 1px solid color-mix(in srgb, var(--brand) 60%, transparent);
     }
 
-    /* Bottom bar: latest stories + video control */
+    /* Bottom bar: latest stories + slideshow control */
     .hero-foot {
       border-top: 1px solid rgba(255, 255, 255, .12);
       background: rgb(var(--hero-ink) / .28);
@@ -316,7 +337,7 @@
       transform: translateX(4px);
     }
 
-    .video-toggle {
+    .hero-toggle {
       flex-shrink: 0;
       width: 44px;
       height: 44px;
@@ -330,19 +351,19 @@
       transition: background .25s, border-color .25s;
     }
 
-    .video-toggle:hover {
+    .hero-toggle:hover {
       background: rgba(255, 255, 255, .16);
       border-color: rgba(255, 255, 255, .5);
     }
 
-    .video-toggle svg {
+    .hero-toggle svg {
       width: 14px;
       height: 14px;
       fill: currentColor;
     }
 
-    .video-toggle[data-playing] .i-play,
-    .video-toggle:not([data-playing]) .i-pause {
+    .hero-toggle[data-playing] .i-play,
+    .hero-toggle:not([data-playing]) .i-pause {
       display: none;
     }
 
@@ -522,10 +543,10 @@
   <main id="main">
     <!-- ═══ HERO ═══ -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- The video is attached by js/home.js only on larger screens with a good connection;
-           everyone else gets the (much lighter) poster photo. -->
-      <video class="hero-media" id="heroVideo" muted loop playsinline preload="none" poster="images/herokb.jpeg"
-        data-src="" aria-hidden="true"></video>
+      <!-- js/home.js loads the second photo after the page and slowly cross-fades the two.
+           With reduced motion, Data Saver or 2G only the first photo is shown. -->
+      <img class="hero-media" src="images/herokb.jpeg" alt="" fetchpriority="high">
+      <img class="hero-media hero-media--fade" id="heroSlide" data-src="images/ghor flag.jpeg" alt="">
 
       <div class="container hero-content">
         <div class="hero-copy">
@@ -556,7 +577,7 @@
         <div class="container hero-foot-inner">
           <span class="hero-foot-label" data-i18n-html>Latest from<br> the field</span>
           <div class="hero-stories" id="heroStories"></div>
-          <button type="button" class="video-toggle" id="videoToggle" aria-label="Play background video" hidden>
+          <button type="button" class="hero-toggle" id="heroToggle" aria-label="Play background slideshow" hidden>
             <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
               <rect x="2" y="1" width="3.5" height="12" rx="1" />
               <rect x="8.5" y="1" width="3.5" height="12" rx="1" />

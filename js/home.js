@@ -1,5 +1,5 @@
 // index.html — renders latest stories & programs from the data files,
-// and wires the hero video control and the core-values rail.
+// and wires the hero slideshow and the core-values rail.
 (function () {
   'use strict';
   const { t, esc, safeUrl, storyUrl, stories, programs, storyCard, programCard, firstImage, reveal } = window.GHOR;
@@ -21,26 +21,29 @@
   reveal(progEl);
   reveal(storyEl);
 
-  // Background video (~5 MB): only load it on larger screens, without Data Saver or a
-  // slow connection, and never with reduced motion. Everyone else keeps the poster photo.
-  const video = document.getElementById('heroVideo');
-  const toggle = document.getElementById('videoToggle');
+  // Hero slideshow: slowly cross-fade between the two photos. The second one is only
+  // loaded without Data Saver, a slow connection or reduced motion.
+  const SLIDE_MS = 8000; // time between fades (the fade itself is 2.5s, in index.html)
+  const slide = document.getElementById('heroSlide');
+  const toggle = document.getElementById('heroToggle');
   const conn = navigator.connection || {};
-  const mq = q => window.matchMedia && matchMedia(q).matches;
-  const wantVideo = video.dataset.src && mq('(min-width: 768px)') && !mq('(prefers-reduced-motion: reduce)') &&
-    !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || '');
-  const setState = playing => {
+  const reducedMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+  const setPlaying = playing => {
+    clearInterval(timer);
+    timer = playing ? setInterval(() => slide.classList.toggle('is-visible'), SLIDE_MS) : null;
     toggle.toggleAttribute('data-playing', playing);
-    toggle.setAttribute('aria-label', t(playing ? 'Pause background video' : 'Play background video'));
+    toggle.setAttribute('aria-label', t(playing ? 'Pause background slideshow' : 'Play background slideshow'));
   };
-  if (wantVideo) {
-    video.src = video.dataset.src;
-    video.play().then(() => setState(true), () => setState(false));
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      if (video.paused) video.play().then(() => setState(true), () => {});
-      else { video.pause(); setState(false); }
-    });
+  if (!reducedMotion && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || '')) {
+    slide.addEventListener('load', () => {
+      setPlaying(true);
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => setPlaying(!timer));
+    }, { once: true });
+    const load = () => { slide.src = slide.dataset.src; };
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
   }
 
   // Core-values rail buttons

@@ -136,8 +136,8 @@ window.GHOR_I18N = (function () {
     ['Community-led', 'በማኅበረሰብ የሚመራ', 'ብሕብረተሰብ ዝምራሕ'],
     ['Transparent & accountable', 'ግልጽና ተጠያቂ', 'ግሉጽን ተሓታትን'],
     ['Latest from the field', 'የቅርብ ጊዜ<br>ከመስክ', 'ሓደሽቲ<br>ካብ መስክ'], // HTML
-    ['Play background video', 'የጀርባ ቪዲዮውን አጫውት', 'ናይ ድሕሪት ቪድዮ ኣጻውት'],
-    ['Pause background video', 'የጀርባ ቪዲዮውን አቁም', 'ናይ ድሕሪት ቪድዮ ደው ኣብል'],
+    ['Play background slideshow', 'የጀርባ ፎቶዎችን አጫውት', 'ናይ ድሕሪት ስእልታት ኣጻውት'],
+    ['Pause background slideshow', 'የጀርባ ፎቶዎችን አቁም', 'ናይ ድሕሪት ስእልታት ደው ኣብል'],
 
     // ── Home: pillars, mission, programs, values, stories ─────
     ['Hope', 'ተስፋ', 'ተስፋ'],
