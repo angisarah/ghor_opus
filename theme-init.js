@@ -1,5 +1,5 @@
 // Loaded in <head> on every page, before first paint:
-// • applies the saved theme (or the OS preference) so there is no flash of the wrong colours;
+// • applies the saved theme (light until the visitor picks dark) so there is no flash of the wrong colours;
 // • picks the language: ?lang= in the URL (then remembered) > saved choice > browser language > English.
 //   It sets <html lang>; for Amharic/Tigrinya it also adds .i18n-pending, which keeps the page
 //   hidden until shared.js has translated it (shared.css has a fallback so it never stays hidden).
@@ -7,10 +7,7 @@
   var root = document.documentElement;
   var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
-  var t = read('theme');
-  if (t === 'dark' || (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
-    root.setAttribute('data-theme', 'dark');
-  }
+  if (read('theme') === 'dark') root.setAttribute('data-theme', 'dark');
 
   if (/admin\.html$/.test(location.pathname)) return; // the editor stays in English
 

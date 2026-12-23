@@ -19,7 +19,7 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
 ## Architecture
 
 **Page skeleton.** Every public page follows the same pattern:
-- `<head>` contains a CSP `<meta>`, the Google Fonts link (Montserrat + Noto Sans Ethiopic), `theme-init.js` (applies dark mode and picks the language before first paint), `i18n.js` (translations) and `shared.css`.
+- `<head>` contains a CSP `<meta>`, the Google Fonts link (Montserrat + Noto Sans Ethiopic), `theme-init.js` (applies dark mode if the visitor chose it — light is the default, whatever the device setting — and picks the language before first paint), `i18n.js` (translations) and `shared.css`.
 - `<body>` starts with `<header id="site-header"></header><script src="shared.js"></script>`. `shared.js` runs synchronously and renders the **entire header** (nav, theme toggle, mobile menu) into that placeholder. On DOMContentLoaded it renders the **footer** into `<footer id="site-footer">`, then the cookie notice.
 - Nav links, footer links and contact details (`SITE`, `NAV`) live only in `shared.js`. Never hand-copy header or footer markup into pages.
 - Data files and the page script (`js/<page>.js`) load at the end of `<body>`.
@@ -48,6 +48,8 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
 - **Changing English text on a page breaks its translation**: update the key in `i18n.js` too. Open a page with `?lang=am&i18n=missing` and the console lists untranslated strings.
 - A sentence with inline markup (`<em>`, `<a>`) gets `data-i18n-html` and is translated whole (sanitized HTML), because word order differs. Mark text that must never be translated with `translate="no"`.
 - Story/program content from the admin is not translated (only the program titles/summaries that have rows). The admin page stays English.
+
+**Map (`index.html` and `where-we-work.html`).** `js/map.js` (styles in `css/map.css`) draws an inline SVG from the outlines in `js/map-data.js` (Natural Earth, public domain; 200 units = 1 degree). To add a place, add an entry to `places` there. Labels go through `GHOR.t()`.
 
 **Admin (`admin.html` + `js/admin.js` + `css/admin.css`).**
 - Edits both data files in the browser. It reads them with `GHORSerialize.parseDataFile` (a literal parser, never `eval`) and writes them with `serializeDataFile`. Keep the two round-trip stable when changing the format.

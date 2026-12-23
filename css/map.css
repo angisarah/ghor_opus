@@ -1,0 +1,247 @@
+/* Interactive map (js/map.js), used on index.html and where-we-work.html.
+   Colours come from the tokens, so a section can recolour it by redefining them. */
+.map {
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y; /* one finger still scrolls the page; two fingers pinch the map */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.map.is-dragging svg {
+  cursor: grabbing;
+}
+
+/* --u = map units per screen pixel (set by js/map.js), so sizes below are in pixels */
+.map-neighbours,
+.map-region {
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-neighbours {
+  fill: color-mix(in srgb, var(--muted) 7%, var(--surface));
+  stroke: color-mix(in srgb, var(--muted) 24%, var(--surface));
+}
+
+.map-region {
+  fill: color-mix(in srgb, var(--brand) 20%, var(--surface));
+  stroke: color-mix(in srgb, var(--brand-strong) 45%, var(--surface));
+  transition: fill .2s;
+}
+
+html[data-theme="dark"] .map-region:not(.is-home) {
+  stroke: color-mix(in srgb, var(--brand) 48%, var(--surface));
+}
+
+.map-region:hover,
+.map-region.is-active {
+  fill: color-mix(in srgb, var(--brand) 38%, var(--surface));
+}
+
+.map-region.is-home {
+  fill: var(--brand-strong);
+  stroke: var(--brand);
+  stroke-width: 2px;
+  cursor: pointer;
+}
+
+.map-region.is-home:hover,
+.map-region.is-home.is-active {
+  fill: color-mix(in srgb, var(--brand-strong) 86%, #fff);
+}
+
+.map svg :focus {
+  outline: none;
+}
+
+.map-region:focus-visible {
+  stroke: var(--sun);
+  stroke-width: 4px;
+}
+
+.map text {
+  font-family: var(--font-head);
+  pointer-events: none;
+}
+
+.map-country {
+  font-size: calc(var(--u) * 11px);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-anchor: middle;
+  fill: var(--muted);
+  opacity: .8;
+}
+
+.map-home-label {
+  font-size: calc(var(--u) * 14px);
+  font-weight: 800;
+  text-anchor: middle;
+  fill: #fff;
+}
+
+.is-zoomed .map-home-label {
+  font-size: calc(var(--u) * 24px);
+}
+
+.map-dot {
+  r: calc(var(--u) * 3px);
+  fill: var(--ink);
+}
+
+.map-place-label {
+  font-size: calc(var(--u) * 12px);
+  font-weight: 700;
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: calc(var(--u) * 3px);
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transform: translate(calc(var(--u) * 11px), calc(var(--u) * 4px));
+}
+
+.map-place.is-hq,
+.map-place.is-program {
+  cursor: pointer;
+}
+
+.is-program .map-dot {
+  r: calc(var(--u) * 4px);
+  fill: #fff;
+}
+
+.map:not(.is-zoomed) .is-program:not(.is-active) .map-place-label {
+  display: none;
+}
+
+.is-hq .map-dot {
+  r: calc(var(--u) * 6px);
+  fill: var(--sun);
+  stroke: #fff;
+  stroke-width: calc(var(--u) * 2px);
+}
+
+.map-place:focus-visible .map-dot,
+.map-place.is-active .map-dot {
+  stroke: var(--sun);
+  stroke-width: calc(var(--u) * 5px);
+}
+
+.map-pulse {
+  r: calc(var(--u) * 16px);
+  fill: var(--sun);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPulse 2.4s ease-out infinite;
+}
+
+@keyframes mapPulse {
+  from {
+    transform: scale(.35);
+    opacity: .7;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.map-views,
+.map-zoom {
+  position: absolute;
+  top: 16px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-views {
+  left: 16px;
+}
+
+.map-zoom {
+  right: 16px;
+  flex-direction: column;
+}
+
+.map-views button,
+.map-zoom button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-views button {
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.map-zoom button {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.map-views button:hover,
+.map-zoom button:hover:not(:disabled) {
+  background: var(--brand-soft);
+}
+
+.map-views button[aria-pressed="true"] {
+  background: var(--brand-strong);
+  color: #fff;
+}
+
+.map-zoom button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.map-views button:focus-visible,
+.map-zoom button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.map-pin {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(15, 26, 29, .88);
+  color: #fff;
+  font-size: 12.5px;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.map-pin::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 5px rgba(245, 197, 24, .25);
+}

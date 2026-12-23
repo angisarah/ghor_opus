@@ -322,12 +322,6 @@
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
 
-  if (window.matchMedia) {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const follow = e => { if (!read(THEME_KEY)) applyTheme(e.matches ? 'dark' : 'light'); };
-    mq.addEventListener ? mq.addEventListener('change', follow) : mq.addListener(follow);
-  }
-
   // ── Render header immediately (script sits right after the placeholder) ──
   const header = document.getElementById('site-header');
   if (header) {

@@ -24,6 +24,7 @@
   <script src="theme-init.js"></script>
   <script src="i18n.js"></script>
   <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="css/map.css">
   <link rel="preload" as="image" href="images/herokb.jpeg" fetchpriority="high">
   <style>
     /* ── HERO ─────────────────────────────────────────────
@@ -444,6 +445,263 @@
       color: var(--ink);
     }
 
+    /* ── WHERE WE WORK ───────────────────────────────────
+       Copy on the left, the map fading out of the page background on
+       the right. Dark mode gets a deep teal version with a glowing Tigray. */
+    .where {
+      /* lines the map controls up with the page container (the map itself stops at 1100px) */
+      --where-home: var(--brand-strong); /* Tigray's colour, reused by the key and locator */
+      --edge: clamp(24px, calc((100vw - 1200px) / 2), 370px);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    html[data-theme="dark"] .where {
+      --where-home: var(--brand);
+      --bg: #0d2027;
+      --surface: #0d2027;
+      --ink: #fff;
+      --muted: #a8c4cd;
+      --line: rgba(255, 255, 255, .16);
+    }
+
+    .where-grid {
+      display: grid;
+      align-content: center;
+      gap: 28px;
+      min-height: 700px;
+      padding-block: clamp(64px, 9vw, 104px);
+    }
+
+    .where-copy,
+    .where-side {
+      position: relative;
+      z-index: 1; /* above the map, which runs behind the copy */
+      width: min(42%, 460px);
+    }
+
+    .where-copy .lead {
+      margin: 0;
+    }
+
+    .where-map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 130px);
+      width: min(calc(50vw + 130px), 1100px);
+    }
+
+    .where-map > svg:first-child {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 86%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 18%, #000 86%, transparent);
+    }
+
+    html:not([data-theme="dark"]) .where .map-neighbours {
+      /*fill: color-mix(in srgb, var(--muted) 9%, var(--bg));*/
+    }
+
+    html[data-theme="dark"] .where .map-region {
+      fill: color-mix(in srgb, var(--brand-strong) 48%, var(--surface));
+      stroke: color-mix(in srgb, var(--brand) 40%, var(--surface));
+    }
+
+    html[data-theme="dark"] .where .map-region:hover {
+      fill: color-mix(in srgb, var(--brand-strong) 75%, var(--surface));
+    }
+
+    html[data-theme="dark"] .where .map-region.is-home {
+      fill: var(--brand);
+      stroke: #d5fff1;
+      filter: drop-shadow(0 0 14px rgb(47 211 160 / .45));
+    }
+
+    html[data-theme="dark"] .where .map-region.is-home:hover,
+    html[data-theme="dark"] .where .map-region.is-home.is-active {
+      fill: #5be3b9;
+    }
+
+    html[data-theme="dark"] .where .map-region.is-home:focus-visible {
+      stroke: var(--sun);
+    }
+
+    html[data-theme="dark"] .where .map-home-label {
+      fill: #06281f;
+    }
+
+    .where .map-zoom {
+      top: 32px;
+      right: var(--edge);
+    }
+
+    .where .map-views {
+      top: 32px;
+      left: auto;
+      right: calc(var(--edge) + 58px);
+    }
+
+    .where .map-pin {
+      left: auto;
+      right: calc(var(--edge) + 134px);
+      bottom: 36px;
+      border: 1px solid var(--line);
+    }
+
+    .where-locator {
+      position: absolute;
+      right: var(--edge);
+      bottom: 32px;
+      width: 116px;
+      padding: 10px 10px 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .is-zoomed .where-locator {
+      opacity: 0;
+    }
+
+    /* sits under the locator */
+    .where .is-somalia {
+      display: none;
+    }
+
+    .where .where-locator svg {
+      position: static;
+      display: block;
+      height: auto;
+      margin-bottom: 6px;
+    }
+
+    .locator-africa {
+      fill: color-mix(in srgb, var(--muted) 30%, var(--surface));
+    }
+
+    .locator-ethiopia {
+      fill: var(--where-home);
+      stroke: var(--where-home);
+      stroke-width: 12;
+      stroke-linejoin: round;
+    }
+
+    .where-places {
+      list-style: none;
+      margin-bottom: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .where-place {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 15px 4px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: none;
+      text-align: left;
+      cursor: pointer;
+      transition: background .25s, padding .25s var(--ease);
+    }
+
+    .where-place:hover,
+    .where-place:focus-visible {
+      padding-left: 14px;
+      background: var(--brand-soft);
+    }
+
+    .where-place small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .where-place strong {
+      font-size: 16px;
+    }
+
+    .where-place .arrow {
+      margin-left: auto;
+      color: var(--brand);
+    }
+
+    /* the same markers as on the map, so the list doubles as its key */
+    .where-key {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 3px var(--brand-strong);
+    }
+
+    .where-key--hq {
+      background: var(--sun);
+      box-shadow: 0 0 0 5px rgba(245, 197, 24, .25);
+    }
+
+    .where-key--region {
+      border-radius: 4px;
+      background: var(--where-home);
+      box-shadow: none;
+    }
+
+    @media (max-width: 960px) {
+      .where-grid {
+        min-height: 0;
+      }
+
+      .where-copy,
+      .where-side {
+        width: auto;
+      }
+
+      .where-map {
+        position: relative;
+        left: auto;
+        width: 100vw;
+        height: 480px;
+        margin-inline: calc(50% - 50vw);
+      }
+
+      .where-map > svg:first-child {
+        -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+        mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+      }
+
+      .where .map-zoom,
+      .where .map-views {
+        top: 8px;
+      }
+
+      .where .map-views {
+        left: 24px;
+        right: auto;
+      }
+
+      .where .map-pin {
+        left: 24px;
+        right: auto;
+        bottom: 12px;
+      }
+
+      .where-locator {
+        bottom: 12px;
+        width: 92px;
+      }
+    }
+
     /* ── VALUES RAIL ─────────────────────────────────── */
     .rail-head {
       display: flex;
@@ -546,7 +804,7 @@
       <!-- js/home.js loads the second photo after the page and slowly cross-fades the two.
            With reduced motion, Data Saver or 2G only the first photo is shown. -->
       <img class="hero-media" src="images/herokb.jpeg" alt="" fetchpriority="high">
-      <img class="hero-media hero-media--fade" id="heroSlide" data-src="images/herokb2.jpeg" alt="">
+      <img class="hero-media hero-media--fade" id="heroSlide" data-src="images/herokb2.jpg" alt="">
 
       <div class="container hero-content">
         <div class="hero-copy">
@@ -630,6 +888,52 @@
           <img src="images/kbp9.jpg" alt="GHOR volunteers with community members" loading="lazy">
           <img src="images/kb_home_story3.jpg" alt="A GHOR trauma-recovery training session" loading="lazy">
           <div class="collage-badge"><strong>Mekelle, Tigray</strong>Rooted in the communities we serve</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ WHERE WE WORK (map drawn by js/map.js from js/map-data.js) ═══ -->
+    <section class="where" aria-labelledby="where-title">
+      <div class="container where-grid">
+        <div class="where-copy reveal">
+          <span class="eyebrow">Where we work</span>
+          <h2 class="section-title" id="where-title">Rooted in Tigray, Ethiopia</h2>
+          <p class="lead">We work where we live — alongside communities in Mekelle and across the Tigray region, reaching
+            families affected by conflict, displacement and hardship.</p>
+        </div>
+        <div class="map where-map" id="map">
+          <svg role="group" aria-label="Map of Ethiopia showing the Tigray region"></svg>
+          <div class="map-views" role="group" aria-label="Map view">
+            <button type="button" data-view="ethiopia" aria-pressed="true">Ethiopia</button>
+            <button type="button" data-view="tigray" aria-pressed="false">Tigray</button>
+          </div>
+          <div class="map-zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+          </div>
+          <span class="map-pin" id="mapCaption">Headquarters · Mekelle, Tigray</span>
+          <div class="where-locator">
+            <svg data-locator viewBox="0 0 740 740" aria-hidden="true" focusable="false"></svg>
+            <span>Ethiopia in Africa</span>
+          </div>
+        </div>
+        <div class="where-side reveal" style="--d:.12s">
+          <ul class="where-places">
+            <li><button type="button" class="where-place" data-map-focus="hq">
+                <span class="where-key where-key--hq" aria-hidden="true"></span>
+                <span><small>Headquarters</small><strong>Mekelle</strong></span>
+                <span class="arrow" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="where-place" data-map-focus="program">
+                <span class="where-key" aria-hidden="true"></span>
+                <span><small>Community programs</small><strong>Adigrat</strong></span>
+                <span class="arrow" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="where-place" data-map-focus="region">
+                <span class="where-key where-key--region" aria-hidden="true"></span>
+                <span><small>Surrounding areas and displacement sites</small><strong>Tigray region</strong></span>
+                <span class="arrow" aria-hidden="true">→</span></button></li>
+          </ul>
+          <a href="where-we-work.html" class="btn btn--primary">See where we work <span class="arrow"
+              aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -774,6 +1078,8 @@
   <script src="stories-data.js"></script>
   <script src="program-data.js"></script>
   <script src="js/home.js"></script>
+  <script src="js/map-data.js"></script>
+  <script src="js/map.js"></script>
 </body>
 
 </html>
