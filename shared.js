@@ -4,7 +4,7 @@
    placeholder, so the header renders before first paint.
 
    • Site header + footer (single source of truth)
-   • Theme toggle, mobile nav, cookie notice, scroll reveal
+   • Theme toggle, mobile nav, scroll reveal
    • GHOR.* helpers: HTML escaping, URL / HTML sanitising and
      data lookups used by the page scripts in /js
 ═══════════════════════════════════════════════════════════ */
@@ -21,6 +21,8 @@
     // Newsletter: put a form endpoint here (e.g. Formspree) to collect sign-ups.
     // Left empty, the form opens the visitor's email app addressed to SITE.email.
     newsletterEndpoint: '',
+    privacyUrl: '',           // e.g. 'privacy.html' — the footer link appears once this is set
+    termsUrl: '',             // e.g. 'terms.html'
     // Donations: put your online giving page here (PayPal, GoFundMe, Givebutter…).
     // Left empty, the donate form opens an email pledge to SITE.email.
     donateUrl: ''
@@ -210,6 +212,7 @@
         ['stories.html', 'All Stories'], ['stories.html?type=story', 'Stories'],
         ['stories.html?type=event', 'Events'], ['stories.html?type=emergency', 'Emergencies']]
     },
+    { href: 'who-we-are.html#contact', label: 'Contact us' },
     // {
     //   href: 'get-involved.html', label: 'Get Involved', items: [
     //     ['get-involved.html#donate', 'Donate'], ['get-involved.html#ways', 'Ways to Give'],
@@ -228,8 +231,8 @@
       <a class="skip-link" href="#main">Skip to content</a>
       <div class="top-bar">
         <div class="container">
-          <nav class="tb-links" aria-label="Utility"><a href="get-involved.html#more">Work With Us</a><a href="stories.html">Media Center</a></nav>
-          <a href="${SITE.phoneHref}">Hotline: ${SITE.phone}</a>
+          <nav class="tb-links" aria-label="Utility"><a href="get-involved.html#more">Work With Us</a></nav>
+          <a href="${SITE.phoneHref}">Call us: ${SITE.phone}</a>
         </div>
       </div>
       <div class="container header-inner">
@@ -250,11 +253,13 @@
       <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
         <a href="index.html">Home</a>
         ${NAV.map(n => `<a href="${n.href}">${n.label}</a>`).join('')}
-        <a href="get-involved.html#donate" class="btn btn--primary">Donate now</a>
+        <a href="get-involved.html#donate" class="btn btn--primary">${SITE.donateUrl ? 'Donate now' : 'Donate by email'}</a>
       </nav>`;
   }
 
   function footerHtml() {
+    const legal = [[SITE.privacyUrl, 'Privacy Policy'], [SITE.termsUrl, 'Terms']]
+      .filter(([url]) => url).map(([url, label]) => `<a href="${esc(safeUrl(url))}">${label}</a>`).join('');
     return `
       <div class="container">
         <div class="footer-grid">
@@ -268,7 +273,7 @@
             </div>
           </div>
           <div class="footer-col">
-            <h4>Get Involved</h4>
+            <h3>Get Involved</h3>
             <ul>
               <li><a href="get-involved.html#donate">Donate</a></li>
               <li><a href="get-involved.html#ways">Give Monthly</a></li>
@@ -277,16 +282,16 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Organization</h4>
+            <h3>Organization</h3>
             <ul>
               <li><a href="who-we-are.html">Who We Are</a></li>
               <li><a href="what-we-do.html">What We Do</a></li>
               <li><a href="where-we-work.html">Where We Work</a></li>
-              <li><a href="stories.html">Stories & News</a></li>
+              <li><a href="stories.html">Events and Stories</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Contact</h4>
+            <h3>Contact</h3>
             <ul>
               <li>${esc(SITE.address)}</li>
               <li><a href="${SITE.phoneHref}">${SITE.phone}</a></li>
@@ -295,8 +300,9 @@
           </div>
         </div>
         <div class="footer-bottom">
+          <p class="footer-privacy">We use only essential browser storage (for example, to remember your light/dark preference and language). No tracking cookies.</p>
           <div>© ${new Date().getFullYear()} ${SITE.name}. <span>All rights reserved.</span></div>
-          <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms</a></nav>
+          ${legal ? `<nav aria-label="Legal">${legal}</nav>` : ''}
         </div>
       </div>`;
   }
@@ -346,12 +352,15 @@
       window.addEventListener('scroll', syncSolid, { passive: true });
       syncSolid();
     }
-    burger.addEventListener('click', () => {
-      const open = mobile.classList.toggle('open');
+    const setMenuOpen = open => {
+      mobile.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', t(open ? 'Close menu' : 'Open menu'));
       syncSolid();
-    });
+    };
+    burger.addEventListener('click', () => setMenuOpen(!mobile.classList.contains('open')));
+    // Links to a section of the current page don't reload it, so close the menu here
+    mobile.addEventListener('click', e => { if (e.target.closest('a')) setMenuOpen(false); });
 
     // Language menu (a disclosure: button + list)
     const langBtn = header.querySelector('.lang-btn');
@@ -367,44 +376,47 @@
     });
     document.addEventListener('click', e => { if (!e.target.closest('.lang-switch')) setLangOpen(false); });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !langMenu.hidden) { setLangOpen(false); langBtn.focus(); }
+      if (e.key !== 'Escape') return;
+      if (!langMenu.hidden) { setLangOpen(false); langBtn.focus(); }
+      else if (mobile.classList.contains('open')) { setMenuOpen(false); burger.focus(); }
     });
   }
 
   // ── Everything that needs the full page ──────────────────
   function onReady() {
+    // With an online giving page set, donating no longer goes through email
+    if (SITE.donateUrl) document.querySelectorAll('[data-donate]').forEach(el => { el.textContent = 'Donate now'; });
+
     const footer = document.getElementById('site-footer');
     if (footer) {
       footer.className = 'site-footer';
       footer.innerHTML = footerHtml();
     }
 
-    // Cookie notice (remembered once dismissed)
-    if (!read('cookieNotice')) {
-      const banner = document.createElement('div');
-      banner.className = 'cookie-banner';
-      banner.setAttribute('role', 'region');
-      banner.setAttribute('aria-label', 'Cookie notice');
-      banner.innerHTML = '<span>' + esc(t('We use only essential browser storage (for example, to remember your light/dark preference and language). No tracking cookies.')) + '</span>' +
-        '<button type="button" class="btn btn--primary btn--sm">' + esc(t('Got it')) + '</button>';
-      banner.querySelector('button').addEventListener('click', () => {
-        store('cookieNotice', '1');
-        banner.remove();
-      });
-      document.body.appendChild(banner);
-    }
-
     // Newsletter forms
     document.querySelectorAll('form[data-newsletter]').forEach(form => {
+      const note = form.querySelector('.form-note');
+      const field = form.elements.email;
+      const hint = SITE.newsletterEndpoint ? '' : t('This opens your email app to send us your request.');
+      note.textContent = hint;
+      note.id = note.id || 'newsletterNote';
+      field.setAttribute('aria-describedby', note.id);
+      field.addEventListener('input', () => {
+        if (!field.hasAttribute('aria-invalid')) return;
+        field.removeAttribute('aria-invalid');
+        note.textContent = hint;
+        note.className = 'form-note';
+      });
       form.addEventListener('submit', async e => {
         e.preventDefault();
-        const note = form.querySelector('.form-note');
         const data = new FormData(form);
         if (data.get('website')) return; // honeypot field filled → bot
         const email = String(data.get('email') || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          note.textContent = t('Please enter a valid email address.');
-          note.className = 'form-note';
+          note.textContent = t(email ? 'Check the email address, for example name@example.com.' : 'Enter your email address.');
+          note.className = 'form-note err';
+          field.setAttribute('aria-invalid', 'true');
+          field.focus();
           return;
         }
         if (SITE.newsletterEndpoint) {
@@ -416,12 +428,13 @@
             note.className = 'form-note ok';
           } catch (err) {
             note.textContent = t('Sorry, something went wrong. Please email us instead.');
-            note.className = 'form-note';
+            note.className = 'form-note err';
           }
         } else {
-          const name = [data.get('first'), data.get('last')].filter(Boolean).join(' ').slice(0, 80);
+          note.textContent = t('Your email app should open now. If it does not, write to {email}.', { email: SITE.email });
+          note.className = 'form-note';
           location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Newsletter sign-up') +
-            '&body=' + encodeURIComponent('Please add me to the GHOR updates list.\n\nName: ' + name + '\nEmail: ' + email);
+            '&body=' + encodeURIComponent('Please add me to the Generous Hands of Relief updates list.\n\nEmail: ' + email);
         }
       });
     });
@@ -473,6 +486,7 @@
   const firstImage = item => item.image || (item.images && item.images[0] && item.images[0].src) || '';
 
   function storyCard(s) {
+    const enOnly = LANG === 'en' ? '' : ' lang="en"'; // stories are written in English
     const img = safeUrl(firstImage(s), '');
     return `
       <article class="card reveal">
@@ -482,8 +496,8 @@
         </div>
         <div class="card-body">
           <div class="card-meta">${s.date ? `<span>${esc(s.date)}</span>` : ''}${s.location ? `<span>${esc(s.location)}</span>` : ''}</div>
-          <h3 class="card-title"><a class="card-stretch" href="${esc(storyUrl(s.id))}">${esc(s.title)}</a></h3>
-          <p class="card-text">${esc(s.excerpt || s.subtitle || '')}</p>
+          <h3 class="card-title"${enOnly}><a class="card-stretch" href="${esc(storyUrl(s.id))}">${esc(s.title)}</a></h3>
+          <p class="card-text"${enOnly}>${esc(s.excerpt || s.subtitle || '')}</p>
           <span class="card-cta">${esc(t('Read story'))} <span class="arrow" aria-hidden="true">→</span></span>
         </div>
       </article>`;

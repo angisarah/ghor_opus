@@ -85,9 +85,9 @@ When women and girls are safe, empowered, and heard, entire communities thrive. 
     image: "images/uploads/photo-2-mxud7ek2.jpg",
     intro: `At Generous Hands of Relief (GHR), protecting human dignity and empowering local communities remain central to our mission. On September 8, our field teams delivered unconditional cash assistance to 50 severely impacted Internally Displaced Persons (IDPs) in Adigrat, Tigray.`,
     images: [
-      { src: "images/uploads/photo-3-mxud7z1x.jpg", caption: "GHOR cash support" },
-      { src: "images/uploads/photo-1-mxud8h98.jpg", caption: "GHOR cash support" },
-      { src: "images/uploads/photo-2-mxud8or0.jpg", caption: "GHOR cash support" }
+      { src: "images/uploads/photo-3-mxud7z1x.jpg", caption: "GHR cash support" },
+      { src: "images/uploads/photo-1-mxud8h98.jpg", caption: "GHR cash support" },
+      { src: "images/uploads/photo-2-mxud8or0.jpg", caption: "GHR cash support" }
     ],
     stats: [],
     facts: [],

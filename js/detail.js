@@ -97,7 +97,7 @@
     $('heroBg').style.background = heroImg
       ? `url("${heroImg.replace(/["\\]/g, '')}") center/cover`
       : safeColor(item.color);
-    $('breadcrumbSection').textContent = t(isPrograms ? 'Programs' : 'Stories & News');
+    $('breadcrumbSection').textContent = t(isPrograms ? 'Programs' : 'Events and Stories');
     $('breadcrumbTitle').textContent = item.title;
     $('detailTag').textContent = t(item.tag || item.label || (isPrograms ? 'Program' : 'Story'));
     $('detailTitle').textContent = item.title;
@@ -137,9 +137,7 @@
 
     // Share links
     const here = encodeURIComponent(location.href);
-    const title = encodeURIComponent(item.title);
     $('shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + here;
-    $('shareX').href = 'https://x.com/intent/post?url=' + here + '&text=' + title;
     $('shareIn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + here;
 
     // Related: listed relatedIds, topped up with other items

@@ -100,7 +100,7 @@
   font-family: var(--font-head);
   font-size: 1.9rem;
   font-weight: 800;
-  color: var(--brand);
+  color: var(--brand-text);
   line-height: 1.1;
 }
 
@@ -153,11 +153,11 @@
 }
 
 .article-section li::marker {
-  color: var(--brand);
+  color: var(--brand-text);
 }
 
 .article-section a {
-  color: var(--brand);
+  color: var(--brand-text);
   text-decoration: underline;
 }
 
@@ -218,7 +218,7 @@
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--brand-text);
 }
 
 /* ── Gallery ── */
@@ -329,7 +329,7 @@
   gap: 18px;
   align-content: start;
   position: sticky;
-  top: calc(var(--header-h) + 20px);
+  top: calc(var(--header-total) + 20px);
 }
 
 .side-card {
@@ -353,7 +353,7 @@
   border: 0;
   background:
     radial-gradient(300px 200px at 100% 0%, rgba(245, 197, 24, .25), transparent 60%),
-    linear-gradient(140deg, #0c4f63, var(--brand));
+    linear-gradient(140deg, #0c4f63, var(--brand-strong));
 }
 
 .side-donate h3 {
@@ -442,7 +442,7 @@
 .share button:hover {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 .not-found {
@@ -462,7 +462,7 @@
 
 @media (max-width: 960px) {
   .detail-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {

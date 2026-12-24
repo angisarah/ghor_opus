@@ -24,7 +24,7 @@ window.PROGRAMS_DATA = [
     excerpt: "Life-saving therapeutic feeding and community-based nutritional support for vulnerable mothers and children in Tigray.",
     intro: `Good nutrition is the foundation of health, growth and learning. Our Nutrition program aims to prevent and treat malnutrition among the people most at risk, especially pregnant and breastfeeding mothers and young children, through therapeutic feeding and community-based nutritional support.`,
     images: [
-      { src: "images/kbp9.jpg", caption: "GHOR team members at a displacement site in Tigray." }
+      { src: "images/kbp9.jpg", caption: "GHR team members at a displacement site in Tigray." }
     ],
     stats: [],
     facts: [
@@ -76,7 +76,7 @@ IMAGE_GALLERY`
     id: "Health",
     icon: "🩺",
     title: "Health",
-    summary: "Restoring essential healthcare services and providing medical supplies to ensure that every family in Tigray has access to life-saving clinical care",
+    summary: "Restoring essential healthcare services and providing medical supplies to ensure that every family in Tigray has access to life-saving clinical care.",
     subtitle: "Restoring healthcare",
     location: "Tigray, Ethiopia",
     excerpt: "Restoring essential health services, supporting immunization and providing medical supplies so families in Tigray can reach life-saving care.",
@@ -88,11 +88,11 @@ IMAGE_GALLERY`
       },
       {
         src: "images/kbp7 (1).jpg",
-        caption: "A GHOR volunteer carries a vaccine cool box during the polio immunization campaign."
+        caption: "A GHR volunteer carries a vaccine cool box during the polio immunization campaign."
       },
       {
         src: "images/kbp7 (2).jpg",
-        caption: "Certificate of recognition from the Tigray Bureau of Health for GHOR’s contribution to the nOPV2 vaccination campaign."
+        caption: "Certificate of recognition from the Tigray Bureau of Health for GHR’s contribution to the nOPV2 vaccination campaign."
       }
     ],
     stats: [],
@@ -124,12 +124,12 @@ IMAGE_GALLERY`
           {
             date: "December 2025",
             title: "Polio immunization campaign",
-            text: `GHOR joined the Tigray Regional Health Bureau and local stakeholders in a nOPV2 (novel oral polio vaccine type 2) campaign for children under five, including zero-dose children, providing technical assistance, cold-chain management and monitoring.`
+            text: `GHR joined the Tigray Regional Health Bureau and local stakeholders in a nOPV2 (novel oral polio vaccine type 2) campaign for children under five, including zero-dose children, providing technical assistance, cold-chain management and monitoring.`
           },
           {
             date: "March 2026",
             title: "Recognized by the Tigray Bureau of Health",
-            text: "The Bureau awarded GHOR a certificate of recognition for its contribution to the nOPV2 vaccination campaign."
+            text: "The Bureau awarded GHR a certificate of recognition for its contribution to the nOPV2 vaccination campaign."
           }
         ]
       },
@@ -160,9 +160,9 @@ IMAGE_GALLERY`
     progress: [],
     id: "WASH",
     icon: "💧",
-    title: "WASH",
+    title: "Water, Sanitation and Hygiene (WASH)",
     summary: "Providing clean water access, promoting hygiene education, and constructing sanitation facilities to prevent disease and restore dignity.",
-    subtitle: "Water, sanitation and hygiene",
+    subtitle: "Clean water access, hygiene education and sanitation facilities",
     location: "Tigray, Ethiopia",
     excerpt: "Clean water, hygiene education and sanitation facilities that prevent disease and restore dignity for families in Tigray.",
     intro: `Safe water, sanitation and hygiene protect families from disease and restore dignity. Our WASH program provides access to clean water, promotes hygiene education and builds sanitation facilities, especially where displaced families live.`,
@@ -218,9 +218,9 @@ IMAGE_GALLERY`
     progress: [],
     id: "MHPSS",
     icon: "🧠",
-    title: "MHPSS",
+    title: "Mental Health and Psychosocial Support (MHPSS)",
     summary: "Healing the invisible wounds of conflict by providing trauma-informed counseling and psychosocial support for individuals and families.",
-    subtitle: "Mental health and psychosocial support",
+    subtitle: "Trauma-informed counseling for individuals and families",
     location: "Adigrat, Tigray",
     excerpt: `Trauma-informed counseling, psychological first aid and “Play to Heal” activities that help children, families and communities recover from the invisible wounds of conflict.`,
     intro: `Conflict and displacement leave wounds that cannot be seen. Our Mental Health and Psychosocial Support (MHPSS) program offers trauma-informed counseling and psychosocial support for individuals and families, and trains local volunteers to recognize distress and respond safely.`,
@@ -235,11 +235,11 @@ IMAGE_GALLERY`
       },
       {
         src: "images/kbp5.jpg",
-        caption: "GHOR volunteers at the Trauma Recovery Awareness training in Adigrat, March 2026."
+        caption: "GHR volunteers at the Trauma Recovery Awareness training in Adigrat, March 2026."
       },
       {
         src: "images/kbp2.jpg",
-        caption: "A facilitator leads the Trauma Recovery Awareness training for GHOR volunteers."
+        caption: "A facilitator leads the Trauma Recovery Awareness training for GHR volunteers."
       }
     ],
     stats: [],
@@ -270,7 +270,7 @@ IMAGE_GALLERY`
           {
             date: "12 March 2026",
             title: "Trauma Recovery Awareness training",
-            text: "GHOR trained its volunteers in Adigrat to recognize psychological distress and provide Psychological First Aid."
+            text: "GHR trained its volunteers in Adigrat to recognize psychological distress and provide Psychological First Aid."
           },
           {
             date: "14 March 2026",
@@ -314,7 +314,7 @@ IMAGE_GALLERY`
     excerpt: "Safe places to learn, support for teachers, school supplies and encouragement that keep children, especially girls, in school.",
     intro: `Education restores routine, hope and a path to the future. Our Education program works to give children safe learning environments, support their teachers and provide essential school supplies, with special attention to keeping girls in school.`,
     images: [
-      { src: "images/kbp1.jpg", caption: "A GHOR team member with children at a displacement site in Tigray." }
+      { src: "images/kbp1.jpg", caption: "A GHR team member with children at a displacement site in Tigray." }
     ],
     stats: [
       { num: "20", lbl: "schoolgirls with top marks received cash support in Adigrat (December 2026)" }
@@ -347,7 +347,7 @@ IMAGE_GALLERY`
           {
             date: "5 December 2026",
             title: "Support for high-achieving schoolgirls",
-            text: `During the 16 Days of Activism, GHOR gave cash support to 20 schoolgirls with top academic results in Adigrat, together with government stakeholders and local partners.`
+            text: `During the 16 Days of Activism, GHR gave cash support to 20 schoolgirls with top academic results in Adigrat, together with government stakeholders and local partners.`
           }
         ]
       },
@@ -383,9 +383,9 @@ IMAGE_GALLERY`
     images: [
       {
         src: "images/kbp6 (1).jpg",
-        caption: "A GHOR volunteer with women and children at a community event in Tigray."
+        caption: "A GHR volunteer with women and children at a community event in Tigray."
       },
-      { src: "images/kbp6 (3).jpg", caption: "International Women’s Day event attended by GHOR, March 2026." }
+      { src: "images/kbp6 (3).jpg", caption: "International Women’s Day event attended by GHR, March 2026." }
     ],
     stats: [
       { num: "50", lbl: "displaced people received unconditional cash assistance in Adigrat (September 2026)" }
@@ -418,17 +418,17 @@ IMAGE_GALLERY`
           {
             date: "8 March 2026",
             title: "International Women’s Day",
-            text: "GHOR’s team joined events in Mekelle, Adigrat and Shire with local and international NGOs, UN agencies and government."
+            text: "GHR’s team joined events in Mekelle, Adigrat and Shire with local and international NGOs, UN agencies and government."
           },
           {
             date: "8 September 2026",
             title: "Cash assistance at Adigrat IDP sites",
-            text: `GHOR gave unconditional cash assistance to 50 displaced people, prioritizing female-headed households, older people and people with disabilities. It was fully funded by private individual donors.`
+            text: `GHR gave unconditional cash assistance to 50 displaced people, prioritizing female-headed households, older people and people with disabilities. It was fully funded by private individual donors.`
           },
           {
             date: "25 November – 10 December 2026",
             title: "16 Days of Activism",
-            text: "GHOR took part in the campaign against gender-based violence in Tigray, with psychosocial and recreational support from community-based volunteers."
+            text: "GHR took part in the campaign against gender-based violence in Tigray, with psychosocial and recreational support from community-based volunteers."
           }
         ]
       },
@@ -464,7 +464,7 @@ IMAGE_GALLERY`
     images: [
       {
         src: "images/kbp3.jpg",
-        caption: "A 60-year-old father of six on the electric three-wheel motorbike donated through GHOR."
+        caption: "A 60-year-old father of six on the electric three-wheel motorbike donated through GHR."
       },
       { src: "images/kbp32.jpg", caption: "The motorbike, marked “Donated by Generous Hands of Relief”." }
     ],
@@ -497,7 +497,7 @@ IMAGE_GALLERY`
           {
             date: "March 2026",
             title: "Mobility for independence",
-            text: `A 60-year-old father of six who had lost his left arm and lower leg received an electric three-wheel motorbike, funded through the generosity of GHOR’s diaspora supporters, so he can move independently and rejoin community life.`
+            text: `A 60-year-old father of six who had lost his left arm and lower leg received an electric three-wheel motorbike, funded through the generosity of GHR’s diaspora supporters, so he can move independently and rejoin community life.`
           }
         ]
       },
@@ -531,11 +531,11 @@ IMAGE_GALLERY`
     excerpt: "Bridging the gap between emergency crisis and long-term stability with sustainable, community-led projects in Tigray.",
     intro: `Our primary goal is to bridge the gap between emergency crisis and long-term stability. Our Development Programs invest in the future of Tigray by moving from emergency relief to sustainable, community-led projects that build long-term resilience.`,
     images: [
-      { src: "images/kbpp4_home_story.jpg", caption: "GHOR volunteers in Tigray." },
-      { src: "images/v1 (1).jpg", caption: "A GHOR volunteer at a displacement site in Tigray." }
+      { src: "images/kbpp4_home_story.jpg", caption: "GHR volunteers in Tigray." },
+      { src: "images/v1 (1).jpg", caption: "A GHR volunteer at a displacement site in Tigray." }
     ],
     stats: [
-      { num: "75+", lbl: "active volunteers in GHOR’s network" }
+      { num: "75+", lbl: "active volunteers in GHR’s network" }
     ],
     facts: [
       { label: "Goal", value: "From emergency relief to long-term stability" },

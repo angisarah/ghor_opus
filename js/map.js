@@ -63,7 +63,7 @@
   text('map-home-label', { name: 'Tigray', ...M.tigrayLabel });
   M.places.forEach(p => {
     const g = el('g', { class: 'map-place' + (p.kind ? ' is-' + p.kind : '') });
-    if (p.kind === 'hq') el('circle', { class: 'map-pulse', cx: p.x, cy: p.y }, g);
+    if (p.kind === 'hq') el('circle', { class: 'map-halo', cx: p.x, cy: p.y }, g);
     el('circle', { class: 'map-dot', cx: p.x, cy: p.y }, g);
     text('map-place-label', p, g);
     if (p.kind) {
@@ -83,7 +83,7 @@
     w: Math.max(box[2] - box[0], (box[3] - box[1]) / ratio()) * pad
   });
   const home = () => fit(M.ethiopia, 1.1);
-  const target = () => (view === 'tigray' ? fit(M.tigray, 1.35) : home());
+  const target = (v = view) => (v === 'tigray' ? fit(M.tigray, 1.35) : home());
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   function draw(next) {
@@ -96,8 +96,9 @@
     svg.setAttribute('viewBox', [cam.x - w / 2, cam.y - h / 2, w, h].map(n => n.toFixed(1)).join(' '));
     svg.style.setProperty('--u', w / svg.clientWidth); // map units per pixel: keeps text and pins one size
     card.classList.toggle('is-zoomed', w < max.w * 0.6);
-    zoomIn.disabled = w <= MIN_W * 1.001;
-    zoomOut.disabled = w >= max.w * 0.999;
+    // aria-disabled, not disabled: a disabled button would drop the keyboard focus
+    zoomIn.setAttribute('aria-disabled', w <= MIN_W * 1.001);
+    zoomOut.setAttribute('aria-disabled', w >= max.w * 0.999);
   }
 
   function setActive(name) {
@@ -129,15 +130,28 @@
     setActive('');
     moveTo({ ...cam, w: clamp(cam.w * f, MIN_W, home().w) });
   };
-  zoomIn.addEventListener('click', () => zoomBy(1 / 1.6));
-  zoomOut.addEventListener('click', () => zoomBy(1.6));
+  const zoomBtn = (btn, f) => btn.addEventListener('click', () => { if (btn.getAttribute('aria-disabled') !== 'true') zoomBy(f); });
+  zoomBtn(zoomIn, 1 / 1.6);
+  zoomBtn(zoomOut, 1.6);
 
   // Page buttons that point at something on the map
   document.querySelectorAll('[data-map-focus]').forEach(b => {
     const on = highlight[b.dataset.mapFocus];
     ['pointerenter', 'focus'].forEach(e => b.addEventListener(e, () => on(true)));
     ['pointerleave', 'blur'].forEach(e => b.addEventListener(e, () => on(false)));
-    b.addEventListener('click', () => { on(true); setView('tigray'); });
+    b.addEventListener('click', () => {
+      on(true);
+      setView('tigray');
+      // A town gets a closer view, centred on it; the region keeps the Tigray view
+      const town = M.places.find(p => p.kind === b.dataset.mapFocus);
+      if (town) {
+        setActive('');
+        moveTo({ x: town.x, y: town.y, w: Math.max(MIN_W, target('tigray').w * 0.55) });
+      }
+      // On phones the buttons sit below the map: bring it back into view
+      const r = card.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) card.scrollIntoView({ block: 'center' });
+    });
   });
 
   const locator = card.querySelector('[data-locator]');

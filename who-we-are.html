@@ -18,9 +18,19 @@
   <script src="i18n.js"></script>
   <link rel="stylesheet" href="shared.css">
   <style>
+    /* Anchors must clear the sticky header and the sticky section menu */
+    html {
+      scroll-padding-top: calc(var(--header-total) + 44px);
+    }
+
+    .hero-cta {
+      margin-top: 28px;
+      animation: fadeUp .8s .2s var(--ease) both;
+    }
+
     .subnav {
       position: sticky;
-      top: var(--header-h);
+      top: var(--header-total);
       z-index: 50;
       background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(12px);
@@ -32,6 +42,18 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
+      scroll-padding-inline: 48px;
+    }
+
+    /* Fade the cut edge so it is clear the row scrolls */
+    @media (max-width: 720px) {
+      .subnav .chips {
+        margin-inline: 0;
+        width: 100%;
+        padding-inline: 24px 48px;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 48px), transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 48px), transparent);
+      }
     }
 
     .subnav .chip {
@@ -63,6 +85,77 @@
       }
     }
 
+    #proof {
+      scroll-margin-top: 64px;
+      padding-top: 0;
+    }
+
+    .proof {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(32px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .proof-cert img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .proof-cert figcaption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .proof-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .proof-list li {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .proof-list h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .proof-list h3 a {
+      color: var(--brand-text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .proof-list h3 a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .proof-list p {
+      color: var(--muted);
+    }
+
+    @media (min-width: 861px) {
+      .proof .section-title {
+        margin-top: -10px; /* cap height level with the certificate */
+      }
+    }
+
+    @media (max-width: 860px) {
+      .proof {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-cert {
+        order: 1;
+      }
+    }
+
     .step-num {
       width: 40px;
       height: 40px;
@@ -70,7 +163,7 @@
       place-items: center;
       border-radius: 12px;
       background: var(--brand);
-      color: #fff;
+      color: var(--on-brand);
       font-family: var(--font-head);
       font-weight: 800;
     }
@@ -136,7 +229,7 @@
       place-items: center;
       border-radius: 50%;
       background: var(--brand-soft);
-      color: var(--brand);
+      color: var(--brand-text);
       transition: transform .3s var(--ease);
     }
 
@@ -149,14 +242,20 @@
       color: var(--muted);
     }
 
+    .faq details a {
+      color: var(--brand-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 20px;
     }
 
-    .contact-grid a.card-title:hover {
-      color: var(--brand);
+    .contact-grid .card:hover a {
+      color: var(--brand-text);
     }
   </style>
 </head>
@@ -170,7 +269,8 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Who We Are</span></nav>
         <h1>Community-led. Neutral. Here for the long run.</h1>
-        <p>Generous Hands of Relief is a humanitarian nonprofit in Tigray, Ethiopia, providing compassionate support to people facing poverty, hunger, illness and hardship.</p>
+        <p>Generous Hands of Relief is a humanitarian nonprofit founded, led and staffed by people from the communities it serves in Tigray, Ethiopia.</p>
+        <div class="hero-cta"><a href="#contact" class="btn btn--primary btn--lg">Talk to our team</a></div>
       </div>
     </section>
     <nav class="subnav" aria-label="On this page">
@@ -197,7 +297,38 @@
           </div>
           <a href="what-we-do.html" class="btn btn--primary">Our approach <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <img class="split-img reveal" src="images/kbp9.jpg" alt="GHOR team members in Mekelle" loading="lazy">
+        <img class="split-img reveal" src="images/kbp9.jpg" alt="GHR team members in Mekelle" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section" id="proof">
+      <div class="container proof">
+        <figure class="proof-cert reveal">
+          <img src="images/kbp7%20(2).jpg" width="1280" height="946" loading="lazy"
+            alt="Certificate of recognition from the Tigray Bureau of Health">
+          <figcaption>Certificate of recognition from the Tigray Bureau of Health, 22 March 2026.</figcaption>
+        </figure>
+        <div class="reveal">
+          <h2 class="section-title">Our record so far</h2>
+          <ul class="proof-list">
+            <li>
+              <h3>Registered in Ethiopia</h3>
+              <p>Generous Hands of Relief is a registered non-governmental organization in Ethiopia.</p>
+            </li>
+            <li>
+              <h3><a href="emergency-detail2.html?id=Health">Recognized for polio vaccination work</a></h3>
+              <p>The Tigray Bureau of Health recognized our contribution to the nOPV2 polio vaccination campaign.</p>
+            </li>
+            <li>
+              <h3><a href="emergency-detail2.html?id=Protection">Cash assistance for 50 displaced people</a></h3>
+              <p>Adigrat, September 2026. Fully funded by private individual donors.</p>
+            </li>
+            <li>
+              <h3><a href="emergency-detail2.html?id=Education">Cash support for 20 schoolgirls</a></h3>
+              <p>Adigrat, December 2026. For girls with top academic results.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -279,7 +410,7 @@
           <h2 class="section-title">Frequently asked questions</h2>
         </div>
         <div class="faq">
-          <details><summary>What is Generous Hands of Relief?</summary><p>Generous Hands of Relief (GHOR) is a nonprofit humanitarian organization dedicated to supporting vulnerable communities through relief programs, education support, community empowerment and compassionate outreach.</p></details>
+          <details><summary>What is Generous Hands of Relief?</summary><p>Generous Hands of Relief (GHR) is a nonprofit humanitarian organization dedicated to supporting vulnerable communities through relief programs, education support, community empowerment and compassionate outreach.</p></details>
           <details><summary>Where is Generous Hands of Relief located?</summary><p>We are based in Mekelle, Tigray, Ethiopia, and work with communities in need through local partnerships and outreach programs.</p></details>
           <details><summary>How can I contact you?</summary><p data-i18n-html>Email <a href="mailto:info@generoushandsofrelief.org">info@generoushandsofrelief.org</a>, call <a href="tel:+251989270024">+251 989 270 024</a>, or visit us at Kebele 17, Hadinet sub-city, Salem Building, Mekelle, Tigray, Ethiopia.</p></details>
           <details><summary>How can I donate?</summary><p data-i18n-html>We welcome financial donations as well as food supplies, clothing, educational materials and volunteer support. Visit <a href="get-involved.html#donate">Get Involved</a> to give.</p></details>
@@ -302,23 +433,25 @@
           <article class="card reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">📍</span>
             <h3 class="card-title">Visit us</h3><p class="card-text">Kebele 17, Hadinet sub-city, Salem Building, Mekelle, Tigray, Ethiopia</p></div></article>
           <article class="card reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">📞</span>
-            <a class="card-title card-stretch" href="tel:+251989270024">+251 989 270 024</a><p class="card-text">Call us — the fastest way to reach our team.</p></div></article>
+            <h3 class="card-title"><a class="card-stretch" href="tel:+251989270024">+251 989 270 024</a></h3><p class="card-text">Call us — the fastest way to reach our team.</p></div></article>
           <article class="card reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">✉️</span>
-            <a class="card-title card-stretch" href="mailto:info@generoushandsofrelief.org">Email us</a><p class="card-text">info@generoushandsofrelief.org</p></div></article>
+            <h3 class="card-title"><a class="card-stretch" href="mailto:info@generoushandsofrelief.org">Email us</a></h3><p class="card-text">info@generoushandsofrelief.org</p></div></article>
         </div>
       </div>
     </section>
 
     <section class="cta-band">
       <div class="container reveal">
-        <h2>Support our mission</h2>
-        <p>Your gift today helps provide life-saving care to families and communities who have lost everything.</p>
-        <div class="actions"><a href="get-involved.html#donate" class="btn btn--light btn--lg">Donate now</a></div>
+        <h2>Start with a conversation</h2>
+        <p>Whether you want to give, volunteer or partner with us, write to our team in Mekelle and ask us anything.</p>
+        <div class="actions"><a href="mailto:info@generoushandsofrelief.org?subject=Question%20from%20the%20website" class="btn btn--light btn--lg">Email our team</a>
+          <a href="get-involved.html#donate" class="btn btn--glass btn--lg"><span data-donate>Donate by email</span></a></div>
       </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
+  <script src="js/who-we-are.js"></script>
 
 </body>
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO in Mekelle, Tigray, Ethiopia. It uses plain HTML, CSS and vanilla JS, with no build step, package manager or test suite. The site is hosted from GitHub (`origin` = `angisarah/ghor`).
+The static website for **Generous Hands of Relief (GHR)**, a humanitarian NGO in Mekelle, Tigray, Ethiopia. It uses plain HTML, CSS and vanilla JS, with no build step, package manager or test suite. The site is hosted from GitHub (`origin` = `angisarah/ghor`).
 
 **Run it:** open any `.html` file in a browser (`file://` works). For an interactive check, drive headless Edge through the Chrome DevTools Protocol (Node 24 has a global `WebSocket`). For a quick screenshot:
 
@@ -20,7 +20,7 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
 
 **Page skeleton.** Every public page follows the same pattern:
 - `<head>` contains a CSP `<meta>`, the Google Fonts link (Montserrat + Noto Sans Ethiopic), `theme-init.js` (applies dark mode if the visitor chose it — light is the default, whatever the device setting — and picks the language before first paint), `i18n.js` (translations) and `shared.css`.
-- `<body>` starts with `<header id="site-header"></header><script src="shared.js"></script>`. `shared.js` runs synchronously and renders the **entire header** (nav, theme toggle, mobile menu) into that placeholder. On DOMContentLoaded it renders the **footer** into `<footer id="site-footer">`, then the cookie notice.
+- `<body>` starts with `<header id="site-header"></header><script src="shared.js"></script>`. `shared.js` runs synchronously and renders the **entire header** (nav, theme toggle, mobile menu) into that placeholder. On DOMContentLoaded it renders the **footer** into `<footer id="site-footer">`, including the browser-storage notice.
 - Nav links, footer links and contact details (`SITE`, `NAV`) live only in `shared.js`. Never hand-copy header or footer markup into pages.
 - Data files and the page script (`js/<page>.js`) load at the end of `<body>`.
 
@@ -59,7 +59,7 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
 - Never build admin UI with `innerHTML` from data (the token lives on that origin). Use the `h()` helper or `textContent`.
 
 **Styling.** `shared.css` is the design system:
-- Tokens: `--brand` mint `#2FD3A0`, `--brand-strong` `#157491`, `--accent` green, `--sun` yellow, `--ink`, `--muted`, `--bg`, `--surface`, `--line`, `--band`. Dark mode is `html[data-theme="dark"]` redefining the tokens, so use tokens rather than hard-coded colours.
+- Tokens: `--brand` mint `#2FD3A0`, `--brand-strong` `#157491`, `--brand-text` (brand colour as text; never use `--brand` for text on light surfaces), `--on-brand` (dark text on mint fills), `--accent` green, `--sun` yellow, `--ink`, `--muted`, `--bg`, `--surface`, `--line`, `--band`. Dark mode is `html[data-theme="dark"]` redefining the tokens, so use tokens rather than hard-coded colours.
 - Components: `.card` (with `.card-media`, `.card-body`, `.card-title`, `.card-text`, `.card-cta`, `.card-stretch` for whole-card links, `.card-icon`, `.card--overlay`), `.btn` variants, `.chip`, `.section`, `.section-head`, `.eyebrow`, `.cta-band`, `.page-hero` (`--hero-img`), `.reveal` (scroll animation; call `GHOR.reveal(el)` after rendering).
 - Page-only CSS sits in each page's `<style>`.
 - `<body class="has-hero">` (home page) makes the header float transparently over a full-bleed hero; `shared.js` adds `.is-solid` on scroll or when the mobile menu opens. The hero cross-fades two photos; `js/home.js` loads the second and runs the fade only without reduced motion, Data Saver or 2G.
@@ -70,5 +70,6 @@ The static website for **Generous Hands of Relief (GHOR)**, a humanitarian NGO i
 In `shared.js` → `SITE`:
 - `donateUrl`: an online giving page. While empty, the donate form opens an email pledge.
 - `newsletterEndpoint`: e.g. a Formspree URL. While empty, sign-up opens an email.
+- `privacyUrl`, `termsUrl`: the footer's legal links. Each appears once its address is set.
 
 In `js/admin.js` → `DEFAULT_REPO`: the GitHub repository the admin publishes to.

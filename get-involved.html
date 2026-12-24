@@ -91,11 +91,12 @@
     .amounts button[aria-pressed="true"] {
       border-color: var(--brand);
       background: var(--brand-soft);
-      color: var(--brand);
+      color: var(--brand-text);
     }
 
     .donate-box .btn {
       width: 100%;
+      white-space: normal;
       margin-top: 14px;
     }
 
@@ -135,7 +136,7 @@
 
     @media (max-width: 860px) {
       .donate-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
@@ -180,9 +181,9 @@
             <button type="button" data-amount="500" aria-pressed="false">$500</button>
             <button type="button" data-amount="1000" aria-pressed="false">$1,000</button>
           </div>
-          <label class="visually-hidden" for="customAmount">Other amount</label>
-          <input class="input" id="customAmount" type="text" inputmode="decimal" placeholder="Other amount ($)" maxlength="9">
-          <button type="submit" class="btn btn--primary btn--lg" id="donateBtn">Donate $50</button>
+          <div class="field"><label for="customAmount">Other amount ($)</label>
+            <input class="input" id="customAmount" type="text" inputmode="decimal" maxlength="9" aria-describedby="donateNote"></div>
+          <button type="submit" class="btn btn--primary btn--lg" id="donateBtn">Donate</button>
           <p class="form-note" id="donateNote" role="status"></p>
         </form>
       </div>
@@ -196,11 +197,11 @@
         </div>
         <div class="ways">
           <article class="card way reveal"><span class="card-icon" aria-hidden="true">💳</span>
-            <span><strong>One-time donation</strong><small>A single gift that goes to work right away.</small></span>
+            <span><strong>One-time donation</strong><small>A single gift of any amount.</small></span>
             <a class="btn btn--outline btn--sm" href="#donate">Donate</a></article>
           <article class="card way reveal"><span class="card-icon" aria-hidden="true">🔄</span>
             <span><strong>Monthly giving</strong><small>Sustain our year-round work with a regular gift.</small></span>
-            <a class="btn btn--outline btn--sm" href="#donate">Join</a></article>
+            <a class="btn btn--outline btn--sm" href="#donate">Give monthly</a></article>
           <article class="card way reveal"><span class="card-icon" aria-hidden="true">🏢</span>
             <span><strong>Corporate partnership</strong><small>Amplify your impact through your business.</small></span>
             <a class="btn btn--outline btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Corporate%20partnership">Partner</a></article>
@@ -235,7 +236,7 @@
             <a class="btn btn--primary btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Partnership">Get in touch</a></div></article>
           <article class="card give reveal"><div class="card-body"><span class="card-icon" aria-hidden="true">💼</span>
             <h3 class="card-title">Work with us</h3><p class="card-text">Join our dedicated team serving vulnerable communities in Tigray.</p>
-            <a class="btn btn--primary btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Working%20with%20GHOR">Contact us</a></div></article>
+            <a class="btn btn--primary btn--sm" href="mailto:info@generoushandsofrelief.org?subject=Working%20with%20GHR">Contact us</a></div></article>
         </div>
       </div>
     </section>
@@ -246,20 +247,14 @@
           <div>
             <span class="eyebrow">Stay connected</span>
             <h2>Get updates from the field</h2>
-            <p class="lead">The latest stories and news on how your support is making a difference.</p>
+            <p class="lead">Hear what our team is doing in Tigray, and when help is needed most.</p>
           </div>
           <form class="signup-form" data-newsletter novalidate>
-            <div class="form-row">
-              <label class="visually-hidden" for="nl-first">First name</label>
-              <input class="input" id="nl-first" name="first" autocomplete="given-name" placeholder="First name" maxlength="60">
-              <label class="visually-hidden" for="nl-last">Last name</label>
-              <input class="input" id="nl-last" name="last" autocomplete="family-name" placeholder="Last name" maxlength="60">
-            </div>
-            <label class="visually-hidden" for="nl-email">Email address</label>
-            <input class="input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Email address" required maxlength="120">
+            <div class="field"><label for="nl-email">Email address</label>
+              <input class="input" id="nl-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
-            <button class="btn btn--primary" type="submit">Get email updates</button>
             <p class="form-note" role="status"></p>
+            <button class="btn btn--primary" type="submit">Get email updates</button>
           </form>
         </div>
       </div>

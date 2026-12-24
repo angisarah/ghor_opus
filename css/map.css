@@ -66,7 +66,7 @@ html[data-theme="dark"] .map-region:not(.is-home) {
 }
 
 .map-region:focus-visible {
-  stroke: var(--sun);
+  stroke: var(--ink);
   stroke-width: 4px;
 }
 
@@ -76,12 +76,18 @@ html[data-theme="dark"] .map-region:not(.is-home) {
 }
 
 .map-country {
-  font-size: calc(var(--u) * 11px);
+  font-size: calc(var(--u) * 12px);
   font-weight: 600;
   letter-spacing: .06em;
   text-anchor: middle;
   fill: var(--muted);
-  opacity: .8;
+}
+
+@media (max-width: 600px) {
+  /* would be cut off at the edge */
+  .map:not(.is-zoomed) .is-south-sudan {
+    display: none;
+  }
 }
 
 .map-home-label {
@@ -132,30 +138,20 @@ html[data-theme="dark"] .map-region:not(.is-home) {
   stroke-width: calc(var(--u) * 2px);
 }
 
-.map-place:focus-visible .map-dot,
 .map-place.is-active .map-dot {
   stroke: var(--sun);
   stroke-width: calc(var(--u) * 5px);
 }
 
-.map-pulse {
-  r: calc(var(--u) * 16px);
-  fill: var(--sun);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mapPulse 2.4s ease-out infinite;
+.map-place:focus-visible .map-dot {
+  stroke: var(--ink);
+  stroke-width: calc(var(--u) * 4px);
 }
 
-@keyframes mapPulse {
-  from {
-    transform: scale(.35);
-    opacity: .7;
-  }
-
-  to {
-    transform: scale(1);
-    opacity: 0;
-  }
+.map-halo {
+  r: calc(var(--u) * 13px);
+  fill: var(--sun);
+  opacity: .35;
 }
 
 .map-views,
@@ -201,7 +197,7 @@ html[data-theme="dark"] .map-region:not(.is-home) {
 }
 
 .map-views button:hover,
-.map-zoom button:hover:not(:disabled) {
+.map-zoom button:hover:not([aria-disabled="true"]) {
   background: var(--brand-soft);
 }
 
@@ -210,7 +206,7 @@ html[data-theme="dark"] .map-region:not(.is-home) {
   color: #fff;
 }
 
-.map-zoom button:disabled {
+.map-zoom button[aria-disabled="true"] {
   opacity: .35;
   cursor: default;
 }
@@ -244,4 +240,14 @@ html[data-theme="dark"] .map-region:not(.is-home) {
   border-radius: 50%;
   background: var(--sun);
   box-shadow: 0 0 0 5px rgba(245, 197, 24, .25);
+}
+
+@media (max-width: 359px) {
+  .map .map-pin,
+  .where .map-pin {
+    max-width: calc(100% - 48px);
+    padding-inline: 12px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
 }

@@ -116,7 +116,7 @@ textarea.code {
 .help summary {
   cursor: pointer;
   font-weight: 700;
-  color: var(--brand);
+  color: var(--brand-text);
 }
 
 .help ol {
@@ -318,7 +318,7 @@ textarea.code {
 
 .item-move button:hover {
   background: var(--surface);
-  color: var(--brand);
+  color: var(--brand-text);
 }
 
 /* ── Editor ── */
@@ -429,7 +429,7 @@ textarea.code {
 .rep-tools button:hover,
 .toolbar button:hover {
   border-color: var(--brand);
-  color: var(--brand);
+  color: var(--brand-text);
 }
 
 .rep-tools .danger:hover {
